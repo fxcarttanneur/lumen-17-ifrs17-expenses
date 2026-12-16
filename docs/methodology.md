@@ -146,6 +146,6 @@ default. This is the expense assumption an actuarial cash-flow model would read.
 The agent only writes proposals. It cannot change an amount, a key or a bucket. A
 proposal takes effect when a named controller sets it in `decisions.json` and the lock
 step re-runs sections 2 to 8 in full. Only postings caught by rule 4 can be reclassified
-(`allocate_month` raises otherwise). Claude output is schema-validated per posting, and
+(`allocate_month` raises otherwise). LLM output is schema-validated per posting, and
 commentary is discarded if it quotes a figure of four or more digits that is not in the
 Audit Pack.

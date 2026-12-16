@@ -82,7 +82,7 @@ def test_register_precedent_on_vague_text_is_evidence_only(data_dir):
     assert any(e.startswith("precedent:") for e in p.evidence)
 
 
-# ---- Claude mode with a stub client (no network) ----------------------------- #
+# ---- LLM mode with a stub client (no network) -------------------------------- #
 class StubClient:
     def __init__(self, payload):
         text = json.dumps(payload)
@@ -90,25 +90,25 @@ class StubClient:
         self.beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg))
 
 
-def test_claude_mode_uses_valid_answers_and_rejects_invented_figures(pack, data_dir, tmp_path):
+def test_llm_mode_uses_valid_answers_and_rejects_invented_figures(pack, data_dir, tmp_path):
     exc = json.loads((pack / "exceptions.json").read_text())
     answer = {"proposals": [{"posting_id": exc[0]["posting_id"], "proposed": "apply_key", "confidence": 0.8,
                              "rationale": "stub"},
                             {"posting_id": "NOT-A-POSTING", "proposed": "bogus", "confidence": 3, "rationale": "x"}],
               "commentary": "Costs rose by CHF 987,654.32 this month."}
-    res = ag.review(pack, data_dir, "claude", tmp_path / "r.csv", client=StubClient(answer))
+    res = ag.review(pack, data_dir, "llm", tmp_path / "r.csv", client=StubClient(answer))
     props = json.loads((pack / "review" / "proposals.json").read_text())
-    assert res["mode"].startswith("claude (1 of")
-    assert props[0]["proposed"] == "apply_key" and props[0]["source"] == "claude"
-    assert all(p["source"] != "claude" for p in props[1:])  # no valid answer -> offline kept
+    assert res["mode"].startswith("llm (1 of")
+    assert props[0]["proposed"] == "apply_key" and props[0]["source"] == "llm"
+    assert all(p["source"] != "llm" for p in props[1:])  # no valid answer -> offline kept
     assert "987,654.32" not in (pack / "review" / "REVIEW.md").read_text()
 
 
-def test_claude_failure_falls_back_to_offline(pack, data_dir, tmp_path):
+def test_llm_failure_falls_back_to_offline(pack, data_dir, tmp_path):
     class Broken:
         beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: (_ for _ in ()).throw(RuntimeError("x"))))
-    res = ag.review(pack, data_dir, "claude", tmp_path / "r.csv", client=Broken())
-    assert res["mode"].startswith("offline (Claude unavailable")
+    res = ag.review(pack, data_dir, "llm", tmp_path / "r.csv", client=Broken())
+    assert res["mode"].startswith("offline (LLM unavailable")
 
 
 def test_grounding_check():

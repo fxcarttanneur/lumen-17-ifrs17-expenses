@@ -17,7 +17,7 @@ leaves your browser. Work through the four notebooks in order:
 | `03_forecast` | the rolling maintenance unit-cost forecast and its inflation assumption |
 | `04_review_agent_and_lock` | the review agent in offline mode, the controller's decisions and the lock |
 
-The agent runs in offline mode in the browser, because the Claude mode needs an API key,
+The agent runs in offline mode in the browser, because the LLM mode needs an API key,
 which does not belong in a public web page.
 
 ## Option 2: run it locally
@@ -27,7 +27,7 @@ You need Python 3.11 or later and git.
 ```bash
 git clone https://github.com/fxcarttanneur/prism-17-ifrs17-expenses.git
 cd prism-17-ifrs17-expenses
-pip install -e ".[dev]"            # add ,agent for the optional Claude mode
+pip install -e ".[dev]"            # add ,agent for the optional LLM mode
 ```
 
 ### 1. Generate the synthetic insurer
@@ -59,7 +59,7 @@ python -m prism17.agent_reviewer --pack output/2026-07
 The agent writes `output/2026-07/review/`: `REVIEW.md` (summary, alerts, variance tables,
 proposals), `proposals.json` and `decisions.json`. It never changes the books: every
 decision starts as `pending`. Without an API key it uses transparent offline rules; with
-`ANTHROPIC_API_KEY` set it asks Claude, and falls back to the offline rules for any invalid
+`PRISM17_LLM_API_KEY` set it asks the language model, and falls back to the offline rules for any invalid
 answer.
 
 ### 4. Approve and lock
@@ -84,7 +84,7 @@ pytest
 ## Run the monthly close on GitHub Actions
 
 Fork the repository, then allow Actions to create pull requests (Settings, Actions, General,
-Workflow permissions) and, optionally, add an `ANTHROPIC_API_KEY` repository secret. On the
+Workflow permissions) and, optionally, add a `PRISM17_LLM_API_KEY` repository secret. On the
 third working day of each month the close runs, the agent reviews it, and a pull request
 opens with `REVIEW.md` as its description. A controller fills in `decisions.json` in that
 pull request; merging it locks the month. See [Operations](operations.md) for the full
