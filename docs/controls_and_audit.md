@@ -15,7 +15,7 @@ file proves that it ran.
 | C7 | Judgement is human and attributable | reclassifications need a named approver; the merge is blocked until every item is decided (`review_gate.yml`); the lock re-runs C1 to C6 | preventive, manual + automated | `decisions.json`, pull request history, `final/lock_manifest.json` |
 | C8 | Decisions are consistent over time | each decision is written to `governance/approved_mappings.csv`; the agent proposes it again, citing the source (for vague descriptions, as a precedent in the evidence only) | detective | register, `proposals.json` (`source: register`) |
 | C9 | The record cannot be quietly changed | every output file is hashed in `run_manifest.json`; the lock manifest hashes the final CSM input; a locked month cannot be locked again; inputs are hashed in `manifest.json` | detective | manifests; Git history |
-| C10 | The AI cannot alter numbers | the agent writes proposals only; Claude answers are schema-checked per posting; commentary with figures not in the Audit Pack is dropped | preventive, automated | `agent_reviewer.py`, tests `tests/test_agent_and_lock.py` |
+| C10 | The AI cannot alter numbers | the agent writes proposals only; LLM answers are schema-checked per posting; commentary with figures not in the Audit Pack is dropped | preventive, automated | `agent_reviewer.py`, tests `tests/test_agent_and_lock.py` |
 | C11 | Change management | every code change runs the test suite in CI | preventive | `tests.yml` runs |
 
 ## Audit trail for one posting
