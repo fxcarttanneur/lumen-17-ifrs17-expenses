@@ -30,7 +30,7 @@ and drafts commentary. A human approves every reclassification before the close 
 ## Quick start
 
 ```bash
-pip install -e ".[dev]"            # add ,agent for the optional Claude mode
+pip install -e ".[dev]"            # add ,agent for the optional LLM mode
 python -m prism17.data_generator --year 2026 --seed 17 --out data/synthetic
 python -m prism17.pipeline --year 2026 --out output      # or --month 2026-09
 python -m prism17.agent_reviewer --pack output/2026-07   # writes output/2026-07/review/
@@ -54,7 +54,7 @@ through a monthly close on the synthetic insurer:
 | `03_forecast` | the rolling maintenance unit-cost forecast and its inflation assumption |
 | `04_review_agent_and_lock` | the review agent in offline mode, the controller's decisions and the lock |
 
-The agent runs offline in the browser: the Claude mode needs an API key, which does not belong
+The agent runs offline in the browser: the LLM mode needs an API key, which does not belong
 in a public web page. The same notebooks are in [`notebooks/`](notebooks/) for a local
 Jupyter (`pip install -e ".[notebooks]"`), and CI runs them on every push. The site is rebuilt
 and published to GitHub Pages by `.github/workflows/jupyterlite.yml` on every push to `main`
@@ -149,9 +149,9 @@ changes the books**: every decision starts as `pending`.
 | Mode | When | How it proposes |
 |---|---|---|
 | offline (default, free) | no API key | 1) a mapping a controller already approved for the same centre, vendor and text; 2) the vendor's clearly described postings in the same centre, classified by transparent IFRS 17.B65/B66 keyword rules; 3) otherwise keep the P&L default |
-| claude (optional) | `ANTHROPIC_API_KEY` set | the same evidence goes to Claude (`claude-opus-5-5` by default, `PRISM17_MODEL` to change) with a JSON schema; invalid answers fall back to offline per posting, and commentary quoting a figure not in the Audit Pack is dropped |
+| llm (optional) | `PRISM17_LLM_API_KEY` set | the same evidence goes to a large language model (model set with `PRISM17_MODEL`) with a JSON schema; invalid answers fall back to offline per posting, and commentary quoting a figure not in the Audit Pack is dropped |
 
-The Claude API is pay-per-use, not free; a monthly review is a handful of short requests.
+The model API is pay-per-use, not free; a monthly review is a handful of short requests.
 
 A controller sets each `decision` and `approved_by`. `prism17.lock` refuses while anything
 is pending, re-runs the whole close with the approved reclassifications (all controls
@@ -170,7 +170,7 @@ locked again.
 | `tests.yml` | every push | runs the test suite |
 
 To use it on your fork: allow Actions to create pull requests (Settings, Actions, General,
-Workflow permissions), and optionally add an `ANTHROPIC_API_KEY` repository secret. If
+Workflow permissions), and optionally add a `PRISM17_LLM_API_KEY` repository secret. If
 `main` is protected, let the Actions bot push or change the lock step to open a pull request.
 
 ## Documentation
@@ -192,7 +192,7 @@ a locked monthly close, in the browser or locally. The same pages are in [`docs/
 1. ✅ Repository, synthetic data, input guardrails
 2. ✅ Matrix step-down allocator, conservative fallback, penny-exact reconciliation,
    drift and staleness alerts, three-way A/E variance, rolling forecast
-3. ✅ AI review agent (offline rules by default, Claude optional) and monthly GitHub Actions close
+3. ✅ AI review agent (offline rules by default, LLM optional) and monthly GitHub Actions close
 4. ✅ Methodology and audit documentation, Q1-Q4 case study and white paper
 5. ✅ Notebooks that run in the browser (JupyterLite), published on GitHub Pages
 6. ✅ Documentation site on GitBook and archived releases with a DOI on Zenodo

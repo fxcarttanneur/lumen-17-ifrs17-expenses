@@ -15,13 +15,12 @@ Two modes
 * **offline** (default, free, fully reproducible): approved-mapping register first,
   then the vendor's own posting history in the same cost centre, classified with
   transparent keyword rules. With too little evidence it keeps the P&L default.
-* **claude** (when ``ANTHROPIC_API_KEY`` or an ``ant auth login`` profile is
-  available and ``--mode claude``): the same evidence is sent to Claude, which
-  returns structured proposals and a short commentary. Every answer is validated;
+* **llm** (when ``PRISM17_LLM_API_KEY`` is set, or ``--mode llm``): the same evidence is
+  sent to a large language model (``PRISM17_MODEL``), which returns structured proposals and a short commentary. Every answer is validated;
   anything malformed, and any commentary quoting a figure that is not in the
   Audit Pack, is replaced by the offline result.
 
-    python -m prism17.agent_reviewer --pack output/2026-07 --data data/synthetic [--mode claude]
+    python -m prism17.agent_reviewer --pack output/2026-07 --data data/synthetic [--mode llm]
 """
 
 from __future__ import annotations
@@ -40,6 +39,7 @@ from .allocator import is_vague
 from .config import CC_BY_CODE, Bucket
 
 MODEL = os.environ.get("PRISM17_MODEL", "claude-opus-5-5")
+API_KEY_VAR = "PRISM17_LLM_API_KEY"
 APPLY_KEY = "apply_key"
 CHOICES = [b.value for b in Bucket] + [APPLY_KEY]
 MIN_CONFIDENCE_TO_RECOMMEND = 0.70
@@ -83,7 +83,7 @@ class Proposal:
     rationale: str
     evidence: list[str]
     recommend: str          # "reclassify" | "keep_default"
-    source: str             # "register" | "vendor_history" | "insufficient_evidence" | "claude"
+    source: str             # "register" | "vendor_history" | "insufficient_evidence" | "llm"
 
 
 # --------------------------------------------------------------------------- #
@@ -160,7 +160,7 @@ def triage_offline(exc: dict, gl: pd.DataFrame, register: pd.DataFrame) -> Propo
 
 
 # --------------------------------------------------------------------------- #
-# Claude triage (optional)
+# LLM triage (optional)
 # --------------------------------------------------------------------------- #
 SYSTEM = """You review expense postings for a life insurer's IFRS 17 close.
 Each posting below sat in a hybrid cost centre with a vague description, so the engine
@@ -194,7 +194,7 @@ PROPOSAL_SCHEMA = {
 }
 
 
-def _claude_request(client, payload: dict) -> dict:
+def _llm_request(client, payload: dict) -> dict:
     response = client.beta.messages.create(
         model=MODEL,
         max_tokens=16000,
@@ -205,16 +205,16 @@ def _claude_request(client, payload: dict) -> dict:
         messages=[{"role": "user", "content": json.dumps(payload, indent=1)}],
     )
     if response.stop_reason in ("refusal", "max_tokens"):
-        raise RuntimeError(f"Claude stopped with {response.stop_reason}")
+        raise RuntimeError(f"LLM stopped with {response.stop_reason}")
     text = next(b.text for b in response.content if b.type == "text")
     return json.loads(text)
 
 
-def triage_claude(exceptions: list[dict], offline: list[Proposal], facts: dict, client=None) -> tuple[list[Proposal], str]:
-    """Ask Claude for proposals and commentary; validate; fall back per item to offline."""
+def triage_llm(exceptions: list[dict], offline: list[Proposal], facts: dict, client=None) -> tuple[list[Proposal], str]:
+    """Ask the LLM for proposals and commentary; validate; fall back per item to offline."""
     if client is None:
-        import anthropic  # optional dependency
-        client = anthropic.Anthropic()
+        import anthropic  # optional dependency (the ``agent`` extra)
+        client = anthropic.Anthropic(api_key=os.environ.get(API_KEY_VAR) or None)
     payload = {
         "instructions": "Return one proposal per posting, and a commentary of at most 150 words for the CFO and "
                         "Chief Actuary on this month's close. Quote figures exactly as written in 'facts'.",
@@ -224,7 +224,7 @@ def triage_claude(exceptions: list[dict], offline: list[Proposal], facts: dict, 
                                            "rationale": o.rationale, "examples": o.evidence}}
                      for e, o in zip(exceptions, offline)],
     }
-    answer = _claude_request(client, payload)
+    answer = _llm_request(client, payload)
     by_id = {p["posting_id"]: p for p in answer.get("proposals", []) if isinstance(p, dict)}
     out = []
     for o in offline:
@@ -234,7 +234,7 @@ def triage_claude(exceptions: list[dict], offline: list[Proposal], facts: dict, 
             out.append(o)  # malformed or missing: keep the offline proposal
             continue
         out.append(_finish(Proposal(**{**asdict(o), "proposed": c["proposed"], "confidence": round(float(c["confidence"]), 2),
-                                       "rationale": str(c["rationale"])[:800], "source": "claude"})))
+                                       "rationale": str(c["rationale"])[:800], "source": "llm"})))
     commentary = str(answer.get("commentary", ""))
     return out, commentary if figures_are_grounded(commentary, facts) else ""
 
@@ -350,13 +350,13 @@ def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Pat
     proposals = [triage_offline(e, gl, register) for e in exceptions]
     facts = build_facts(pack)
     commentary, used = "", "offline"
-    if mode == "claude":
+    if mode == "llm":
         try:
-            proposals, commentary = triage_claude(exceptions, proposals, facts, client)
-            n_claude = sum(p.source == "claude" for p in proposals)
-            used = f"claude ({n_claude} of {len(proposals)} proposals)" if proposals else "claude"
+            proposals, commentary = triage_llm(exceptions, proposals, facts, client)
+            n_llm = sum(p.source == "llm" for p in proposals)
+            used = f"llm ({n_llm} of {len(proposals)} proposals)" if proposals else "llm"
         except Exception as err:  # network, auth, refusal, malformed JSON: stay offline
-            commentary, used = "", f"offline (Claude unavailable: {type(err).__name__})"
+            commentary, used = "", f"offline (LLM unavailable: {type(err).__name__})"
 
     out = pack / "review"
     out.mkdir(exist_ok=True)
@@ -375,12 +375,12 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--pack", type=Path, required=True, help="Audit Pack folder, e.g. output/2026-07")
     ap.add_argument("--data", type=Path, default=Path("data/synthetic"))
     ap.add_argument("--register", type=Path, default=Path("governance/approved_mappings.csv"))
-    ap.add_argument("--mode", choices=["offline", "claude", "auto"], default="auto",
-                    help="auto = claude when ANTHROPIC_API_KEY is set, else offline")
+    ap.add_argument("--mode", choices=["offline", "llm", "auto"], default="auto",
+                    help=f"auto = llm when {API_KEY_VAR} is set, else offline")
     args = ap.parse_args(argv)
     mode = args.mode
     if mode == "auto":
-        mode = "claude" if os.environ.get("ANTHROPIC_API_KEY") else "offline"
+        mode = "llm" if os.environ.get(API_KEY_VAR) else "offline"
     print(json.dumps(review(args.pack, args.data, mode, args.register)))
 
 

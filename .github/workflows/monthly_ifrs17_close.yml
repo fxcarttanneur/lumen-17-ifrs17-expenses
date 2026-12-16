@@ -61,10 +61,10 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         run: python -m prism17.pipeline --data "${{ steps.setup.outputs.data }}" --month "${{ steps.setup.outputs.month }}" --out closes
 
-      - name: Review agent (Claude if ANTHROPIC_API_KEY is set, offline otherwise)
+      - name: Review agent (LLM if PRISM17_LLM_API_KEY is set, offline otherwise)
         if: steps.gate.outputs.go == 'true'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PRISM17_LLM_API_KEY: ${{ secrets.PRISM17_LLM_API_KEY }}
         run: python -m prism17.agent_reviewer --pack "closes/${{ steps.setup.outputs.month }}" --data "${{ steps.setup.outputs.data }}"
 
       - name: Upload Audit Pack
