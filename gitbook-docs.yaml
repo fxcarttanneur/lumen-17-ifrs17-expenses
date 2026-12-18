@@ -39,4 +39,4 @@ site:
           path: prism-pc-bridge
           default: true
           content:
-            directory: ./prism-pc-bridge
+            directory: null
