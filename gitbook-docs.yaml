@@ -50,6 +50,5 @@ site:
           title: Prism-RI
           path: prism-ri
           default: true
-          hidden: true
           content:
             directory: null
