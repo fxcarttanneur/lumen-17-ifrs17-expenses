@@ -31,6 +31,7 @@ site:
       key: section-1
       title: Prism-PC-Bridge
       path: prism-pc-bridge
+      description: ""
       children:
         - type: space
           key: space-1
