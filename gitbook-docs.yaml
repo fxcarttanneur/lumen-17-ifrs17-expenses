@@ -40,3 +40,15 @@ site:
           default: true
           content:
             directory: null
+    - type: section
+      key: section-2
+      title: Prism-RI
+      path: prism-ri
+      children:
+        - type: space
+          key: space-2
+          title: Prism-RI
+          path: prism-ri
+          default: true
+          content:
+            directory: ./prism-ri
