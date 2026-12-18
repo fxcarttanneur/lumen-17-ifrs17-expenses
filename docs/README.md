@@ -29,6 +29,7 @@ audit questions sit.
 * **Source code:** [github.com/fxcarttanneur/prism-17-ifrs17-expenses](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses)
 * **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 * **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978)
+* **Prism series:** [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) is the companion case study for property and casualty insurers. It uses the same B65/B66 expense method; the two projects share no code and each runs on its own
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
 
