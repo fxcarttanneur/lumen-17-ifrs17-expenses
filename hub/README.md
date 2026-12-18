@@ -4,7 +4,7 @@ Documentation for the open-source projects of Francois-Xavier Cart-Tanneur, Inde
 
 ## The Prism series
 
-Two companion case studies of IFRS 17 in practice, one for life insurers and one for property and casualty insurers. Each is a separate, self-contained project on synthetic data, and neither needs the other to run. What they share is the expense method: costs are split into directly attributable (IFRS 17 B65) and non-attributable (B66) with the same step-down of support costs.
+Two companion case studies of IFRS 17 in practice, one for life insurers and one for property and casualty insurers. Each is a separate, self-contained project on synthetic data, and neither needs the other to run.
 
 | Project                                                                                    | Business            | What it answers                                                                                                                                           | Links                                                                                                                                                                                                                                              |
 | ------------------------------------------------------------------------------------------ | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
