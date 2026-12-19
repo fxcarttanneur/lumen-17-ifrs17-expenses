@@ -13,6 +13,19 @@ Four companion case studies of IFRS 17 in practice: two for life insurers and tw
 | [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) | Property & Casualty | Why the IFRS 17 Combined Ratio (Premium Allocation Approach) differs from the Swiss statutory one, driver by driver |
 | [Prism-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri) | Property & Casualty, net of reinsurance | Why the net Combined Ratio differs between Swiss statutory accounts and IFRS 17 once quota share, surplus and excess of loss treaties are taken into account, including the Loss-Recovery Component |
 
+## Prism Suite: all four modules in one close
+
+[Prism Suite](https://github.com/fxcarttanneur/prism-suite) brings the four projects together under one command line, one close run and one release archive. It holds no actuarial formulas or data of its own: it installs the four modules as they are, calls each one's own entry point in turn and writes a single close summary for the group. Life (Prism-17, Prism-CSM) and Property & Casualty (Prism-PC-Bridge, Prism-RI) logic stay in separate packages, and each module still runs on its own.
+
+| Command | Module | What it runs |
+| --- | --- | --- |
+| `prism run life-expenses` | Prism-17 | GL expense attribution and two-stage step-down (IFRS 17.B65-B66) |
+| `prism run life-csm` | Prism-CSM | CSM roll-forward and reconciliation, GMM and VFA |
+| `prism run pc-gross` | Prism-PC-Bridge | Gross Swiss statutory to IFRS 17 Combined Ratio walk (PAA, LIC) |
+| `prism run pc-net` | Prism-RI | Reinsurance held and gross-to-net close bridge (IFRS 17.60-70A) |
+
+`prism run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `prism status` shows which modules are installed, with their versions and DOIs, and `prism bundle-docs` packages the four projects' code, notebooks and white papers into one release archive.
+
 ## Run them in your browser
 
 Each project has a notebook that runs its close inside the web page (JupyterLite and Pyodide). You install nothing, and no data leaves your browser.
