@@ -82,6 +82,25 @@ def test_white_paper_quotes_the_current_results(summary):
     assert not missing, "the white paper no longer quotes the case study results; expected: " + "; ".join(missing)
 
 
+def test_executive_summary_and_data_schema_are_current(summary):
+    s = summary
+    page = (ROOT / "docs" / "01-executive-summary.md").read_text(encoding="utf-8")
+    quotes = [
+        f"| Postings | {s['postings']:,} |",
+        f"| Ledger total | {chf(s['gl_total'])} |",
+        f"difference of CHF {s['reconciliation_max_abs_diff']} | {s['reconciliation_checks']} |",
+        f"for review | {s['exceptions']} ({chf(s['exceptions_amount'])}) |",
+        f"after review | {s['agent_recommended_reclassifications']} ({chf(s['reclassified_amount'])}) |",
+        f"without the default | {chf(s['unevidenced_attributable_without_fallback'])} |",
+        f"in Q3 and Q4 | {chf(s['drift_sensitivity']['q3_q4_maintenance_allocation_drift'])} |",
+    ]
+    schema = (ROOT / "docs" / "appendix-a-data-schema.md").read_text(encoding="utf-8")
+    files = json.loads((ROOT / "data" / "synthetic" / "manifest.json").read_text(encoding="utf-8"))["files"]
+    missing = [q for q in quotes if q not in page]
+    missing += [q for q in (f"| `{f}` | {m['rows']:,} |" for f, m in files.items()) if q not in schema]
+    assert not missing, "chapter 1 or appendix A is stale; expected: " + "; ".join(missing)
+
+
 def test_white_paper_describes_the_current_alerts(summary):
     """Section 6.2, "Alerts", describes these months in words: rewrite it if this fails."""
     h1 = [f"2026-{m:02d}" for m in range(1, 7)]

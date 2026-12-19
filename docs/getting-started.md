@@ -87,12 +87,13 @@ Fork the repository, then allow Actions to create pull requests (Settings, Actio
 Workflow permissions) and, optionally, add a `PRISM17_LLM_API_KEY` repository secret. On the
 third working day of each month the close runs, the agent reviews it, and a pull request
 opens with `REVIEW.md` as its description. A controller fills in `decisions.json` in that
-pull request; merging it locks the month. See [Operations](operations.md) for the full
+pull request; merging it locks the month. See [chapter 5](operations.md) for the full
 timeline and for plugging in real ledger data.
 
 ## Next steps
 
-* [Methodology](methodology.md): the four allocation stages, rounding and the A/E variance in formulas
-* [Controls and audit evidence](controls_and_audit.md): the control matrix and the audit trail
+* [Executive summary](01-executive-summary.md): the problem, the approach and the results
+* [Allocation mathematics](methodology.md): the allocation stages in formulas
+* [Appendix B](controls_and_audit.md): the control matrix and the audit trail
 * [Case study results](case_study/RESULTS.md): what the synthetic Q1-Q4 2026 run produced
 * Found a problem or have a question? [Open an issue](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues).
