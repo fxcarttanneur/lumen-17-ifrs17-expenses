@@ -17,9 +17,14 @@ audit questions sit.
 | If you want to | Read |
 |---|---|
 | Run a monthly close in ten minutes, in the browser or locally | [Getting started](getting-started.md) |
-| Check the maths behind every number | [Methodology](methodology.md) |
-| See what an auditor can test, and which file proves it | [Controls and audit evidence](controls_and_audit.md) |
-| Schedule it, plug in real data or measure your manual baseline | [Operations](operations.md) |
+| Understand what the pipeline does and why | [1. Executive summary](01-executive-summary.md) |
+| Check the maths that takes a posting to its IFRS 17 bucket | [2. Allocation mathematics](methodology.md) |
+| See how cost reaches the groups of contracts without losing a cent | [3. Groups of contracts and exact rounding](03-groups-and-rounding.md) |
+| Follow the actual-versus-expected variance and the unit-cost forecast | [4. Variance analysis and forecast](04-variance-and-forecast.md) |
+| Schedule it, plug in real data or measure your manual baseline | [5. Close acceleration DAG](operations.md) |
+| See what the review agent may do and what a controller signs | [6. AI governance and control gates](06-ai-governance-controls.md) |
+| Look up an input file or an output | [Appendix A. Data schema](appendix-a-data-schema.md) |
+| See what an auditor can test, and which file proves it | [Appendix B. Controls C1 to C11](controls_and_audit.md) |
 | See the Q1-Q4 2026 results on the synthetic insurer | [Case study results](case_study/RESULTS.md) |
 | Read the full argument, with literature and limits | [White paper](paper/prism17_white_paper.md) |
 
@@ -29,8 +34,8 @@ The case study figures come from code, not from a spreadsheet. The
 [case study results](case_study/RESULTS.md), their CSV files and charts are written by
 [`case_study/run_case_study.py`](../case_study/run_case_study.py), which runs the twelve monthly closes on the committed
 synthetic data. Do not edit them by hand. `tests/test_case_study.py` fails CI if a fresh run no longer gives the
-committed figures, or if the results quoted in section 6, the abstract and the conclusion of the
-[white paper](paper/prism17_white_paper.md) differ from them. The charts are not compared. To refresh the results after
+committed figures, or if the results quoted in [chapter 1](01-executive-summary.md), or in section 6, the abstract and the conclusion of
+the [white paper](paper/prism17_white_paper.md), differ from them. The charts are not compared. To refresh the results after
 you change the code or the assumptions, then correct any quoted figure the test lists:
 
 ```bash

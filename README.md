@@ -193,9 +193,13 @@ The documentation is published as a site on GitBook: **[https://fx-cart-tanneur.
 New here? Start with [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17/getting-started), which takes you from nothing to
 a locked monthly close, in the browser or locally. The same pages are in [`docs/`](docs/).
 
-- [Methodology](docs/methodology.md): the maths behind every number
-- [Controls and audit evidence](docs/controls_and_audit.md): control matrix and audit trail
-- [Operations](docs/operations.md): schedule, real data, Airflow / Dagster, measuring the manual baseline
+- [1. Executive summary](docs/01-executive-summary.md)
+- [2. Allocation mathematics](docs/methodology.md), [3. Groups of contracts and exact rounding](docs/03-groups-and-rounding.md)
+  and [4. Variance analysis and forecast](docs/04-variance-and-forecast.md): the maths behind every number
+- [5. Close acceleration DAG](docs/operations.md): schedule, real data, Airflow / Dagster, measuring the manual baseline
+- [6. AI governance and control gates](docs/06-ai-governance-controls.md)
+- [Appendix A. Data schema](docs/appendix-a-data-schema.md), [Appendix B. Controls C1 to C11](docs/controls_and_audit.md)
+  and [Appendix C. References](docs/appendix-c-references.md)
 - [Case study results](docs/case_study/RESULTS.md): the Q1-Q4 2026 run used in the white paper
   (`python case_study/run_case_study.py`, needs `matplotlib`)
 - [White paper](docs/paper/prism17_white_paper.md): IFRS 17 paragraph references checked

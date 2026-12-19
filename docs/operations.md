@@ -1,6 +1,47 @@
-# Operations
+# 5. Close acceleration: the monthly close as a DAG
 
-## Monthly timeline
+The monthly close runs as a fixed chain of steps. Each step uses only the outputs of the steps before it, and the chain
+stops at the first control that fails. This chapter shows the chain, when it runs, what people still do, and how to
+connect it to real data or to another scheduler.
+
+## 5.1 The pipeline DAG
+
+```text
+ five input CSV files
+          |
+          v
+ validate_inputs              schemas.py: every breach is listed and the run is blocked
+          |
+          v
+ run_ae                       controls_and_forecast.py, for each month closed so far this year
+   A     actual ledger, actual keys      (stages 0 to 3, the allocation that is booked)
+   A_pk  actual ledger, plan keys
+   E     plan amounts, plan keys
+          |
+          v
+ reconcile                    five checks to the cent; any difference stops the run
+ staleness_alerts, drift_alerts
+          |
+          v
+ rolling_forecast             maintenance unit cost, four quarters ahead
+          |
+          v
+ Audit Pack                   output/<month>/, with a SHA-256 of every file
+          |
+          v
+ agent_reviewer               review/: proposals, decision form, REVIEW.md
+          |
+          v
+ controller                   decides each exception and signs
+          |
+          v
+ lock                         runs the chain again with the decisions, writes final/
+```
+
+The first five steps are `prism17.pipeline.close_month`. The Audit Pack is written only when every reconciliation
+balances, so nobody reviews figures from a ledger that does not.
+
+## 5.2 Monthly timeline
 
 | When | What | Who |
 |---|---|---|
@@ -13,7 +54,20 @@ A run can also be started by hand (Actions, monthly-ifrs17-close, Run workflow, 
 The close refuses to run for a month that already has a pack in `closes/` or an open
 `close/<month>` branch, so a reviewed or locked month is never overwritten.
 
-## Repository settings for the review gate
+## 5.3 What runs where
+
+| Command or workflow | Purpose |
+|---|---|
+| `python -m prism17.data_generator` | write the synthetic inputs and their manifest |
+| `python -m prism17.pipeline` | close a month, or a year, and write the Audit Pack |
+| `python -m prism17.agent_reviewer` | draft the review and the decision form |
+| `python -m prism17.lock` | apply the decisions, run the close again and lock the month |
+| `monthly_ifrs17_close.yml` | scheduled close, review and pull request |
+| `review_gate.yml` | checks that every exception has a decision and that an approver is named |
+| `lock_close.yml` | locks the month after the merge |
+| `tests.yml` | runs the test suite |
+
+## 5.4 Repository settings for the review gate
 
 - Do not make `decisions-complete` a required status check on all of `main`: the gate runs
   only on pull requests that change a `decisions.json`, so other pull requests would wait
@@ -26,14 +80,14 @@ The close refuses to run for a month that already has a pack in `closes/` or an 
 - The lock step checks that the data it re-runs on have the same input manifest as the
   reviewed pack, that every exception has a decision and that no other posting does.
 
-## Connecting real data
+## 5.5 Connecting real data
 
-Replace `data/synthetic/` with an extract in the same layout (see the README table).
+Replace `data/synthetic/` with an extract in the same layout (see [Appendix A](appendix-a-data-schema.md)).
 `schemas.py` defines exactly what is accepted. Cost centres and the step-down order live in
 `prism17/config.py`. Keep real data out of a public repository: point the workflow at a
 private data source instead of committing files.
 
-## Enterprise schedulers
+## 5.6 Enterprise schedulers
 
 The pipeline is four commands, so any scheduler can run it:
 
@@ -51,7 +105,7 @@ python -m prism17.lock --pack <dir>/<YYYY-MM> --data <dir>
 - **Dagster:** assets `audit_pack` -> `review` -> `locked_close`, a schedule with the
   same guard, and an asset check that wraps `lock --check`.
 
-## Measuring the manual baseline
+## 5.7 Measuring the manual baseline
 
 The white paper compares the pipeline with the current process using measured figures
 only. To measure the manual process, log one or more real closes:
@@ -68,3 +122,8 @@ only. To measure the manual process, log one or more real closes:
 
 Compare like with like: machine time of the pipeline plus the controller's review time
 (measured on the same months) against the logged manual time.
+
+## 5.8 What stays with people
+
+The pipeline does the arithmetic and checks it. People still own the attribution keys and the studies behind them, the
+choice of support drivers, the alert thresholds, and the decision on every unclear posting.

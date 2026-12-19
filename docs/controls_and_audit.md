@@ -1,8 +1,10 @@
-# Controls and audit evidence
+# Appendix B. Controls C1 to C11 and audit evidence
 
 This is the control matrix an auditor or a service-organisation report (ISAE 3402 /
 SOC 1 style) would test. Each control says what it prevents, how it works, and which
-file proves that it ran.
+file proves that it ran. [Chapter 6](06-ai-governance-controls.md) explains how the gates fit into the close.
+
+## B.1 Control matrix
 
 | # | Control objective | Control | Type | Evidence |
 |---|---|---|---|---|
@@ -18,7 +20,7 @@ file proves that it ran.
 | C10 | The AI cannot alter numbers | the agent writes proposals only; LLM answers are schema-checked per posting; commentary with figures not in the Audit Pack is dropped | preventive, automated | `agent_reviewer.py`, tests `tests/test_agent_and_lock.py` |
 | C11 | Change management | every code change runs the test suite in CI | preventive | `tests.yml` runs |
 
-## Audit trail for one posting
+## B.2 Audit trail for one posting
 
 1. `gl_trial_balance.csv` holds the posting as received.
 2. `allocation_ledger.csv` shows each piece it was split into, the bucket and the rule.
@@ -27,13 +29,13 @@ file proves that it ran.
    approver), then `final/allocation_ledger.csv` with rule `hitl_approved_reclassification`.
 4. `final/groups_of_contracts.csv` (`csm_input.csv`) shows the group of contracts it reached.
 
-## Reproducibility
+## B.3 Reproducibility
 
 Given the same input files and engine version, every output is identical (except the
 `run_at` timestamp). The synthetic inputs are reproducible from the seed, and
 `manifest.json` holds their hashes.
 
-## Limits
+## B.4 Limits
 
 - The keyword rules and the 180-day / 3-point thresholds are policy choices; an insurer
   should set them in its expense policy and have them approved.

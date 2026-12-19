@@ -4,3 +4,7 @@ root: ./docs/
 structure:
   readme: README.md
   summary: SUMMARY.md
+
+# Pages that moved in the navigation keep their old addresses.
+redirects:
+  reference/controls_and_audit: controls_and_audit.md
