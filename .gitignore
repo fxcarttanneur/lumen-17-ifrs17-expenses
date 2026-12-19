@@ -13,3 +13,4 @@ lite/_content/
 lite/_wheels/
 .jupyterlite.doit.db
 lite/.jupyterlite.doit.db
+lite/.cache/
