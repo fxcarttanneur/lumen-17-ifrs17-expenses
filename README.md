@@ -17,16 +17,19 @@ Margin; **non-attributable** costs go straight to P&L. Hybrid cost centres such 
 IT, Actuarial, Legal, HR and Facilities serve both, and that split is where most
 judgement, error and audit questions sit.
 
-> **Part of the Prism series.** Each project is a separate, self-contained case study on synthetic data, and
-> neither one needs the other to run.
+> **Part of the Prism series.** Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
 >
 > | Project | Business | IFRS 17 model | Question it answers |
-> |---|---|---|---|
-> | **Prism-17** (this repository) | Life | expenses flow through the Contractual Service Margin | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
-> | [Prism-PC-Bridge](https://github.com/fxcarttanneur/prism-pc-bridge) | Property & Casualty | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+> | :-- | :-- | :-- | :-- |
+> | **Prism-17** (this repository) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
+> | [Prism-CSM](https://github.com/fxcarttanneur/prism-csm-ifrs17-reconciler) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
+> | [Prism-PC-Bridge](https://github.com/fxcarttanneur/prism-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+> | [Prism-RI](https://github.com/fxcarttanneur/prism-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 >
-> What the two share is the expense method: the same B65/B66 split by a step-down of support costs. Each repository
-> has its own implementation; no code is shared.
+> Prism-CSM takes the attributable expenses of Prism-17 as an input; a copy of that data is in its repository.
+> Prism-PC-Bridge uses the same B65/B66 step-down method. No code is shared between the repositories.
+>
+> [Prism Suite](https://github.com/fxcarttanneur/prism-suite) runs the four modules in one close from a single command line.
 
 > **Status:** working prototype on synthetic data: guardrails, allocation engine, controls,
 > review agent, human sign-off and the monthly GitHub Actions close, with documentation and
