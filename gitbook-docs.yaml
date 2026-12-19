@@ -52,3 +52,15 @@ site:
           default: true
           content:
             directory: null
+    - type: section
+      key: section-3
+      title: Prism-CSM
+      path: prism-csm
+      children:
+        - type: space
+          key: space-3
+          title: Prism-CSM
+          path: prism-csm
+          default: true
+          content:
+            directory: null
