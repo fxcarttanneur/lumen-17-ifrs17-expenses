@@ -20,7 +20,7 @@ Each project has a notebook that runs its close inside the web page (JupyterLite
 | Project | Run in your browser | Source | Archive |
 | --- | --- | --- | --- |
 | Prism-17 | [Monthly close notebook](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb) | [GitHub](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | [DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978) |
-| Prism-CSM | [Quarterly CSM close notebook](https://fxcarttanneur.github.io/prism-csm-ifrs17-reconciler/lab/index.html?path=01_quarterly_csm_close.ipynb) | [GitHub](https://github.com/fxcarttanneur/prism-csm-ifrs17-reconciler) | Zenodo DOI with the v1.0.0 release |
+| Prism-CSM | [Quarterly CSM close notebook](https://fxcarttanneur.github.io/prism-csm-ifrs17-reconciler/lab/index.html?path=01_quarterly_csm_close.ipynb) | [GitHub](https://github.com/fxcarttanneur/prism-csm-ifrs17-reconciler) | [DOI 10.5281/zenodo.25410862](https://doi.org/10.5281/zenodo.25410862) |
 | Prism-PC-Bridge | [Combined Ratio walk notebook](https://fxcarttanneur.github.io/prism-pc-bridge/lab/index.html?path=01_pc_combined_ratio_walk.ipynb) | [GitHub](https://github.com/fxcarttanneur/prism-pc-bridge) | [DOI 10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818) |
 | Prism-RI | [Gross-to-net walk notebook](https://fxcarttanneur.github.io/prism-ri/lab/index.html?path=01_ri_gross_to_net_walk.ipynb) | [GitHub](https://github.com/fxcarttanneur/prism-ri) | [DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819) |
 
