@@ -8,7 +8,7 @@ Life insurers reporting under IFRS 17 must separate expenses that are directly a
 
 This paper presents Prism-17, an open-source Python pipeline designed to replace this workbook process. It separates auditable deterministic arithmetic (a matrix step-down cascade, signed-off attribution keys, exact cent rounding, a three-way actual-versus-expected decomposition) from an AI review agent that may only propose classifications for unclear postings. A named controller approves every proposal before the month is locked.
 
-On a synthetic mid-sized life insurer (Term Life and Endowment, 2019 to 2026 cohorts, 1,521 postings totalling CHF 71.7 million in 2026), twelve monthly cycles ran in 7.6 seconds of machine time in total, and all 120 reconciliation checks balanced to the cent. A conservative default kept CHF 0.73 million of unexplained grey-area cost out of the attributable buckets. Separately, the variance decomposition isolated a 4-point Actuarial key change as CHF 189,356 of maintenance cost over Q3 and Q4. No comparison with a manual close is reported; instead, the paper specifies a protocol for measuring one, since claims about close-cycle time require measured data.
+On a synthetic mid-sized life insurer (Term Life and Endowment, 2019 to 2026 cohorts, 1,521 postings totalling CHF 71.7 million in 2026), twelve monthly cycles ran in 7.5 seconds of machine time in total, and all 120 reconciliation checks balanced to the cent. A conservative default kept CHF 0.73 million of unexplained grey-area cost out of the attributable buckets. Separately, the variance decomposition isolated a 4-point Actuarial key change as CHF 189,356 of maintenance cost over Q3 and Q4. No comparison with a manual close is reported; instead, the paper specifies a protocol for measuring one, since claims about close-cycle time require measured data.
 
 **Keywords:** IFRS 17, expense attribution, life insurance, Contractual Service Margin, cost allocation, financial close automation, AI governance, human-in-the-loop
 
@@ -160,7 +160,7 @@ An agent that can only propose cannot inflate the CSM, however confident it is. 
 
 ## 6. Empirical case study: a synthetic life insurer, Q1 to Q4 2026
 
-Twelve monthly closes of a synthetic insurer balanced to the cent, ran in 7.6 seconds of machine time in total, and surfaced each of the three planted problems in the month it occurred.
+Twelve monthly closes of a synthetic insurer balanced to the cent, ran in 7.5 seconds of machine time in total, and surfaced each of the three planted problems in the month it occurred.
 
 ### 6.1 Set-up
 
@@ -176,7 +176,7 @@ In addition, about 7% of postings in hybrid centres carry a vague description su
 
 | Measure | Result |
 | --- | --- |
-| Machine time, 12 full cycles (close, review, lock) | 7.6 s in total; longest cycle 1.1 s |
+| Machine time, 12 full cycles (close, review, lock) | 7.5 s in total; longest cycle 1.1 s |
 | Reconciliation checks | 120 run, all at CHF 0.00 difference |
 | Exceptions caught by the conservative default | 30 postings, CHF 1,103,069 |
 | Reclassified after agent proposal and sign-off | 7 postings, CHF 193,053 |

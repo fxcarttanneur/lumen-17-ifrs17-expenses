@@ -12,11 +12,17 @@ The controller is *simulated*: it accepts the agent's recommendation when the ag
 recommends a reclassification and keeps the P&L default otherwise. This isolates the
 mechanics; it says nothing about how often a real controller would agree.
 
-    python case_study/run_case_study.py            # writes docs/case_study/
+    python case_study/run_case_study.py            # writes docs/case_study/ (needs matplotlib)
+    python case_study/run_case_study.py --check    # fails if the committed results are stale
+
+``--check`` recomputes every accounting figure and compares the result files with the committed ones. Run times and
+the machine they were measured on differ from run to run, so it takes those from the committed files. The charts are
+not compared.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import platform
 import shutil
@@ -26,11 +32,7 @@ import time
 from decimal import Decimal
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import pandas as pd  # noqa: E402
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -47,6 +49,7 @@ OUT = ROOT / "docs" / "case_study"
 MONTHS = [f"2026-{m:02d}" for m in range(1, 13)]
 D = Decimal
 ZERO = D("0.00")
+TIMINGS = ["t_close_s", "t_agent_s", "t_lock_s"]
 
 # Illustrative valuation assumptions for the unit-cost sensitivity (not from IFRS 17)
 REMAINING_YEARS = 12
@@ -155,7 +158,16 @@ def drift_sensitivity(var: pd.DataFrame) -> dict:
 # --------------------------------------------------------------------------- #
 # Figures
 # --------------------------------------------------------------------------- #
+def pyplot():
+    """Imported here so that --check runs without matplotlib."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    return plt
+
+
 def fig_buckets(df: pd.DataFrame, path: Path) -> None:
+    plt = pyplot()
     fig, ax = plt.subplots(figsize=(9, 4.2))
     x = range(len(df))
     acq = [float(v) / 1e6 for v in df["acq_final"]]
@@ -177,6 +189,7 @@ def fig_buckets(df: pd.DataFrame, path: Path) -> None:
 
 def fig_variance(var: pd.DataFrame, path: Path) -> None:
     mt = var[var["bucket"] == Bucket.ATTR_MAINT.value].reset_index(drop=True)
+    plt = pyplot()
     fig, ax = plt.subplots(figsize=(9, 4.2))
     x = list(range(len(mt)))
     comps = [("volume_variance", "Volume", "#7a7a7a"), ("unit_cost_variance", "Unit cost", "#2f5d8a"),
@@ -208,6 +221,7 @@ def fig_variance(var: pd.DataFrame, path: Path) -> None:
 
 
 def fig_runtime(df: pd.DataFrame, path: Path) -> None:
+    plt = pyplot()
     fig, ax = plt.subplots(figsize=(9, 3.6))
     x = list(range(len(df)))
     c, a, lk = df["t_close_s"].tolist(), df["t_agent_s"].tolist(), df["t_lock_s"].tolist()
@@ -234,8 +248,7 @@ def md_table(df: pd.DataFrame, cols: list[str], money: set[str] = frozenset()) -
     return head + body
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+def compute() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, float]:
     work = Path(tempfile.mkdtemp(prefix="prism17_case_"))
     try:
         t0 = time.perf_counter()
@@ -243,20 +256,15 @@ def main() -> None:
         total_seconds = time.perf_counter() - t0
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    nofb = counterfactual_no_fallback()
-    var = variance_table()
+    return cycle, counterfactual_no_fallback(), variance_table(), total_seconds
+
+
+def render(cycle: pd.DataFrame, nofb: pd.DataFrame, var: pd.DataFrame, total_seconds: float,
+           environment: dict) -> dict[str, str]:
+    """The text of every result file, by file name."""
     sens = drift_sensitivity(var)
-
-    cycle.to_csv(OUT / "monthly_cycle.csv", index=False)
-    nofb.to_csv(OUT / "counterfactual_no_fallback.csv", index=False)
-    var.to_csv(OUT / "variance.csv", index=False)
-    fig_buckets(cycle, OUT / "fig_buckets.png")
-    fig_variance(var, OUT / "fig_variance_maintenance.png")
-    fig_runtime(cycle, OUT / "fig_runtime.png")
-
     summary = {
-        "environment": {"python": platform.python_version(), "machine": platform.machine(),
-                        "system": platform.system()},
+        "environment": environment,
         "months": len(cycle),
         "postings": int(cycle["n_postings"].sum()),
         "gl_total": str(sum(cycle["gl_total"], ZERO)),
@@ -272,8 +280,6 @@ def main() -> None:
         "alerts": {m: a for m, a in zip(cycle["month"], cycle["alerts"]) if a},
         "drift_sensitivity": sens,
     }
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-
     md = ["# Case study results (generated)", "",
           "Produced by `python case_study/run_case_study.py`. Do not edit by hand.", "",
           "## Summary", "", "```json", json.dumps(summary, indent=2), "```", "",
@@ -292,9 +298,47 @@ def main() -> None:
                     "total_variance"}),
           "![Buckets](fig_buckets.png)", "", "![Variance](fig_variance_maintenance.png)", "",
           "![Runtime](fig_runtime.png)", ""]
-    (OUT / "RESULTS.md").write_text("\n".join(md))
-    print(json.dumps(summary, indent=2))
+    return {
+        "monthly_cycle.csv": cycle.to_csv(index=False, lineterminator="\n"),
+        "counterfactual_no_fallback.csv": nofb.to_csv(index=False, lineterminator="\n"),
+        "variance.csv": var.to_csv(index=False, lineterminator="\n"),
+        "summary.json": json.dumps(summary, indent=2) + "\n",
+        "RESULTS.md": "\n".join(md),
+    }
+
+
+def stale_files() -> list[str]:
+    """Names of the committed result files whose accounting figures differ from a fresh run."""
+    cycle, nofb, var, _ = compute()
+    committed = json.loads((OUT / "summary.json").read_text(encoding="utf-8"))
+    measured = pd.read_csv(OUT / "monthly_cycle.csv")
+    if len(measured) != len(cycle):
+        return ["monthly_cycle.csv"]
+    cycle[TIMINGS] = measured[TIMINGS]
+    files = render(cycle, nofb, var, committed["total_machine_seconds_12_cycles"], committed["environment"])
+    return [name for name, text in files.items() if (OUT / name).read_text(encoding="utf-8") != text]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true", help="compare with the committed results, write nothing")
+    if ap.parse_args(argv).check:
+        stale = stale_files()
+        print("docs/case_study is " + (f"stale ({', '.join(stale)}): run case_study/run_case_study.py"
+                                       if stale else "current"))
+        return 1 if stale else 0
+    OUT.mkdir(parents=True, exist_ok=True)
+    cycle, nofb, var, total_seconds = compute()
+    environment = {"python": platform.python_version(), "machine": platform.machine(), "system": platform.system()}
+    files = render(cycle, nofb, var, total_seconds, environment)
+    for name, text in files.items():
+        (OUT / name).write_text(text, encoding="utf-8", newline="\n")
+    fig_buckets(cycle, OUT / "fig_buckets.png")
+    fig_variance(var, OUT / "fig_variance_maintenance.png")
+    fig_runtime(cycle, OUT / "fig_runtime.png")
+    print(files["summary.json"])
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

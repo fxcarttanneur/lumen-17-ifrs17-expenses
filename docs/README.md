@@ -28,13 +28,15 @@ audit questions sit.
 The case study figures come from code, not from a spreadsheet. The
 [case study results](case_study/RESULTS.md), their CSV files and charts are written by
 [`case_study/run_case_study.py`](../case_study/run_case_study.py), which runs the twelve monthly closes on the committed
-synthetic data. Do not edit them by hand. The [white paper](paper/prism17_white_paper.md) quotes these results in its
-text, and CI does not compare the two, so check the quoted figures whenever you regenerate the results. To refresh them
-after you change the code or the assumptions:
+synthetic data. Do not edit them by hand. `tests/test_case_study.py` fails CI if a fresh run no longer gives the
+committed figures, or if the results quoted in section 6, the abstract and the conclusion of the
+[white paper](paper/prism17_white_paper.md) differ from them. The charts are not compared. To refresh the results after
+you change the code or the assumptions, then correct any quoted figure the test lists:
 
 ```bash
 pip install -e . matplotlib
-python case_study/run_case_study.py     # rewrite docs/case_study/
+python case_study/run_case_study.py            # rewrite docs/case_study/
+python case_study/run_case_study.py --check    # what CI runs (through pytest)
 ```
 
 Run times vary from one machine to the next; the accounting figures do not.
