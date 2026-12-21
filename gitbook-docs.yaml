@@ -64,3 +64,15 @@ site:
           default: true
           content:
             directory: null
+    - type: section
+      key: section-4
+      title: Prism-AoM
+      path: prism-aom
+      children:
+        - type: space
+          key: space-4
+          title: Prism-AoM
+          path: prism-aom
+          default: true
+          content:
+            directory: ./prism-aom
