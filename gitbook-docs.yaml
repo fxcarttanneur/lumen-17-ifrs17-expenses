@@ -75,4 +75,4 @@ site:
           path: prism-aom
           default: true
           content:
-            directory: ./prism-aom
+            directory: null
