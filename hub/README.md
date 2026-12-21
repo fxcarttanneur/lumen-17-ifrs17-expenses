@@ -28,6 +28,8 @@ Five companion case studies of IFRS 17 in practice: three for life insurers and 
 
 `prism run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `prism status` shows which modules are installed, with their versions and DOIs, and `prism bundle-docs` packages the five projects' code, notebooks and white papers into one release archive.
 
+**What it changes in the close.** For a composite insurer running all five modules, the modules' own figures put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. See [Close KPIs](close-kpis.md) for every figure and its source.
+
 ## Run them in your browser
 
 Each project has a notebook that runs its close inside the web page (JupyterLite and Pyodide). You install nothing, and no data leaves your browser.
