@@ -1,6 +1,6 @@
 # Appendix C. References
 
-These are the sources cited in the [white paper](paper/prism17_white_paper.md), by subject.
+These are the sources cited in the [white paper](paper/lumen17_white_paper.md), by subject.
 
 ## C.1 Accounting standard
 

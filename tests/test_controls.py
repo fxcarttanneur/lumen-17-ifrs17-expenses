@@ -4,9 +4,9 @@ from decimal import Decimal
 import pandas as pd
 import pytest
 
-from prism17 import pipeline
-from prism17.allocator import keys_as_shares, keys_for_month, plan_keys
-from prism17.controls_and_forecast import drift_alerts, reconcile, rolling_forecast, run_ae, staleness_alerts
+from lumen17 import pipeline
+from lumen17.allocator import keys_as_shares, keys_for_month, plan_keys
+from lumen17.controls_and_forecast import drift_alerts, reconcile, rolling_forecast, run_ae, staleness_alerts
 
 D = Decimal
 MONTHS = [f"2026-{m:02d}" for m in range(1, 13)]
@@ -37,7 +37,7 @@ def test_stale_actuarial_study_flagged_in_h1(inputs):
 
 @pytest.fixture(scope="module")
 def ae(data_dir):
-    from prism17.schemas import load_inputs
+    from lumen17.schemas import load_inputs
     inp = load_inputs(data_dir)
     pk = plan_keys(inp.attribution_keys, 2026)
     out = {}

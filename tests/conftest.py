@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from prism17.data_generator import GeneratorConfig, generate
-from prism17.schemas import load_inputs
+from lumen17.data_generator import GeneratorConfig, generate
+from lumen17.schemas import load_inputs
 
 
 @pytest.fixture(scope="session")

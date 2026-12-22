@@ -3,8 +3,8 @@ from decimal import Decimal
 import pandas as pd
 import pytest
 
-from prism17.allocator import allocate_month, is_vague, keys_as_shares, keys_for_month, split_exact
-from prism17.config import COST_CENTERS, HYBRID_OPERATIONAL, SUPPORT_ORDER, Bucket
+from lumen17.allocator import allocate_month, is_vague, keys_as_shares, keys_for_month, split_exact
+from lumen17.config import COST_CENTERS, HYBRID_OPERATIONAL, SUPPORT_ORDER, Bucket
 
 MONTHS = [f"2026-{m:02d}" for m in range(1, 13)]
 D = Decimal
@@ -12,7 +12,7 @@ D = Decimal
 
 @pytest.fixture(scope="module")
 def results(data_dir):
-    from prism17.schemas import load_inputs
+    from lumen17.schemas import load_inputs
     inp = load_inputs(data_dir)
     out = {}
     for m in MONTHS:
@@ -117,7 +117,7 @@ def test_stage1_matrix_rows_sum_to_one(results):
 
 
 def test_turning_off_fallback_keeps_totals(data_dir):
-    from prism17.schemas import load_inputs
+    from lumen17.schemas import load_inputs
     inp = load_inputs(data_dir)
     k = keys_as_shares(keys_for_month(inp.attribution_keys, "2026-05"))
     r = allocate_month(inp.gl_trial_balance, inp.support_drivers, k, inp.portfolio, "2026-05", apply_fallback=False)

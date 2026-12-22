@@ -1,12 +1,12 @@
-# Prism-17: IFRS 17 expense attribution for life insurers
+# Lumen-17: IFRS 17 expense attribution for life insurers
 
-[![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17)
-[![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
+[![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17)
+[![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092978.svg)](https://doi.org/10.5281/zenodo.25092978)
-[![Tests](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/actions/workflows/tests.yml)
+[![Tests](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Prism-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
+Lumen-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
 expenses into IFRS 17 buckets, allocates grey-area overheads, runs audit controls
 and forecasts unit costs. It replaces the monthly Excel mapping workbook with a
 reproducible, testable process.
@@ -17,17 +17,17 @@ Margin; **non-attributable** costs go straight to P&L. Hybrid cost centres such 
 IT, Actuarial, Legal, HR and Facilities serve both, and that split is where most
 judgement, error and audit questions sit.
 
-> **Part of the Lumen series.** Each project is a separate, self-contained case study on synthetic data, and none needs another to run. The series was called Prism until December 2026; Prism-17 keeps its original name.
+> **Part of the Lumen series.** Each project is a separate, self-contained case study on synthetic data, and none needs another to run. The series was called Prism until December 2026.
 >
 > | Project | Business | IFRS 17 model | Question it answers |
 > | :-- | :-- | :-- | :-- |
-> | **Prism-17** (this repository) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
+> | **Lumen-17** (this repository) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
 > | [Lumen-CSM](https://github.com/fxcarttanneur/lumen-csm-ifrs17-reconciler) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
 > | [Lumen-AoM](https://github.com/fxcarttanneur/lumen-aom) | Life | analysis of movement of the liability for remaining coverage (IFRS 17.40-52, 101-104), GMM and VFA | why the BEL, RA and CSM moved, step by step, and what the CFO should say about it |
 > | [Lumen-PC-Bridge](https://github.com/fxcarttanneur/lumen-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
 > | [Lumen-RI](https://github.com/fxcarttanneur/lumen-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 >
-> Lumen-CSM takes the attributable expenses of Prism-17 as an input; a copy of that data is in its repository.
+> Lumen-CSM takes the attributable expenses of Lumen-17 as an input; a copy of that data is in its repository.
 > Lumen-PC-Bridge uses the same B65/B66 step-down method. No code is shared between the repositories.
 >
 > [Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) runs the five modules in one close from a single command line.
@@ -46,11 +46,11 @@ and drafts commentary. A human approves every reclassification before the close 
 
 ```bash
 pip install -e ".[dev]"            # add ,agent for the optional LLM mode
-python -m prism17.data_generator --year 2026 --seed 17 --out data/synthetic
-python -m prism17.pipeline --year 2026 --out output      # or --month 2026-09
-python -m prism17.agent_reviewer --pack output/2026-07   # writes output/2026-07/review/
+python -m lumen17.data_generator --year 2026 --seed 17 --out data/synthetic
+python -m lumen17.pipeline --year 2026 --out output      # or --month 2026-09
+python -m lumen17.agent_reviewer --pack output/2026-07   # writes output/2026-07/review/
 # edit output/2026-07/review/decisions.json, then:
-python -m prism17.lock --pack output/2026-07             # writes output/2026-07/final/
+python -m lumen17.lock --pack output/2026-07             # writes output/2026-07/final/
 pytest
 ```
 
@@ -58,7 +58,7 @@ A full year closes in about four seconds. Each month writes an Audit Pack to `ou
 
 ## Run in your browser
 
-[**Open the notebooks**](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb): Python runs in the page (JupyterLite and
+[**Open the notebooks**](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb): Python runs in the page (JupyterLite and
 Pyodide), so there is nothing to install and no data leaves the browser. Four notebooks walk
 through a monthly close on the synthetic insurer:
 
@@ -111,7 +111,7 @@ and published to GitHub Pages by `.github/workflows/jupyterlite.yml` on every pu
 | `attribution_keys.csv` | Stage 2 keys for hybrid centres, with basis, study date, owner and sign-off |
 | `manifest.json` | seed, parameters and SHA-256 of every file |
 
-## Guardrails (`prism17/schemas.py`)
+## Guardrails (`lumen17/schemas.py`)
 
 The run is blocked, with every breach listed, if:
 
@@ -124,7 +124,7 @@ The run is blocked, with every breach listed, if:
 
 All amounts and shares are parsed as `Decimal` from text, never through floats.
 
-## How the engine works (`prism17/allocator.py`)
+## How the engine works (`lumen17/allocator.py`)
 
 | Stage | What happens |
 |---|---|
@@ -136,7 +136,7 @@ All amounts and shares are parsed as `Decimal` from text, never through floats.
 Every split rounds to the cent with the largest-remainder method, so it returns exactly what
 it was given. All arithmetic is `Decimal`; the Stage 1 matrix uses numpy with `dtype=object`.
 
-## Controls and analysis (`prism17/controls_and_forecast.py`)
+## Controls and analysis (`lumen17/controls_and_forecast.py`)
 
 - **Reconciliation:** allocated total = GL total, buckets = ledger, groups of contracts =
   attributable buckets, support cost fully cascaded. Any difference, even one cent, stops the run.
@@ -155,7 +155,7 @@ it was given. All arithmetic is `Decimal`; the Stage 1 matrix uses numpy with `d
 - **Rolling forecast:** maintenance cost per policy per month, based on the last three closed
   months and inflated quarterly (2% a year by default), four quarters ahead.
 
-## Review agent and human sign-off (`prism17/agent_reviewer.py`, `prism17/lock.py`)
+## Review agent and human sign-off (`lumen17/agent_reviewer.py`, `lumen17/lock.py`)
 
 The agent reads the month's Audit Pack and writes `review/REVIEW.md` (executive summary,
 alerts, variance tables, proposals), `proposals.json` and `decisions.json`. It **never
@@ -164,11 +164,11 @@ changes the books**: every decision starts as `pending`.
 | Mode | When | How it proposes |
 |---|---|---|
 | offline (default, free) | no API key | 1) a mapping a controller already approved for the same centre, vendor and text; 2) the vendor's clearly described postings in the same centre, classified by transparent IFRS 17.B65/B66 keyword rules; 3) otherwise keep the P&L default |
-| llm (optional) | `PRISM17_LLM_API_KEY` set | the same evidence goes to a large language model (model set with `PRISM17_MODEL`) with a JSON schema; invalid answers fall back to offline per posting, and commentary quoting a figure not in the Audit Pack is dropped |
+| llm (optional) | `LUMEN17_LLM_API_KEY` set | the same evidence goes to a large language model (model set with `LUMEN17_MODEL`) with a JSON schema; invalid answers fall back to offline per posting, and commentary quoting a figure not in the Audit Pack is dropped |
 
 The model API is pay-per-use, not free; a monthly review is a handful of short requests.
 
-A controller sets each `decision` and `approved_by`. `prism17.lock` refuses while anything
+A controller sets each `decision` and `approved_by`. `lumen17.lock` refuses while anything
 is pending, re-runs the whole close with the approved reclassifications (all controls
 again, to the cent), writes `final/csm_input.csv` and `final/lock_manifest.json`, and adds
 each decision to `governance/approved_mappings.csv` so the agent can reuse it. Only
@@ -185,13 +185,13 @@ locked again.
 | `tests.yml` | every push | runs the test suite |
 
 To use it on your fork: allow Actions to create pull requests (Settings, Actions, General,
-Workflow permissions), and optionally add a `PRISM17_LLM_API_KEY` repository secret. If
+Workflow permissions), and optionally add a `LUMEN17_LLM_API_KEY` repository secret. If
 `main` is protected, let the Actions bot push or change the lock step to open a pull request.
 
 ## Documentation
 
-The documentation is published as a site on GitBook: **[https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17)**.
-New here? Start with [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17/getting-started), which takes you from nothing to
+The documentation is published as a site on GitBook: **[https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17)**.
+New here? Start with [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17/getting-started), which takes you from nothing to
 a locked monthly close, in the browser or locally. The same pages are in [`docs/`](docs/).
 
 - [1. Executive summary](docs/01-executive-summary.md)
@@ -203,7 +203,7 @@ a locked monthly close, in the browser or locally. The same pages are in [`docs/
   and [Appendix C. References](docs/appendix-c-references.md)
 - [Case study results](docs/case_study/RESULTS.md): the Q1-Q4 2026 run used in the white paper
   (`python case_study/run_case_study.py`, needs `matplotlib`)
-- [White paper](docs/paper/prism17_white_paper.md): IFRS 17 paragraph references checked
+- [White paper](docs/paper/lumen17_white_paper.md): IFRS 17 paragraph references checked
   against the IFRS Foundation text
 
 ## Roadmap
@@ -226,7 +226,7 @@ button gives them in APA and BibTeX.
 ## Author
 
 Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur)).
-Questions and corrections are welcome through the [issue tracker](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues).
+Questions and corrections are welcome through the [issue tracker](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues).
 
 ## Licence
 

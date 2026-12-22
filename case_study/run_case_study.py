@@ -37,12 +37,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from prism17 import agent_reviewer, lock  # noqa: E402
-from prism17.allocator import allocate_month, keys_as_shares, keys_for_month, plan_keys  # noqa: E402
-from prism17.config import Bucket  # noqa: E402
-from prism17.controls_and_forecast import run_ae  # noqa: E402
-from prism17.pipeline import close_month  # noqa: E402
-from prism17.schemas import load_inputs  # noqa: E402
+from lumen17 import agent_reviewer, lock  # noqa: E402
+from lumen17.allocator import allocate_month, keys_as_shares, keys_for_month, plan_keys  # noqa: E402
+from lumen17.config import Bucket  # noqa: E402
+from lumen17.controls_and_forecast import run_ae  # noqa: E402
+from lumen17.pipeline import close_month  # noqa: E402
+from lumen17.schemas import load_inputs  # noqa: E402
 
 DATA = ROOT / "data" / "synthetic"
 OUT = ROOT / "docs" / "case_study"
@@ -249,7 +249,7 @@ def md_table(df: pd.DataFrame, cols: list[str], money: set[str] = frozenset()) -
 
 
 def compute() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, float]:
-    work = Path(tempfile.mkdtemp(prefix="prism17_case_"))
+    work = Path(tempfile.mkdtemp(prefix="lumen17_case_"))
     try:
         t0 = time.perf_counter()
         cycle = run_cycle(work)

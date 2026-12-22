@@ -1,5 +1,5 @@
 {
-  "generator": "prism17.data_generator",
+  "generator": "lumen17.data_generator",
   "version": "0.1.0",
   "year": 2026,
   "seed": 17,

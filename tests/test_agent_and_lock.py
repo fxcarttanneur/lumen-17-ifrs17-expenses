@@ -5,10 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from prism17 import agent_reviewer as ag
-from prism17 import lock as lk
-from prism17.calendar_utils import nth_working_day, previous_month
-from prism17.pipeline import close_month
+from lumen17 import agent_reviewer as ag
+from lumen17 import lock as lk
+from lumen17.calendar_utils import nth_working_day, previous_month
+from lumen17.pipeline import close_month
 
 D = Decimal
 
@@ -223,5 +223,5 @@ def test_earlier_locked_months_feed_the_variance_history(data_dir, tmp_path):
     assert exc
     pid = exc[0]["posting_id"]
     (final / "lock_manifest.json").write_text(json.dumps({"decisions": {pid: "attributable_maintenance"}}))
-    from prism17.pipeline import locked_overrides
+    from lumen17.pipeline import locked_overrides
     assert locked_overrides(tmp_path, "2026-01") == {pid: "attributable_maintenance"}

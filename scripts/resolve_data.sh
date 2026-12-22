@@ -7,6 +7,6 @@ COMMITTED_YEAR=$(python -c 'import json; print(json.load(open("data/synthetic/ma
 if [ "$YEAR" = "$COMMITTED_YEAR" ]; then
   echo "data/synthetic"
 else
-  python -m prism17.data_generator --year "$YEAR" --seed 17 --out "data/generated/$YEAR" > /dev/null
+  python -m lumen17.data_generator --year "$YEAR" --seed 17 --out "data/generated/$YEAR" > /dev/null
   echo "data/generated/$YEAR"
 fi

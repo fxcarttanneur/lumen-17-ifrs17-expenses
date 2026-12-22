@@ -1,6 +1,6 @@
 # Governance register
 
-`approved_mappings.csv` is written by `python -m prism17.lock`. Each row is one decision a
+`approved_mappings.csv` is written by `python -m lumen17.lock`. Each row is one decision a
 named controller took on an exception (cost centre, vendor, description, decision,
 approver, timestamp, month). The review agent reads it first. A decision on a posting
 with a specific description is proposed again, with its source, when the same centre,

@@ -1,7 +1,7 @@
 # Appendix A. Data schema
 
 The close reads five CSV files from the folder given by `--data` (`data/synthetic/` by default).
-`python -m prism17.data_generator` writes them, with a sixth file for reference and `manifest.json`, which holds the
+`python -m lumen17.data_generator` writes them, with a sixth file for reference and `manifest.json`, which holds the
 seed and a SHA-256 of each file. `schemas.load_inputs` reads every column as text, so amounts keep their exact digits,
 and `schemas.validate_inputs` blocks the run if a required column is missing or a rule below is broken. To run the close
 on other data, supply files in the same layout.

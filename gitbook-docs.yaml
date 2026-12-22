@@ -16,13 +16,13 @@ site:
           content:
             directory: ./hub
     - type: section
-      key: section-prism-17
-      title: Prism-17
-      path: prism-17
+      key: section-lumen-17
+      title: Lumen-17
+      path: lumen-17
       children:
         - type: space
-          key: prism-17
-          title: Prism-17
+          key: lumen-17
+          title: Lumen-17
           path: docs
           default: true
           content:

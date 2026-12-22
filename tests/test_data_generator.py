@@ -3,8 +3,8 @@ from decimal import Decimal
 
 import pandas as pd
 
-from prism17.config import COST_CENTERS, HYBRID_OPERATIONAL
-from prism17.data_generator import GeneratorConfig, generate
+from lumen17.config import COST_CENTERS, HYBRID_OPERATIONAL
+from lumen17.data_generator import GeneratorConfig, generate
 
 
 def test_same_seed_gives_identical_files(data_dir, tmp_path):

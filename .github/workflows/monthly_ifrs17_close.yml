@@ -31,7 +31,7 @@ jobs:
       - name: Gate - 3rd working day (scheduled runs only)
         id: gate
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || python -m prism17.calendar_utils --nth-working-day 3; then
+          if [ "${{ github.event_name }}" != "schedule" ] || python -m lumen17.calendar_utils --nth-working-day 3; then
             echo "go=true" >> "$GITHUB_OUTPUT"
           else
             echo "go=false" >> "$GITHUB_OUTPUT"
@@ -43,7 +43,7 @@ jobs:
         env:
           REQUESTED_MONTH: ${{ inputs.month }}
         run: |
-          M="${REQUESTED_MONTH:-$(python -m prism17.calendar_utils --previous-month)}"
+          M="${REQUESTED_MONTH:-$(python -m lumen17.calendar_utils --previous-month)}"
           [[ "$M" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "bad month: $M"; exit 1; }
           bash scripts/resolve_data.sh "${M:0:4}" > data_dir.txt
           if [ -e "closes/$M" ]; then
@@ -59,13 +59,13 @@ jobs:
 
       - name: Close the month (validate, allocate, control, analyse)
         if: steps.gate.outputs.go == 'true'
-        run: python -m prism17.pipeline --data "${{ steps.setup.outputs.data }}" --month "${{ steps.setup.outputs.month }}" --out closes
+        run: python -m lumen17.pipeline --data "${{ steps.setup.outputs.data }}" --month "${{ steps.setup.outputs.month }}" --out closes
 
-      - name: Review agent (LLM if PRISM17_LLM_API_KEY is set, offline otherwise)
+      - name: Review agent (LLM if LUMEN17_LLM_API_KEY is set, offline otherwise)
         if: steps.gate.outputs.go == 'true'
         env:
-          PRISM17_LLM_API_KEY: ${{ secrets.PRISM17_LLM_API_KEY }}
-        run: python -m prism17.agent_reviewer --pack "closes/${{ steps.setup.outputs.month }}" --data "${{ steps.setup.outputs.data }}"
+          LUMEN17_LLM_API_KEY: ${{ secrets.LUMEN17_LLM_API_KEY || secrets.PRISM17_LLM_API_KEY }}
+        run: python -m lumen17.agent_reviewer --pack "closes/${{ steps.setup.outputs.month }}" --data "${{ steps.setup.outputs.data }}"
 
       - name: Upload Audit Pack
         if: steps.gate.outputs.go == 'true'
@@ -78,12 +78,12 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         env:
           # A pull request opened with GITHUB_TOKEN does not trigger other workflows, so the
-          # review gate would not run on it. Set PRISM17_PR_TOKEN (fine-grained PAT or GitHub
+          # review gate would not run on it. Set LUMEN17_PR_TOKEN (fine-grained PAT or GitHub
           # App token with contents and pull-requests write) for the gate to run at once.
-          GH_TOKEN: ${{ secrets.PRISM17_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.LUMEN17_PR_TOKEN || secrets.PRISM17_PR_TOKEN || secrets.GITHUB_TOKEN }}
           M: ${{ steps.setup.outputs.month }}
         run: |
-          git config user.name "prism17-bot"
+          git config user.name "lumen17-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "close/$M"
           git add "closes/$M"

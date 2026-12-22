@@ -3,8 +3,8 @@
 GitHub Actions cron cannot say "3rd working day", so the workflow fires daily on
 days 1-7 and this check lets only the right day through:
 
-    python -m prism17.calendar_utils --nth-working-day 3        # exit 0 if today is it
-    python -m prism17.calendar_utils --previous-month           # prints YYYY-MM to close
+    python -m lumen17.calendar_utils --nth-working-day 3        # exit 0 if today is it
+    python -m lumen17.calendar_utils --previous-month           # prints YYYY-MM to close
 
 Weekends only; add your own holiday calendar in HOLIDAYS for production.
 """

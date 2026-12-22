@@ -4,11 +4,11 @@ Documentation for the open-source projects of Francois-Xavier Cart-Tanneur, Inde
 
 ## The Lumen series
 
-Five companion case studies of IFRS 17 in practice: three for life insurers and two for property and casualty insurers, gross and net of reinsurance. Each is a separate, self-contained project on synthetic data, and none needs another to run. The series was called Prism until December 2026; Prism-17 keeps its original name.
+Five companion case studies of IFRS 17 in practice: three for life insurers and two for property and casualty insurers, gross and net of reinsurance. Each is a separate, self-contained project on synthetic data, and none needs another to run. The series was called Prism until December 2026.
 
 | Project | Business | What it answers |
 | --- | --- | --- |
-| [Prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17) | Life | Which expenses are directly attributable and how they reach each group of contracts and the Contractual Service Margin, with an AI-governed monthly close |
+| [Lumen-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17) | Life | Which expenses are directly attributable and how they reach each group of contracts and the Contractual Service Margin, with an AI-governed monthly close |
 | [Lumen-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) | Life | Whether the CSM roll-forward from the actuarial projections (FIS Prophet) ties out to the cent with the subledger (SAP FPSL), under the GMM and the VFA, with twelve controls before the quarter is locked |
 | [Lumen-AoM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | Life | Why the BEL, risk adjustment and CSM moved over the quarter, step by step and group by group, routed between the CSM, P&L and OCI under the GMM and the VFA, with a CFO commentary whose every figure is checked against the books |
 | [Lumen-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) | Property & Casualty | Why the IFRS 17 Combined Ratio (Premium Allocation Approach) differs from the Swiss statutory one, driver by driver |
@@ -16,11 +16,11 @@ Five companion case studies of IFRS 17 in practice: three for life insurers and 
 
 ## Lumen Suite: all five modules in one close
 
-[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) ([DOI 10.5281/zenodo.25489089](https://doi.org/10.5281/zenodo.25489089)) brings the five projects together under one command line, one close run and one release archive. It holds no actuarial formulas or data of its own: it installs the five modules as they are, calls each one's own entry point in turn and writes a single close summary for the group. Life (Prism-17, Lumen-CSM, Lumen-AoM) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI) logic stay in separate packages, and each module still runs on its own.
+[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) ([DOI 10.5281/zenodo.25489089](https://doi.org/10.5281/zenodo.25489089)) brings the five projects together under one command line, one close run and one release archive. It holds no actuarial formulas or data of its own: it installs the five modules as they are, calls each one's own entry point in turn and writes a single close summary for the group. Life (Lumen-17, Lumen-CSM, Lumen-AoM) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI) logic stay in separate packages, and each module still runs on its own.
 
 | Command | Module | What it runs |
 | --- | --- | --- |
-| `lumen run life-expenses` | Prism-17 | GL expense attribution and two-stage step-down (IFRS 17.B65-B66) |
+| `lumen run life-expenses` | Lumen-17 | GL expense attribution and two-stage step-down (IFRS 17.B65-B66) |
 | `lumen run life-csm` | Lumen-CSM | CSM roll-forward and reconciliation, GMM and VFA |
 | `lumen run life-aom` | Lumen-AoM | Analysis of movement of the LRC and CFO variance commentary, GMM and VFA |
 | `lumen run pc-gross` | Lumen-PC-Bridge | Gross Swiss statutory to IFRS 17 Combined Ratio walk (PAA, LIC) |
@@ -36,7 +36,7 @@ Each project has a notebook that runs its close inside the web page (JupyterLite
 
 | Project | Run in your browser | Source | Archive |
 | --- | --- | --- | --- |
-| Prism-17 | [Monthly close notebook](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb) | [GitHub](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses) | [DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978) |
+| Lumen-17 | [Monthly close notebook](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb) | [GitHub](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses) | [DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978) |
 | Lumen-CSM | [Quarterly CSM close notebook](https://fxcarttanneur.github.io/lumen-csm-ifrs17-reconciler/lab/index.html?path=01_quarterly_csm_close.ipynb) | [GitHub](https://github.com/fxcarttanneur/lumen-csm-ifrs17-reconciler) | [DOI 10.5281/zenodo.25410862](https://doi.org/10.5281/zenodo.25410862) |
 | Lumen-AoM | [Quarterly analysis of movement notebook](https://fxcarttanneur.github.io/lumen-aom/lab/index.html?path=01_aom_close.ipynb) | [GitHub](https://github.com/fxcarttanneur/lumen-aom) | [DOI 10.5281/zenodo.25489079](https://doi.org/10.5281/zenodo.25489079) |
 | Lumen-PC-Bridge | [Combined Ratio walk notebook](https://fxcarttanneur.github.io/lumen-pc-bridge/lab/index.html?path=01_pc_combined_ratio_walk.ipynb) | [GitHub](https://github.com/fxcarttanneur/lumen-pc-bridge) | [DOI 10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818) |

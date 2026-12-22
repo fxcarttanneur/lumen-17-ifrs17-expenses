@@ -1,7 +1,7 @@
 {
-  "title": "Prism-17: IFRS 17 expense attribution and AI-governed monthly close for life insurers",
+  "title": "Lumen-17: IFRS 17 expense attribution and AI-governed monthly close for life insurers",
   "upload_type": "software",
-  "description": "<p>Prism-17 is an open-source Python pipeline that sorts a life insurer's general-ledger expenses into IFRS 17 directly attributable and non-attributable buckets (B65-B66), allocates grey-area cost centres such as IT, Actuarial, Legal, HR and Facilities with a two-stage step-down, reconciles to the cent, decomposes actual-versus-expected expense variances and forecasts unit costs. An AI review agent only proposes classifications for unclear postings; a named controller approves every one before the month is locked.</p><p>The release contains the code, synthetic data generator, tests, documentation, browser notebooks, a reproducible Q1-Q4 2026 case study and the white paper. Source: <a href=\"https://github.com/fxcarttanneur/prism-17-ifrs17-expenses\">github.com/fxcarttanneur/prism-17-ifrs17-expenses</a>.</p>",
+  "description": "<p>Lumen-17 is an open-source Python pipeline that sorts a life insurer's general-ledger expenses into IFRS 17 directly attributable and non-attributable buckets (B65-B66), allocates grey-area cost centres such as IT, Actuarial, Legal, HR and Facilities with a two-stage step-down, reconciles to the cent, decomposes actual-versus-expected expense variances and forecasts unit costs. An AI review agent only proposes classifications for unclear postings; a named controller approves every one before the month is locked.</p><p>The release contains the code, synthetic data generator, tests, documentation, browser notebooks, a reproducible Q1-Q4 2026 case study and the white paper. Source: <a href=\"https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses\">github.com/fxcarttanneur/lumen-17-ifrs17-expenses</a>.</p>",
   "creators": [
     {
       "name": "Cart-Tanneur, Francois-Xavier",
@@ -23,12 +23,12 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+      "identifier": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/",
+      "identifier": "https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/",
       "relation": "isDocumentedBy",
       "scheme": "url"
     }

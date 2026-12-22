@@ -22,7 +22,7 @@ Built-in scenario (used by the white-paper case study):
 * The Actuarial study used in H1 is more than 180 days old (staleness alert).
 * Term Life new business runs 12% below plan in Q2 (volume variance).
 
-Run: ``python -m prism17.data_generator --year 2026 --seed 17 --out data/synthetic``
+Run: ``python -m lumen17.data_generator --year 2026 --seed 17 --out data/synthetic``
 """
 
 from __future__ import annotations
@@ -341,7 +341,7 @@ def generate(cfg: GeneratorConfig) -> dict[str, Path]:
         paths[name] = path
 
     manifest = {
-        "generator": "prism17.data_generator",
+        "generator": "lumen17.data_generator",
         "version": __version__,
         "year": cfg.year,
         "seed": cfg.seed,
@@ -355,7 +355,7 @@ def generate(cfg: GeneratorConfig) -> dict[str, Path]:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Generate the Prism-17 synthetic life insurer.")
+    parser = argparse.ArgumentParser(description="Generate the Lumen-17 synthetic life insurer.")
     parser.add_argument("--year", type=int, default=2026)
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--out", type=Path, default=Path("data/synthetic"))

@@ -13,7 +13,7 @@ change of key.
 
 ## 1.2 The approach: allocate, prove, then review
 
-Prism-17 runs the split as code, in four stages, and checks it before anyone reads it:
+Lumen-17 runs the split as code, in four stages, and checks it before anyone reads it:
 
 ```text
 Ledger postings -> Stage 0 classify -> Stage 1 support cascade -> Stage 2 attribution keys -> Stage 3 groups of contracts
@@ -45,11 +45,11 @@ The case study closes twelve months of a synthetic life insurer with term life a
 
 The last line is what the three-way variance adds. A four-point change in the Actuarial key would otherwise look like
 an overrun. The [case study results](case_study/RESULTS.md) give every month, and the
-[white paper](paper/prism17_white_paper.md) discusses them.
+[white paper](paper/lumen17_white_paper.md) discusses them.
 
 ## 1.4 Scope and limits
 
-* **Life expenses only.** Prism-17 decides which costs are attributable and to which groups they go. It does not
+* **Life expenses only.** Lumen-17 decides which costs are attributable and to which groups they go. It does not
   measure the CSM, which is the subject of
   [Lumen-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm).
 * **Keys are inputs.** The engine checks that a key is signed off, current and complete. It does not judge whether the
