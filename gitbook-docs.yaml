@@ -76,3 +76,15 @@ site:
           default: true
           content:
             directory: null
+    - type: section
+      key: section-5
+      title: Lumen-Life-Bridge
+      path: lumen-life-bridge
+      children:
+        - type: space
+          key: space-5
+          title: Lumen-Life-Bridge
+          path: lumen-life-bridge
+          default: true
+          content:
+            directory: null
