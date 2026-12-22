@@ -66,10 +66,9 @@ Each project is a separate, self-contained case study on synthetic data, and non
 * **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17)
 * **Source code:** [github.com/fxcarttanneur/lumen-17-ifrs17-expenses](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses)
 * **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
-* **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978)
 * **Lumen series:** [all projects and Lumen Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
 
 Lumen-17 is released under the [MIT licence](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/LICENSE). All data in this
-documentation is synthetic.
+documentation is synthetic. To cite Lumen-17, see [`CITATION.cff`](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/CITATION.cff).

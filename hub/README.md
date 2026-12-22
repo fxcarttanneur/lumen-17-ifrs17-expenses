@@ -6,7 +6,7 @@ Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Cons
 
 Six companion case studies of IFRS 17 in practice: four for life insurers and two for property and casualty insurers, gross and net of reinsurance. Each is a separate, self-contained project on synthetic data, and none needs another to run. The series was called Prism until December 2026.
 
-Lumen-17 and Lumen Suite are free and open source. The other five modules are commercial: their documentation stays public here, and the versions released before the change in December 2026 stay archived on Zenodo under the MIT licence.
+Lumen-17 and Lumen Suite are free and open source. The other five modules are commercial: their documentation stays public here, and the versions released before the change in December 2026 stay under the MIT licence.
 
 | Project | Business | What it answers |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Lumen-17 and Lumen Suite are free and open source. The other five modules are co
 
 ## Lumen Suite: all six modules in one close
 
-[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) ([DOI 10.5281/zenodo.25489089](https://doi.org/10.5281/zenodo.25489089)) brings the six projects together under one command line, one close run and one release archive. It holds no actuarial formulas or data of its own: it runs the modules you have installed, calling each one's own entry point in turn, and writes a single close summary for the group. Life (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI) logic stay in separate packages, and each module still runs on its own.
+[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) brings the six projects together under one command line, one close run and one release archive. It holds no actuarial formulas or data of its own: it runs the modules you have installed, calling each one's own entry point in turn, and writes a single close summary for the group. Life (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI) logic stay in separate packages, and each module still runs on its own.
 
 | Command | Module | What it runs |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Lumen-17 and Lumen Suite are free and open source. The other five modules are co
 | `lumen run pc-gross` | Lumen-PC-Bridge | Gross Swiss statutory to IFRS 17 Combined Ratio walk (PAA, LIC) |
 | `lumen run pc-net` | Lumen-RI | Reinsurance held and gross-to-net close bridge (IFRS 17.60-70A) |
 
-`lumen run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `lumen status` shows which modules are installed, with their versions and DOIs, and how to get the missing ones, and `lumen bundle-docs` packages the free module's code, notebook and documentation into one release archive.
+`lumen run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `lumen status` shows which modules are installed, with their versions, and how to get the missing ones, and `lumen bundle-docs` packages the free module's code, notebook and documentation into one release archive.
 
 **What it changes in the close.** For a composite insurer running all six modules, the modules' own figures put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. See [Close KPIs](close-kpis.md) for every figure and its source.
 
@@ -38,14 +38,14 @@ Lumen-17 and Lumen Suite are free and open source. The other five modules are co
 
 Lumen-17 has a notebook that runs its close inside the web page (JupyterLite and Pyodide). You install nothing, and no data leaves your browser.
 
-| Project | Edition | Where to get it | Archive |
-| --- | --- | --- | --- |
-| Lumen-17 | Free (MIT) | [Monthly close notebook](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb), [GitHub](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses) | [DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978) |
-| Lumen-CSM | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) | [DOI 10.5281/zenodo.25410862](https://doi.org/10.5281/zenodo.25410862) |
-| Lumen-AoM | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | [DOI 10.5281/zenodo.25489079](https://doi.org/10.5281/zenodo.25489079) |
-| Lumen-Life-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge) | [DOI 10.5281/zenodo.25533879](https://doi.org/10.5281/zenodo.25533879) |
-| Lumen-PC-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) | [DOI 10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818) |
-| Lumen-RI | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri) | [DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819) |
+| Project | Edition | Where to get it |
+| --- | --- | --- |
+| Lumen-17 | Free (MIT) | [Monthly close notebook](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb), [GitHub](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses) |
+| Lumen-CSM | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) |
+| Lumen-AoM | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) |
+| Lumen-Life-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge) |
+| Lumen-PC-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) |
+| Lumen-RI | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri) |
 
 To run Lumen-17 locally instead, follow its [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17/getting-started) page.
 
