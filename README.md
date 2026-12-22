@@ -2,7 +2,6 @@
 
 [![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17)
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25092978.svg)](https://doi.org/10.5281/zenodo.25092978)
 [![Tests](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
@@ -215,14 +214,11 @@ a locked monthly close, in the browser or locally. The same pages are in [`docs/
 3. ✅ AI review agent (offline rules by default, LLM optional) and monthly GitHub Actions close
 4. ✅ Methodology and audit documentation, Q1-Q4 case study and white paper
 5. ✅ Notebooks that run in the browser (JupyterLite), published on GitHub Pages
-6. ✅ Documentation site on GitBook and archived releases with a DOI on Zenodo
+6. ✅ Documentation site on GitBook
 
 ## How to cite
 
-Each GitHub release is archived on Zenodo. Cite all versions with
-[10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978). That page
-also lists the DOI of each single version. Citation details are in [`CITATION.cff`](CITATION.cff); GitHub's "Cite this repository"
-button gives them in APA and BibTeX.
+Citation details are in [`CITATION.cff`](CITATION.cff).
 
 ## Author
 
