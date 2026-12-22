@@ -1,6 +1,6 @@
-# Welcome to Prism-17
+# Welcome to Lumen-17
 
-Prism-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
+Lumen-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
 expenses into IFRS 17 buckets, allocates grey-area overheads, runs audit controls and
 forecasts unit costs. It replaces the monthly Excel mapping workbook with a reproducible,
 testable process, and pairs it with an AI review agent that only proposes: a named
@@ -26,7 +26,7 @@ audit questions sit.
 | Look up an input file or an output | [Appendix A. Data schema](appendix-a-data-schema.md) |
 | See what an auditor can test, and which file proves it | [Appendix B. Controls C1 to C11](controls_and_audit.md) |
 | See the Q1-Q4 2026 results on the synthetic insurer | [Case study results](case_study/RESULTS.md) |
-| Read the full argument, with literature and limits | [White paper](paper/prism17_white_paper.md) |
+| Read the full argument, with literature and limits | [White paper](paper/lumen17_white_paper.md) |
 
 ## Single source of truth
 
@@ -35,7 +35,7 @@ The case study figures come from code, not from a spreadsheet. The
 [`case_study/run_case_study.py`](../case_study/run_case_study.py), which runs the twelve monthly closes on the committed
 synthetic data. Do not edit them by hand. `tests/test_case_study.py` fails CI if a fresh run no longer gives the
 committed figures, or if the results quoted in [chapter 1](01-executive-summary.md), or in section 6, the abstract and the conclusion of
-the [white paper](paper/prism17_white_paper.md), differ from them. The charts are not compared. To refresh the results after
+the [white paper](paper/lumen17_white_paper.md), differ from them. The charts are not compared. To refresh the results after
 you change the code or the assumptions, then correct any quoted figure the test lists:
 
 ```bash
@@ -46,29 +46,29 @@ python case_study/run_case_study.py --check    # what CI runs (through pytest)
 
 Run times vary from one machine to the next; the accounting figures do not.
 
-## Part of the Prism series
+## Part of the Lumen series
 
-Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
+Each project is a separate, self-contained case study on synthetic data, and none needs another to run. The series was called Prism until December 2026.
 
 | Project | Business | IFRS 17 model | Question it answers |
 | :-- | :-- | :-- | :-- |
-| **Prism-17** (this site) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
-| [Prism-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-csm) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
-| [Prism-AoM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-aom) | Life | analysis of movement of the liability for remaining coverage (IFRS 17.40-52, 101-104), GMM and VFA | why the BEL, RA and CSM moved, step by step, and what the CFO should say about it |
-| [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
-| [Prism-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
+| **Lumen-17** (this site) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
+| [Lumen-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
+| [Lumen-AoM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | Life | analysis of movement of the liability for remaining coverage (IFRS 17.40-52, 101-104), GMM and VFA | why the BEL, RA and CSM moved, step by step, and what the CFO should say about it |
+| [Lumen-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+| [Lumen-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 
-[Prism Suite](https://github.com/fxcarttanneur/prism-suite) runs the five modules in one close from a single command line.
+[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) runs the five modules in one close from a single command line.
 
 ## Links
 
-* **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-17)
-* **Source code:** [github.com/fxcarttanneur/prism-17-ifrs17-expenses](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses)
-* **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
+* **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17)
+* **Source code:** [github.com/fxcarttanneur/lumen-17-ifrs17-expenses](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses)
+* **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 * **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978)
-* **Prism series:** [all projects and Prism Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
-* **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues)
+* **Lumen series:** [all projects and Lumen Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
+* **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
 
-Prism-17 is released under the [MIT licence](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/blob/main/LICENSE). All data in this
+Lumen-17 is released under the [MIT licence](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/LICENSE). All data in this
 documentation is synthetic.

@@ -22,7 +22,7 @@ jobs:
       - run: pip install -e .
       - name: Lock every month whose decisions changed
         run: |
-          git config user.name "prism17-bot"
+          git config user.name "lumen17-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           failed=""
           for f in $(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- 'closes/*/review/decisions.json'); do
@@ -32,7 +32,7 @@ jobs:
               continue
             fi
             data=$(bash scripts/resolve_data.sh "${M:0:4}")
-            if python -m prism17.lock --pack "$pack" --data "$data"; then
+            if python -m lumen17.lock --pack "$pack" --data "$data"; then
               git add "$pack/final" governance/approved_mappings.csv
               git diff --cached --quiet || git commit -m "Lock $M: final CSM input"
             else

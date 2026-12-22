@@ -38,7 +38,7 @@ connect it to real data or to another scheduler.
  lock                         runs the chain again with the decisions, writes final/
 ```
 
-The first five steps are `prism17.pipeline.close_month`. The Audit Pack is written only when every reconciliation
+The first five steps are `lumen17.pipeline.close_month`. The Audit Pack is written only when every reconciliation
 balances, so nobody reviews figures from a ledger that does not.
 
 ## 5.2 Monthly timeline
@@ -58,10 +58,10 @@ The close refuses to run for a month that already has a pack in `closes/` or an 
 
 | Command or workflow | Purpose |
 |---|---|
-| `python -m prism17.data_generator` | write the synthetic inputs and their manifest |
-| `python -m prism17.pipeline` | close a month, or a year, and write the Audit Pack |
-| `python -m prism17.agent_reviewer` | draft the review and the decision form |
-| `python -m prism17.lock` | apply the decisions, run the close again and lock the month |
+| `python -m lumen17.data_generator` | write the synthetic inputs and their manifest |
+| `python -m lumen17.pipeline` | close a month, or a year, and write the Audit Pack |
+| `python -m lumen17.agent_reviewer` | draft the review and the decision form |
+| `python -m lumen17.lock` | apply the decisions, run the close again and lock the month |
 | `monthly_ifrs17_close.yml` | scheduled close, review and pull request |
 | `review_gate.yml` | checks that every exception has a decision and that an approver is named |
 | `lock_close.yml` | locks the month after the merge |
@@ -73,7 +73,7 @@ The close refuses to run for a month that already has a pack in `closes/` or an 
   only on pull requests that change a `decisions.json`, so other pull requests would wait
   for it forever, and `lock_close.yml` pushes the lock commit to `main` directly. A merge
   with pending decisions is still caught: the lock refuses it and the run fails.
-- Add a secret `PRISM17_PR_TOKEN` (fine-grained token or GitHub App token with contents and
+- Add a secret `LUMEN17_PR_TOKEN` (fine-grained token or GitHub App token with contents and
   pull-requests write). A pull request opened with the default `GITHUB_TOKEN` does not start
   other workflows, so without it the gate only runs once a person pushes to the branch.
   The close pull request is opened as a draft either way.
@@ -84,7 +84,7 @@ The close refuses to run for a month that already has a pack in `closes/` or an 
 
 Replace `data/synthetic/` with an extract in the same layout (see [Appendix A](appendix-a-data-schema.md)).
 `schemas.py` defines exactly what is accepted. Cost centres and the step-down order live in
-`prism17/config.py`. Keep real data out of a public repository: point the workflow at a
+`lumen17/config.py`. Keep real data out of a public repository: point the workflow at a
 private data source instead of committing files.
 
 ## 5.6 Enterprise schedulers
@@ -92,10 +92,10 @@ private data source instead of committing files.
 The pipeline is four commands, so any scheduler can run it:
 
 ```text
-python -m prism17.pipeline --data <dir> --month <YYYY-MM> --out <dir>
-python -m prism17.agent_reviewer --pack <dir>/<YYYY-MM> --data <dir>
+python -m lumen17.pipeline --data <dir> --month <YYYY-MM> --out <dir>
+python -m lumen17.agent_reviewer --pack <dir>/<YYYY-MM> --data <dir>
 # human decision
-python -m prism17.lock --pack <dir>/<YYYY-MM> --data <dir>
+python -m lumen17.lock --pack <dir>/<YYYY-MM> --data <dir>
 ```
 
 - **Airflow:** one DAG with a `TimeDeltaSensor`-free daily schedule on days 1-7 and a

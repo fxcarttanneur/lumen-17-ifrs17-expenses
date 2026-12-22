@@ -47,7 +47,7 @@ otherwise. The agent therefore cannot reopen a Tier 1 or Tier 2 classification.
 | Mode | When | Checks on the output |
 |---|---|---|
 | Offline (default) | no API key needed, and the same proposals every time for the same inputs | every proposal names its source and evidence |
-| LLM (optional) | `--mode llm`, or when `PRISM17_LLM_API_KEY` is set; the model is set by `PRISM17_MODEL` | each proposal is checked against a schema, posting by posting; commentary is discarded if it quotes a figure of four or more digits that is not in the Audit Pack |
+| LLM (optional) | `--mode llm`, or when `LUMEN17_LLM_API_KEY` is set; the model is set by `LUMEN17_MODEL` | each proposal is checked against a schema, posting by posting; commentary is discarded if it quotes a figure of four or more digits that is not in the Audit Pack |
 
 Anything the checks reject is replaced by the offline result, so the close never depends on a model being available.
 

@@ -1,6 +1,6 @@
 import pytest
 
-from prism17.schemas import (
+from lumen17.schemas import (
     GovernanceError,
     validate_attribution_keys,
     validate_gl,

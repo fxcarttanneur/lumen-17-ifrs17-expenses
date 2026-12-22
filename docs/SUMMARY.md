@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Welcome to Prism-17](README.md)
+* [Welcome to Lumen-17](README.md)
 * [Getting started](getting-started.md)
 
 ## Reference
@@ -15,7 +15,7 @@
 ## Results and paper
 
 * [Case study results](case_study/RESULTS.md)
-* [White paper](paper/prism17_white_paper.md)
+* [White paper](paper/lumen17_white_paper.md)
 
 ## Appendices
 

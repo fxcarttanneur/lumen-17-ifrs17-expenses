@@ -1,7 +1,7 @@
 """Monthly close: validate -> allocate -> control -> analyse -> forecast -> write the Audit Pack.
 
-    python -m prism17.pipeline --data data/synthetic --month 2026-09 --out output
-    python -m prism17.pipeline --data data/synthetic --year 2026 --out output   # all 12 months
+    python -m lumen17.pipeline --data data/synthetic --month 2026-09 --out output
+    python -m lumen17.pipeline --data data/synthetic --year 2026 --out output   # all 12 months
 
 Each month gets a folder ``output/<month>/`` holding:
 
@@ -61,7 +61,7 @@ def locked_overrides(out_dir: Path, month: str) -> dict[str, str] | None:
 
 def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
                 overrides: dict[str, str] | None = None, folder: Path | None = None) -> dict:
-    """Close one month. ``overrides`` are approved reclassifications (see prism17.lock);
+    """Close one month. ``overrides`` are approved reclassifications (see lumen17.lock);
     ``folder`` overrides where the Audit Pack is written (default ``out_dir/<month>``)."""
     inputs = inputs or load_inputs(data_dir)
     validate_inputs(inputs, month)
@@ -125,7 +125,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Run the Prism-17 monthly IFRS 17 expense close.")
+    ap = argparse.ArgumentParser(description="Run the Lumen-17 monthly IFRS 17 expense close.")
     ap.add_argument("--data", type=Path, default=Path("data/synthetic"))
     ap.add_argument("--out", type=Path, default=Path("output"))
     g = ap.add_mutually_exclusive_group(required=True)

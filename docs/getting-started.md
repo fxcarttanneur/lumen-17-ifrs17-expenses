@@ -6,7 +6,7 @@ full pipeline, the tests and the scheduled workflows.
 
 ## Option 1: run it in your browser
 
-[**Open the notebooks**](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb).
+[**Open the notebooks**](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb).
 Python runs inside the page (JupyterLite and Pyodide), so nothing is installed and no data
 leaves your browser. Work through the four notebooks in order:
 
@@ -25,15 +25,15 @@ which does not belong in a public web page.
 You need Python 3.11 or later and git.
 
 ```bash
-git clone https://github.com/fxcarttanneur/prism-17-ifrs17-expenses.git
-cd prism-17-ifrs17-expenses
+git clone https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses.git
+cd lumen-17-ifrs17-expenses
 pip install -e ".[dev]"            # add ,agent for the optional LLM mode
 ```
 
 ### 1. Generate the synthetic insurer
 
 ```bash
-python -m prism17.data_generator --year 2026 --seed 17 --out data/synthetic
+python -m lumen17.data_generator --year 2026 --seed 17 --out data/synthetic
 ```
 
 This writes the ledger, plan, portfolio, Stage 1 drivers and attribution keys to
@@ -42,7 +42,7 @@ This writes the ledger, plan, portfolio, Stage 1 drivers and attribution keys to
 ### 2. Close a month (or the whole year)
 
 ```bash
-python -m prism17.pipeline --year 2026 --out output      # or --month 2026-09
+python -m lumen17.pipeline --year 2026 --out output      # or --month 2026-09
 ```
 
 A full year closes in about four seconds. Each month writes an **Audit Pack** to
@@ -53,13 +53,13 @@ by default. If an input breaks a guardrail, the run stops and lists every breach
 ### 3. Let the agent review the month
 
 ```bash
-python -m prism17.agent_reviewer --pack output/2026-07
+python -m lumen17.agent_reviewer --pack output/2026-07
 ```
 
 The agent writes `output/2026-07/review/`: `REVIEW.md` (summary, alerts, variance tables,
 proposals), `proposals.json` and `decisions.json`. It never changes the books: every
 decision starts as `pending`. Without an API key it uses transparent offline rules; with
-`PRISM17_LLM_API_KEY` set it asks the language model, and falls back to the offline rules for any invalid
+`LUMEN17_LLM_API_KEY` set it asks the language model, and falls back to the offline rules for any invalid
 answer.
 
 ### 4. Approve and lock
@@ -67,7 +67,7 @@ answer.
 Open `output/2026-07/review/decisions.json`, set each `decision` and `approved_by`, then:
 
 ```bash
-python -m prism17.lock --pack output/2026-07
+python -m lumen17.lock --pack output/2026-07
 ```
 
 The lock refuses while anything is pending, re-runs the close with the approved
@@ -84,7 +84,7 @@ pytest
 ## Run the monthly close on GitHub Actions
 
 Fork the repository, then allow Actions to create pull requests (Settings, Actions, General,
-Workflow permissions) and, optionally, add a `PRISM17_LLM_API_KEY` repository secret. On the
+Workflow permissions) and, optionally, add a `LUMEN17_LLM_API_KEY` repository secret. On the
 third working day of each month the close runs, the agent reviews it, and a pull request
 opens with `REVIEW.md` as its description. A controller fills in `decisions.json` in that
 pull request; merging it locks the month. See [chapter 5](operations.md) for the full
@@ -96,4 +96,4 @@ timeline and for plugging in real ledger data.
 * [Allocation mathematics](methodology.md): the allocation stages in formulas
 * [Appendix B](controls_and_audit.md): the control matrix and the audit trail
 * [Case study results](case_study/RESULTS.md): what the synthetic Q1-Q4 2026 run produced
-* Found a problem or have a question? [Open an issue](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues).
+* Found a problem or have a question? [Open an issue](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues).

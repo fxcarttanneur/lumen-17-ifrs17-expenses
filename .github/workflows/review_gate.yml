@@ -1,6 +1,6 @@
 # Blocks merging a close PR until every proposal has a decision and an approver.
 # Make "decisions-complete" a required status check on main. It runs when the PR is
-# opened with PRISM17_PR_TOKEN, and on every push or "ready for review" by a person.
+# opened with LUMEN17_PR_TOKEN, and on every push or "ready for review" by a person.
 name: review-gate
 on:
   pull_request:
@@ -18,6 +18,6 @@ jobs:
       - run: |
           status=0
           for f in closes/*/review/decisions.json; do
-            python -m prism17.lock --check --pack "$(dirname "$(dirname "$f")")" || status=1
+            python -m lumen17.lock --check --pack "$(dirname "$(dirname "$f")")" || status=1
           done
           exit $status

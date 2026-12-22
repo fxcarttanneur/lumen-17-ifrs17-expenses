@@ -1,4 +1,4 @@
-# Prism-17 in your browser
+# Lumen-17 in your browser
 
 Python runs here, in your browser (Pyodide). Nothing is installed and no data leaves this page.
 
@@ -12,4 +12,4 @@ Open the notebooks in order and run each cell with **Shift + Enter**:
 `data/synthetic/` holds the synthetic insurer's input files. Files you write (the `output/`
 folder) are stored in your browser only.
 
-Source, methodology and audit documentation: https://github.com/fxcarttanneur/prism-17-ifrs17-expenses
+Source, methodology and audit documentation: https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses

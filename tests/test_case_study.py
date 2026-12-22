@@ -10,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "docs" / "case_study"
-PAPER = ROOT / "docs" / "paper" / "prism17_white_paper.md"
+PAPER = ROOT / "docs" / "paper" / "lumen17_white_paper.md"
 
 
 def test_case_study_results_are_current():

@@ -1,6 +1,6 @@
 """Human-in-the-loop lock: apply the controller's decisions and produce the final CSM input.
 
-    python -m prism17.lock --pack output/2026-07 --data data/synthetic
+    python -m lumen17.lock --pack output/2026-07 --data data/synthetic
 
 Refuses to run while any decision is still "pending" or no approver is named.
 Re-runs the full close with the approved reclassifications (all controls again,
