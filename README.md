@@ -24,13 +24,14 @@ judgement, error and audit questions sit.
 > | **Lumen-17** (this repository) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
 > | [Lumen-CSM](https://github.com/fxcarttanneur/lumen-csm-ifrs17-reconciler) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
 > | [Lumen-AoM](https://github.com/fxcarttanneur/lumen-aom) | Life | analysis of movement of the liability for remaining coverage (IFRS 17.40-52, 101-104), GMM and VFA | why the BEL, RA and CSM moved, step by step, and what the CFO should say about it |
+> | [Lumen-Life-Bridge](https://github.com/fxcarttanneur/lumen-life-bridge) | Life | GMM and VFA against Swiss statutory accounts (IFRS 17.33-47, 88; CO, AVO-FINMA) | why IFRS 17 equity and profit differ from the Swiss statutory ones, driver by driver |
 > | [Lumen-PC-Bridge](https://github.com/fxcarttanneur/lumen-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
 > | [Lumen-RI](https://github.com/fxcarttanneur/lumen-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 >
 > Lumen-CSM takes the attributable expenses of Lumen-17 as an input; a copy of that data is in its repository.
 > Lumen-PC-Bridge uses the same B65/B66 step-down method. No code is shared between the repositories.
 >
-> [Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) runs the five modules in one close from a single command line.
+> [Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) runs the six modules in one close from a single command line.
 
 > **Status:** working prototype on synthetic data: guardrails, allocation engine, controls,
 > review agent, human sign-off and the monthly GitHub Actions close, with documentation and
