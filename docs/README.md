@@ -46,19 +46,19 @@ python case_study/run_case_study.py --check    # what CI runs (through pytest)
 
 Run times vary from one machine to the next; the accounting figures do not.
 
-## Part of the Prism series
+## Part of the Lumen series
 
-Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
+Each project is a separate, self-contained case study on synthetic data, and none needs another to run. The series was called Prism until December 2026; Prism-17 keeps its original name.
 
 | Project | Business | IFRS 17 model | Question it answers |
 | :-- | :-- | :-- | :-- |
 | **Prism-17** (this site) | Life | expenses flow through the Contractual Service Margin (IFRS 17.B65-B66) | which costs are directly attributable (B65) or not (B66), and how they reach each group of contracts |
-| [Prism-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-csm) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
-| [Prism-AoM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-aom) | Life | analysis of movement of the liability for remaining coverage (IFRS 17.40-52, 101-104), GMM and VFA | why the BEL, RA and CSM moved, step by step, and what the CFO should say about it |
-| [Prism-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
-| [Prism-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
+| [Lumen-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) | Life | Contractual Service Margin roll-forward under the GMM and the VFA | whether the CSM rolled forward from the actuarial projections ties out to the subledger, to the cent |
+| [Lumen-AoM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | Life | analysis of movement of the liability for remaining coverage (IFRS 17.40-52, 101-104), GMM and VFA | why the BEL, RA and CSM moved, step by step, and what the CFO should say about it |
+| [Lumen-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
+| [Lumen-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 
-[Prism Suite](https://github.com/fxcarttanneur/prism-suite) runs the five modules in one close from a single command line.
+[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) runs the five modules in one close from a single command line.
 
 ## Links
 
@@ -66,7 +66,7 @@ Each project is a separate, self-contained case study on synthetic data, and non
 * **Source code:** [github.com/fxcarttanneur/prism-17-ifrs17-expenses](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses)
 * **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/prism-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 * **Archived releases with a DOI:** [Zenodo, DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978)
-* **Prism series:** [all projects and Prism Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
+* **Lumen series:** [all projects and Lumen Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/issues)
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
 

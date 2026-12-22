@@ -29,50 +29,50 @@ site:
             directory: ./
     - type: section
       key: section-1
-      title: Prism-PC-Bridge
-      path: prism-pc-bridge
+      title: Lumen-PC-Bridge
+      path: lumen-pc-bridge
       description: ""
       children:
         - type: space
           key: space-1
-          title: Prism-PC-Bridge
-          path: prism-pc-bridge
+          title: Lumen-PC-Bridge
+          path: lumen-pc-bridge
           default: true
           content:
             directory: null
     - type: section
       key: section-2
-      title: Prism-RI
-      path: prism-ri
+      title: Lumen-RI
+      path: lumen-ri
       children:
         - type: space
           key: space-2
-          title: Prism-RI
-          path: prism-ri
+          title: Lumen-RI
+          path: lumen-ri
           default: true
           content:
             directory: null
     - type: section
       key: section-3
-      title: Prism-CSM
-      path: prism-csm
+      title: Lumen-CSM
+      path: lumen-csm
       children:
         - type: space
           key: space-3
-          title: Prism-CSM
-          path: prism-csm
+          title: Lumen-CSM
+          path: lumen-csm
           default: true
           content:
             directory: null
     - type: section
       key: section-4
-      title: Prism-AoM
-      path: prism-aom
+      title: Lumen-AoM
+      path: lumen-aom
       children:
         - type: space
           key: space-4
-          title: Prism-AoM
-          path: prism-aom
+          title: Lumen-AoM
+          path: lumen-aom
           default: true
           content:
             directory: null

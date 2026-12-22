@@ -51,7 +51,7 @@ an overrun. The [case study results](case_study/RESULTS.md) give every month, an
 
 * **Life expenses only.** Prism-17 decides which costs are attributable and to which groups they go. It does not
   measure the CSM, which is the subject of
-  [Prism-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/prism-csm).
+  [Lumen-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm).
 * **Keys are inputs.** The engine checks that a key is signed off, current and complete. It does not judge whether the
   study behind it is right.
 * **Synthetic data.** The figures show how the method works and are not market benchmarks.
