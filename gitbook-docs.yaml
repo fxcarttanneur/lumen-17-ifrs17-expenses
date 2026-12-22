@@ -87,4 +87,4 @@ site:
           path: lumen-life-bridge
           default: true
           content:
-            directory: ./lumen-life-bridge
+            directory: null
