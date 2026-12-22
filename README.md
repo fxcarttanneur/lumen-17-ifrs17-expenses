@@ -216,10 +216,6 @@ a locked monthly close, in the browser or locally. The same pages are in [`docs/
 5. ✅ Notebooks that run in the browser (JupyterLite), published on GitHub Pages
 6. ✅ Documentation site on GitBook
 
-## How to cite
-
-Citation details are in [`CITATION.cff`](CITATION.cff).
-
 ## Author
 
 Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur)).

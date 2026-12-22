@@ -71,4 +71,4 @@ Each project is a separate, self-contained case study on synthetic data, and non
 * **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
 
 Lumen-17 is released under the [MIT licence](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/LICENSE). All data in this
-documentation is synthetic. To cite Lumen-17, see [`CITATION.cff`](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/CITATION.cff).
+documentation is synthetic.
