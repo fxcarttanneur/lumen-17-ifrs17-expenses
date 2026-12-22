@@ -41,11 +41,11 @@ Lumen-17 has a notebook that runs its close inside the web page (JupyterLite and
 | Project | Edition | Where to get it | Archive |
 | --- | --- | --- | --- |
 | Lumen-17 | Free (MIT) | [Monthly close notebook](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb), [GitHub](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses) | [DOI 10.5281/zenodo.25092978](https://doi.org/10.5281/zenodo.25092978) |
-| Lumen-CSM | Commercial | Not on sale yet, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) | [DOI 10.5281/zenodo.25410862](https://doi.org/10.5281/zenodo.25410862) |
-| Lumen-AoM | Commercial | Not on sale yet, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | [DOI 10.5281/zenodo.25489079](https://doi.org/10.5281/zenodo.25489079) |
-| Lumen-Life-Bridge | Commercial | Not on sale yet, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge) | [DOI 10.5281/zenodo.25533879](https://doi.org/10.5281/zenodo.25533879) |
-| Lumen-PC-Bridge | Commercial | Not on sale yet, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) | [DOI 10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818) |
-| Lumen-RI | Commercial | Not on sale yet, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri) | [DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819) |
+| Lumen-CSM | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) | [DOI 10.5281/zenodo.25410862](https://doi.org/10.5281/zenodo.25410862) |
+| Lumen-AoM | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | [DOI 10.5281/zenodo.25489079](https://doi.org/10.5281/zenodo.25489079) |
+| Lumen-Life-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge) | [DOI 10.5281/zenodo.25533879](https://doi.org/10.5281/zenodo.25533879) |
+| Lumen-PC-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) | [DOI 10.5281/zenodo.25380818](https://doi.org/10.5281/zenodo.25380818) |
+| Lumen-RI | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri) | [DOI 10.5281/zenodo.25393819](https://doi.org/10.5281/zenodo.25393819) |
 
 To run Lumen-17 locally instead, follow its [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17/getting-started) page.
 
