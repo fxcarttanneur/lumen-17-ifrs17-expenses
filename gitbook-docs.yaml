@@ -3,18 +3,6 @@ site:
   title: FX Cart-Tanneur Docs
   structure:
     - type: section
-      key: section-lumen-17
-      title: Lumen-17
-      path: lumen-17
-      children:
-        - type: space
-          key: lumen-17
-          title: Lumen-17
-          path: docs
-          default: true
-          content:
-            directory: ./
-    - type: section
       key: section-home
       title: Home
       path: home
@@ -76,3 +64,15 @@ site:
           default: true
           content:
             directory: null
+    - type: section
+      key: section-lumen-17
+      title: Lumen-17
+      path: lumen-17
+      children:
+        - type: space
+          key: lumen-17
+          title: Lumen-17
+          path: docs
+          default: true
+          content:
+            directory: ./
