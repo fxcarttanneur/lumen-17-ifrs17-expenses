@@ -95,7 +95,7 @@ site:
       children:
         - type: space
           key: space-6
-          title: Lumen-PAA
+          title: Lumen-PAA docs
           path: lumen-paa
           default: true
           draft: true
