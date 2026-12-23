@@ -100,3 +100,15 @@ site:
           default: true
           content:
             directory: null
+    - type: section
+      key: section-7
+      title: Lumen-Pulse
+      path: lumen-pulse
+      children:
+        - type: space
+          key: space-7
+          title: Lumen-Pulse
+          path: lumen-pulse
+          default: true
+          content:
+            directory: ./lumen-pulse
