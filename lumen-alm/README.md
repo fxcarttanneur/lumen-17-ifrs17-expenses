@@ -1,6 +1,6 @@
 # Welcome to Lumen-ALM
 
-Lumen-ALM explains the net financial result of a composite insurer: investment income under IFRS 9 less insurance finance expense under IFRS 17. It shows how much of that result is economic and how much comes from accounting mismatch, runs market stresses on the balance sheet and reconciles IFRS equity to Swiss solvency capital. It is a commercial module and consists of a Python engine and an AI skill.
+Lumen-ALM explains the net financial result of a composite insurer: investment income under IFRS 9 less insurance finance expense under IFRS 17. It shows how much of that result is economic and how much comes from accounting mismatch, runs market stresses on the balance sheet and reconciles IFRS equity to the solvency capital that the insurer supplies. It is a commercial module and consists of a Python engine and an AI skill.
 
 The engine does all the calculations, and the same inputs always give the same result. The AI skill runs it and explains the output. Each pack has to be approved by a named person, and nothing is posted to a ledger.
 

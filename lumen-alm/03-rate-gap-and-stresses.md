@@ -70,11 +70,12 @@ The shortcut misses groups that become onerous only outside the calibrated range
 | Equities and property -30% | -990.23 | +0.00 | +891.99 | -98.24 | -48.76 | -9.06 | -40.42 | 165% |
 | 5% of bonds and mortgages to stage 2 | +0.00 | +0.00 | +0.00 | +0.00 | -3.02 | +2.57 | +0.00 | 183% |
 
-\* Outside the calibrated range of 50 basis points. Immediate effects before tax. Target capital is held constant.
+\* Outside the calibrated range of 50 basis points. Immediate effects before tax. Target capital is an input from the insurer and is held constant.
 <!-- END GENERATED: stress -->
 
 * **Credit spreads.** Wider spreads reduce the value of the assets. Whether the liabilities fall too depends on how the insurer sets its illiquidity premium. The first case assumes no effect on the liabilities, and the second passes on half of the move.
 * **Expected credit losses** cannot be derived from a spread, so the move to stage 2 is a separate assumption. It reduces P&L but has no economic effect of its own.
 * **Equities and property.** The insurer's share of a fall in the funds first reduces the CSM of each group, and once that is used up it reduces profit. The margin of one group cannot absorb the loss of another.
 * **Guarantees.** The rate stresses leave out the cost of guarantees in participating contracts. That cost rises when rates fall, so the gain shown for lower rates is too high.
+* **Target capital** is supplied by the insurer and stays the same in every stress, so the stressed SST ratios are only an indication.
 * **Bonds inside the funds** are included in the rate stresses but not in the spread stresses.

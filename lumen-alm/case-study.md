@@ -2,7 +2,7 @@
 
 > Written by `scripts/build_docs.py` from runs on synthetic data. Do not edit by hand.
 
-The liabilities come from runs of Lumen-CSM, Lumen-AoM, Lumen-PAA and Lumen-RI. Assets, hedges and solvency figures are made up. The books were built for different insurers, so the group total is an illustration.
+The liabilities come from runs of Lumen-CSM, Lumen-AoM, Lumen-PAA and Lumen-RI. Assets, hedges and solvency figures, target capital included, are made up. The books were built for different insurers, so the group total is an illustration.
 
 ## The year
 
@@ -12,7 +12,7 @@ The liabilities come from runs of Lumen-CSM, Lumen-AoM, Lumen-PAA and Lumen-RI. 
 | Net financial result in OCI | 1.90 | -8.85 | -1.97 | -2.29 |
 | Economic result | 11.31 | 7.51 | 2.18 | -9.71 |
 | Accounting mismatch in P&L | -6.70 | +4.85 | +1.47 | +8.05 |
-| SST ratio, supplied | 170% | 171% | 189% | 183% |
+| SST ratio, from supplied capital and target capital | 170% | 171% | 189% | 183% |
 
 Q2 is the most interesting quarter. Rates fell by 40 basis points and some bonds were sold at a gain, so P&L came out well above the economic result.
 
@@ -119,7 +119,7 @@ The bond sensitivities are measured at the opening, when each bond was a quarter
 | Equities and property -30% | -990.23 | +0.00 | +891.99 | -98.24 | -48.76 | -9.06 | -40.42 | 165% |
 | 5% of bonds and mortgages to stage 2 | +0.00 | +0.00 | +0.00 | +0.00 | -3.02 | +2.57 | +0.00 | 183% |
 
-\* Outside the calibrated range of 50 basis points. Immediate effects before tax. Target capital is held constant.
+\* Outside the calibrated range of 50 basis points. Immediate effects before tax. Target capital is an input from the insurer and is held constant.
 
 ## From IFRS equity to solvency capital
 
@@ -136,9 +136,11 @@ The bond sensitivities are measured at the opening, when each bond was a quarter
 | **Calculated** | 902.78 | 934.44 | 1,040.71 | 1,015.76 |
 | Not explained | 0.40 | -0.60 | 0.30 | 0.50 |
 | **Risk-bearing capital, supplied** | 903.18 | 933.84 | 1,041.01 | 1,016.26 |
-| Target capital | 530.00 | 545.00 | 550.00 | 555.00 |
+| **Target capital, supplied** | 530.00 | 545.00 | 550.00 | 555.00 |
 | SST ratio | 170% | 171% | 189% | 183% |
 | Internal limit | 180% | 180% | 180% | 180% |
+
+Risk-bearing capital and target capital are inputs that the insurer supplies. Lumen-ALM does not calculate them. In this demo both are made up, so the ratios show the layout and say nothing about solvency.
 
 Alpina Life EU plans a dividend above its statutory amount in every quarter. The pack flags this for review and draws no conclusion.
 
@@ -183,4 +185,4 @@ As proposed by the engine, before a person's decision:
 - With assets and liabilities at current value and the CSM left out, the result is 7.51m. The accounting mismatch is +4.85m, and its largest cause is 'Interest rate effects on liabilities booked in OCI' with +23.57m.
 - Interest rates moved the assets by +22.81m and the liabilities by -24.49m in OCI. +3.46m went through P&L.
 - One basis point more on every rate changes economic value by CHF -121,900. The net figure hides a gap of +193,570 at 10 years.
-- The stress with the largest loss is 'Credit spreads +150 bp': -98.98m of economic value and the SST ratio at 153%. The supplied ratio is 171%, below the internal limit of 180%.
+- The stress with the largest loss is 'Credit spreads +150 bp': -98.98m of economic value and the SST ratio at 153%. Target capital is supplied by the insurer and held constant. Before the stress, the ratio is 171%, below the internal limit of 180%.

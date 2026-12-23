@@ -1,6 +1,8 @@
 # 4. Solvency bridge
 
-Under the Swiss Solvency Test (SST), the ratio compares risk-bearing capital with target capital. The insurer supplies both figures. Lumen-ALM does not calculate them; it explains how IFRS equity leads to the supplied capital.
+Under the Swiss Solvency Test (SST), the ratio compares risk-bearing capital with target capital. Both are inputs: the insurer takes them from its own SST calculation and enters them in `solvency.json`. Lumen-ALM explains how IFRS equity leads to the supplied risk-bearing capital, but it has no model for target capital and does not check that figure.
+
+In the synthetic data both figures are made up. They are not derived from the demo's assets, liabilities or stresses, so the ratios below show the layout and say nothing about solvency.
 
 <!-- BEGIN GENERATED: bridge -->
 | CHF million | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 |
@@ -16,7 +18,7 @@ Under the Swiss Solvency Test (SST), the ratio compares risk-bearing capital wit
 | **Calculated** | 902.78 | 934.44 | 1,040.71 | 1,015.76 |
 | Not explained | 0.40 | -0.60 | 0.30 | 0.50 |
 | **Risk-bearing capital, supplied** | 903.18 | 933.84 | 1,041.01 | 1,016.26 |
-| Target capital | 530.00 | 545.00 | 550.00 | 555.00 |
+| **Target capital, supplied** | 530.00 | 545.00 | 550.00 | 555.00 |
 | SST ratio | 170% | 171% | 189% | 183% |
 | Internal limit | 180% | 180% | 180% | 180% |
 <!-- END GENERATED: bridge -->
@@ -37,4 +39,4 @@ The ratio formula is part of the input, and this version supports one: risk-bear
 
 The pack compares the ratio with the insurer's own limit, and each entity's planned dividend with the distributable amount in its statutory accounts, because dividends depend on those accounts and not on IFRS profit. Both are prompts for review. The engine never says whether a dividend can be paid.
 
-The stresses hold target capital constant. In practice it would change as well, so read a stressed ratio as an indication only.
+The stresses change the risk-bearing capital only and keep the supplied target capital constant. In practice target capital would change as well, so read a stressed ratio as an indication only.
