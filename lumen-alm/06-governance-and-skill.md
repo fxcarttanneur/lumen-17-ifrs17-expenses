@@ -21,10 +21,10 @@ A person records `approve`, `edit` or `reject` for each item and signs with a na
 <!-- BEGIN GENERATED: run-times -->
 | Median time in milliseconds | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 |
 | :-- | --: | --: | --: | --: |
-| Validate, attribute, stress, bridge, control | 11.7 | 12.1 | 12.2 | 12.2 |
-| Write the pack, Excel included | 27.0 | 29.5 | 29.6 | 30.3 |
-| **One quarter** | 38.8 | 41.4 | 41.8 | 42.9 |
-| One more stress | 0.6 | 0.6 | 0.6 | 0.6 |
+| Validate, attribute, stress, bridge, control | 12.1 | 9.9 | 12.3 | 12.5 |
+| Write the pack, Excel included | 27.8 | 31.8 | 29.4 | 32.0 |
+| **One quarter** | 41.2 | 43.3 | 44.1 | 44.8 |
+| One more stress | 0.5 | 0.6 | 0.6 | 0.6 |
 
-Measured by `scripts/benchmark.py` with version 1.1.0, on Linux x86_64 with Python 3.13.18: 15 runs after one warm-up pass. Reading the outputs of the other modules is not included.
+Measured by `scripts/benchmark.py` with version 1.2.0, on Linux x86_64 with Python 3.13.18: 15 runs after one warm-up pass. Reading the outputs of the other modules is not included.
 <!-- END GENERATED: run-times -->

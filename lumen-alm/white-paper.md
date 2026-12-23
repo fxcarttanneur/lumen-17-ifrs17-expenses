@@ -93,7 +93,7 @@ The engine refuses to run if the modules report different curves. For the demons
 
 ## 6. Solvency
 
-The engine explains the way from IFRS equity to the risk-bearing capital supplied by the insurer, and shows what it cannot explain. It compares the ratio with the insurer's own limit, and planned dividends with the statutory amounts. These are questions for a person. The engine does not say whether a dividend can be paid.
+The engine explains the way from IFRS equity to the risk-bearing capital supplied by the insurer, and shows what it cannot explain. Under the Swiss Solvency Test, the insurer's own taxes stay outside the balance sheet and planned dividends are deducted. It compares the ratio with the insurer's own limit, and planned dividends with the statutory amounts. These are questions for a person. The engine does not say whether a dividend can be paid.
 
 ## 7. Responsibility
 
@@ -106,7 +106,7 @@ The commentary is written by rules, and every number in it is checked against th
 * The effect of rates on guarantees in participating contracts is not in the stresses.
 * No hedge accounting, no options, no tax on the financial result. Solvency capital is supplied, not calculated.
 * The group result adds a flash estimate that uses the original rate paths of the non-life modules.
-* Some application paragraphs of IFRS 9 and IFRS 17 could not be read in the source for this version. [Appendix C](appendix-c-references.md) lists them.
+* The IFRS paragraphs were read in the EU text and, for the application guidance, in the Australian text, which has the same paragraph numbers. The Swiss ordinance was read as in force on 26 February 2026.
 * No saving of working time is claimed, because none was observed.
 
 This paper is not accounting, actuarial, investment or audit advice.

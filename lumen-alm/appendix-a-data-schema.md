@@ -17,7 +17,7 @@ CSV, UTF-8, quarters as `2026Q3`, amounts with at most two decimals and no thous
 | `upstream_published.csv` | unit, module, service_result, finance_pl, finance_oci | each unit as its module published it, on that module's own rates; can be left out |
 | `market_data.json` | opening_date, closing_date, curves, illiquidity_change_bp, fx | curves with tenors 1 to 30 by currency; fx with opening, closing and average |
 | `csm_check.json` | CSM by group | from the CSM subledger or Lumen-CSM; has to agree to the cent; can be left out |
-| `solvency.json` | regime, ratio_formula, tax_rate, other_ifrs_items, ifrs_equity, market_value_margin, valuation_differences, risk_bearing_capital, target_capital, internal_limit, entities | supplied by the insurer; under Solvency II, own funds, SCR and risk margin go into risk_bearing_capital, target_capital and market_value_margin; can be left out |
+| `solvency.json` | regime, ratio_formula, tax_rate, other_ifrs_items, ifrs_equity, market_value_margin, valuation_differences, risk_bearing_capital, target_capital, internal_limit, entities | supplied by the insurer; under the SST, tax_rate is 0 and deductions such as planned dividends go into valuation_differences; under Solvency II, own funds, SCR and risk margin go into risk_bearing_capital, target_capital and market_value_margin; can be left out |
 | `readiness.json` | version, commit, quarter, status, curve | one entry for each system the liabilities come from; status clean, needs_review or locked, and the same curve for all |
 | `lumen_group_summary.json` | written by Lumen-Pulse | optional; without it there is no group result |
 | `connections.json` | written by `connect` | optional |

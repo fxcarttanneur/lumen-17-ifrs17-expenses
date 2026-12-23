@@ -54,23 +54,23 @@ The shortcut misses groups that turn onerous only beyond the calibrated range. S
 <!-- BEGIN GENERATED: stress -->
 | CHF million, end of 2026 | Assets | Hedges | Liabilities | Economic | P&L | OCI | CSM | SST ratio |
 | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Rates +50 bp | -111.15 | -4.02 | +105.48 | -9.69 | -4.71 | +3.84 | -5.69 | 183% |
-| Rates -50 bp | +112.77 | +4.32 | -105.55 | +11.54 | +5.03 | -2.39 | +5.69 | 186% |
-| Rates +100 bp * | -220.69 | -7.73 | +210.89 | -17.52 | -9.11 | +9.14 | -11.38 | 181% |
+| Rates +50 bp | -111.15 | -4.02 | +105.48 | -9.69 | -4.71 | +3.84 | -5.69 | 181% |
+| Rates -50 bp | +112.77 | +4.32 | -105.55 | +11.54 | +5.03 | -2.39 | +5.69 | 185% |
+| Rates +100 bp * | -220.69 | -7.73 | +210.89 | -17.52 | -9.11 | +9.14 | -11.38 | 180% |
 | Rates -100 bp * | +227.17 | +8.95 | -211.18 | +24.93 | +10.38 | -3.33 | +11.38 | 188% |
-| Rates +200 bp * | -434.90 | -14.23 | +421.49 | -27.63 | -16.96 | +24.08 | -22.76 | 180% |
+| Rates +200 bp * | -434.90 | -14.23 | +421.49 | -27.63 | -16.96 | +24.08 | -22.76 | 178% |
 | Rates -200 bp * | +460.81 | +19.12 | -422.65 | +57.28 | +22.02 | -0.85 | +22.76 | 193% |
-| Steeper curve, 50 bp | +70.78 | +0.51 | -62.11 | +9.18 | +1.16 | +1.74 | +3.82 | 186% |
-| Flatter curve, 50 bp | -70.45 | -0.51 | +62.07 | -8.89 | -1.15 | -1.52 | -3.82 | 183% |
-| Credit spreads +75 bp * | -51.28 | +0.00 | +0.00 | -51.28 | +0.00 | -46.53 | +0.00 | 176% |
-| Credit spreads +75 bp, 50% passed on to liabilities * | -51.28 | +0.00 | +25.05 | -26.23 | -0.52 | -20.95 | +0.00 | 180% |
-| Credit spreads +150 bp * | -102.56 | +0.00 | +0.00 | -102.56 | +0.00 | -93.05 | +0.00 | 168% |
-| Credit spreads +150 bp, 50% passed on to liabilities * | -102.56 | +0.00 | +50.06 | -52.50 | -1.04 | -41.95 | +0.00 | 176% |
-| Equities and property -15% | -495.12 | +0.00 | +446.00 | -49.12 | -24.38 | -4.53 | -20.21 | 176% |
-| Equities and property -30% | -990.23 | +0.00 | +891.99 | -98.24 | -48.76 | -9.06 | -40.42 | 169% |
-| 5% of bonds and mortgages to stage 2 | +0.00 | +0.00 | +0.00 | +0.00 | -3.02 | +2.57 | +0.00 | 184% |
+| Steeper curve, 50 bp | +70.78 | +0.51 | -62.11 | +9.18 | +1.16 | +1.74 | +3.82 | 185% |
+| Flatter curve, 50 bp | -70.45 | -0.51 | +62.07 | -8.89 | -1.15 | -1.52 | -3.82 | 182% |
+| Credit spreads +75 bp * | -51.28 | +0.00 | +0.00 | -51.28 | +0.00 | -46.53 | +0.00 | 174% |
+| Credit spreads +75 bp, 50% passed on to liabilities * | -51.28 | +0.00 | +25.05 | -26.23 | -0.52 | -20.95 | +0.00 | 178% |
+| Credit spreads +150 bp * | -102.56 | +0.00 | +0.00 | -102.56 | +0.00 | -93.05 | +0.00 | 165% |
+| Credit spreads +150 bp, 50% passed on to liabilities * | -102.56 | +0.00 | +50.06 | -52.50 | -1.04 | -41.95 | +0.00 | 174% |
+| Equities and property -15% | -495.12 | +0.00 | +446.00 | -49.12 | -24.38 | -4.53 | -20.21 | 174% |
+| Equities and property -30% | -990.23 | +0.00 | +891.99 | -98.24 | -48.76 | -9.06 | -40.42 | 165% |
+| 5% of bonds and mortgages to stage 2 | +0.00 | +0.00 | +0.00 | +0.00 | -3.02 | +2.57 | +0.00 | 183% |
 
-\* Outside the calibrated range of 50 basis points. Immediate effects before tax, except the ratio. Target capital is held constant.
+\* Outside the calibrated range of 50 basis points. Immediate effects before tax. Target capital is held constant.
 <!-- END GENERATED: stress -->
 
 * **Credit spreads.** Assets lose value. How much the liabilities gain depends on how the insurer sets its illiquidity premium. The first case assumes nothing, the second passes on half.

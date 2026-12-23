@@ -11,7 +11,7 @@ Lumen-ALM answers one question: how much of the net financial result is economic
 | Net financial result in OCI | 1.90 | -8.85 | -1.97 | -2.29 |
 | Economic result | 11.31 | 7.51 | 2.18 | -9.71 |
 | Accounting mismatch in P&L | -6.70 | +4.85 | +1.47 | +8.05 |
-| SST ratio, supplied | 170% | 171% | 190% | 184% |
+| SST ratio, supplied | 170% | 171% | 189% | 183% |
 <!-- END GENERATED: year -->
 
 In Q2, rates fell by 40 basis points and bonds were sold at a gain. P&L showed CHF 12.35 million. The economic result was CHF 7.51 million.

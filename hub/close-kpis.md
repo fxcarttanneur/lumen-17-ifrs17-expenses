@@ -37,7 +37,7 @@ Read together, for a composite insurer: the life sign-off moves from about WD13 
 | Lumen-RI | Q1 to Q4 close, valuation, bridge and 3,020 control checks | a few seconds | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri/reference/05-close-acceleration-dag) |
 | Lumen-PAA | one quarterly PAA close, 13 groups, Excel included | 0.12 to 0.13 s (year: 0.51 s) | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/06-governance-and-skill) |
 | Lumen-Pulse | one quarterly flash, all what-ifs and Excel included | 0.41 to 0.47 s | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse/06-governance-and-skill) |
-| Lumen-ALM | one quarterly attribution, all stresses and Excel included | 39 to 43 ms, without reading the other modules' outputs | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm/06-governance-and-skill) |
+| Lumen-ALM | one quarterly attribution, all stresses and Excel included | 41 to 45 ms, without reading the other modules' outputs | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm/06-governance-and-skill) |
 
 `lumen run all --verify` runs the nine in sequence. The arithmetic, the reconciliations and the first drafts of commentary take seconds, not days; on a real book, reading the source systems' extracts will dominate. Run times at the scale of a real book have not been measured.
 

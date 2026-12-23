@@ -31,15 +31,15 @@
 | --- | --- | --- |
 | Bonds at fair value through OCI | interest, expected credit losses, realised gains | other changes in fair value |
 | Mortgages at amortised cost | interest, expected credit losses | nothing; the change in fair value is not booked |
-| Equities and funds at fair value through P&L, investment property | everything | nothing |
+| Equities and funds at fair value through P&L, investment property under the fair value model | everything | nothing |
 | Strategic equities, OCI option | dividends | everything else, without later transfer to P&L |
 | Swaps, forwards | everything; no hedge accounting in this version | nothing |
-| Life contracts, general model | interest at the locked-in rate | effect of current rates (OCI option, IFRS 17.88); without the option, everything is in P&L |
+| Life contracts, general model | interest at the locked-in rate (IFRS 17.B131) | effect of current rates (OCI option, IFRS 17.88); without the option, everything is in P&L |
 | Contracts with direct participation features | everything that is not in the CSM | nothing in this example |
-| Non-life claims | interest at the locked-in rate | effect of current rates |
+| Non-life claims | interest at the rate of the date the claim was incurred (IFRS 17.B133) | effect of current rates |
 | Reinsurance held | everything in this example | nothing |
 
-For bonds at fair value through OCI, the loss allowance is booked in OCI and does not reduce the carrying amount (IFRS 9.5.5.2). EUR bonds held by the Swiss entity send the exchange difference on their amortised cost to P&L and the rest to OCI. The EUR entity is translated through OCI.
+For bonds at fair value through OCI, the loss allowance is booked in OCI and does not reduce the carrying amount (IFRS 9.5.5.2). EUR bonds held by the Swiss entity send the exchange difference on their amortised cost to P&L and the rest to OCI (IFRS 9.B5.7.2A). The EUR entity is translated through OCI (IAS 21.39).
 
 ## Economic result
 
