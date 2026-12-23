@@ -20,7 +20,7 @@ Two kinds of number are kept apart, as in every module:
 | P&C gross Combined Ratio walk (Local GAAP to IFRS 17) | 3 to 5 days after the figures are final | produced by the close run; about 3 days for the whole dual-ledger close | **walk no longer rebuilt afterwards** | target | [Lumen-PC-Bridge, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge/reference/05-close-acceleration-dag) |
 | P&C ceded (reinsurance) close | 2 to 3 more days after the gross lock | runs in the same pass as the gross close | **2 to 3 days off the critical path** | target | [Lumen-RI, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri/reference/05-close-acceleration-dag) |
 | Expense attribution (IFRS 17.B65-B66) | monthly, in linked spreadsheets | closed by CI on WD3, reviewed WD3 to WD4 | **review, not rebuild** | target | [Lumen-17, operations](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/docs/operations.md) |
-| PAA eligibility, onerous groups and Combined Ratio walk (IFRS 17.53-59) | not estimated | tested and controlled for every group in every quarterly close | **review of the flagged groups** | target, no time saving estimated | [Lumen-PAA, chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/06-governance-and-skill) |
+| PAA eligibility, onerous groups and Combined Ratio walk (IFRS 17.53-59) | 5 working days | 1 working day of review | **about 4 working days** | estimate | [Lumen-PAA, section 6.6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/06-governance-and-skill) |
 
 Read together, for a composite insurer: the life sign-off moves from about WD13 to WD7, and on the P&C side the gross walk and the ceded close, today 3 to 5 and 2 to 3 days of serial work after the figures are final, become part of one close run, towards a 3-day P&C close. The days that remain go to judgement: assumptions, review of the flagged movements, approval of the commentary and sign-off.
 
@@ -45,6 +45,6 @@ Every module turns its reconciliation into controls that run on every close, so 
 ## Limits
 
 * The data is synthetic in every module.
-* Lumen-PAA has no calendar or hour estimate: the time a manual PAA close takes has not been estimated or measured. The combined figures above therefore come from the other six modules.
+* The Lumen-PAA estimate is a judgement for one entity, not an observation. Three of its five manual days are for the Combined Ratio walk, which overlaps with the walk in Lumen-PC-Bridge: do not add the two savings together. The combined calendar above comes from the other six modules.
 * The calendar and hour figures are estimates or targets for one reporting entity, not measurements of a real close. The modules do not sum to one number: the life and P&C teams close in parallel, so the saving shows in the elapsed calendar more than in a total of hours.
 * Lumen-17 gives a protocol to measure a manual baseline ([operations, section 5.7](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/docs/operations.md)); logging one real close that way is the step that turns these estimates into measurements.
