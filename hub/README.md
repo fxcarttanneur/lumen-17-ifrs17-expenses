@@ -4,9 +4,9 @@ Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Cons
 
 ## The Lumen series
 
-Seven companion case studies of IFRS 17 in practice: four for life insurers and three for property and casualty insurers, gross and net of reinsurance. Each is a separate, self-contained project on synthetic data, and none needs another to run.
+Eight companion case studies of IFRS 17 in practice: four for life insurers, three for property and casualty insurers, gross and net of reinsurance, and one for the group. Each is a separate, self-contained project on synthetic data, and none needs another to run.
 
-Lumen-17 and Lumen Suite are free and open source. The other six modules and Lumen Suite Pro are commercial: the documentation of the modules is public here, and versions already released under the MIT licence keep it.
+Lumen-17 and Lumen Suite are free and open source. The other seven modules and Lumen Suite Pro are commercial: the documentation of the modules is public here, and versions already released under the MIT licence keep it.
 
 | Project                                                                                        | Business                                | What it answers                                                                                                                                                                                                                     |
 | ---------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17,14 +17,15 @@ Lumen-17 and Lumen Suite are free and open source. The other six modules and Lum
 | [Lumen-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge)     | Property & Casualty                     | Why the IFRS 17 Combined Ratio (Premium Allocation Approach) differs from the Swiss statutory one, driver by driver                                                                                                                 |
 | [Lumen-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri)                   | Property & Casualty, net of reinsurance | Why the net Combined Ratio differs between Swiss statutory accounts and IFRS 17 once quota share, surplus and excess of loss treaties are taken into account, including the Loss-Recovery Component                                 |
 | [Lumen-PAA](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa)                 | Property & Casualty                     | Which multi-year groups may use the Premium Allocation Approach, which groups are onerous, and how the undiscounted Combined Ratio leads to the IFRS 17 one, quarter by quarter                                                     |
+| [Lumen-Pulse](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse) | Composite group | What the IFRS 17 insurance result will be, estimated on working day 2 with a band, where the CSM is heading, what a shock would do, and how far the estimate was from the final close |
 
 ## Lumen Suite: one command line, two editions
 
 [**Lumen Suite**](https://github.com/fxcarttanneur/lumen-suite) is free (MIT). It gives the `lumen` command and runs Lumen-17 from end to end: the monthly expense closes, the control gates and a close summary.
 
-**Lumen Suite Pro** is commercial. It adds the six commercial modules to the same command, for one close across life and P\&C and a single close summary for the group.
+**Lumen Suite Pro** is commercial. It adds the seven commercial modules to the same command, for one close across life and P\&C and a single close summary for the group.
 
-Neither holds actuarial formulas or data of its own: they call each module's own entry point in turn. Life (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI, Lumen-PAA) logic stay in separate packages, and each module still runs on its own.
+Neither holds actuarial formulas or data of its own: they call each module's own entry point in turn. Life (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI, Lumen-PAA) logic stay in separate packages. Lumen-Pulse sits above them and starts from stored results of four of them. Each module still runs on its own.
 
 | Command                   | Module            | Edition | What it runs                                                                      |
 | ------------------------- | ----------------- | ------- | --------------------------------------------------------------------------------- |
@@ -35,10 +36,11 @@ Neither holds actuarial formulas or data of its own: they call each module's own
 | `lumen run pc-gross`      | Lumen-PC-Bridge   | Pro     | Gross Swiss statutory to IFRS 17 Combined Ratio walk (PAA, LIC)                   |
 | `lumen run pc-net`        | Lumen-RI          | Pro     | Reinsurance held and gross-to-net close bridge (IFRS 17.60-70A)                   |
 | `lumen run pc-paa`        | Lumen-PAA         | Pro     | PAA eligibility, onerous groups, LRC and LIC, Combined Ratio walk (IFRS 17.53-59) |
+| `lumen run group-pulse` | Lumen-Pulse | Pro | WD2 flash estimate, CSM runway, what-ifs and draft CFO commentary |
 
 `lumen run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `lumen status` shows which modules are installed, with their versions, and how to get the missing ones.
 
-**What it changes in the close.** For a composite insurer, the figures of the first six modules put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P\&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P\&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. Lumen-PAA closes a quarter in 0.13 s and saves an estimated 4 working days a quarter, part of which overlaps with the P\&C walk. See [Close KPIs](close-kpis.md) for every figure and its source.
+**What it changes in the close.** For a composite insurer, the figures of the first six modules put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P\&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P\&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. Lumen-PAA closes a quarter in 0.13 s and saves an estimated 4 working days a quarter, part of which overlaps with the P\&C walk. Lumen-Pulse adds an estimate of the group result on WD2; it does not shorten the close itself. See [Close KPIs](close-kpis.md) for every figure and its source.
 
 ## Get the modules
 
@@ -55,6 +57,7 @@ Lumen-17 has a notebook that runs its close inside the web page (JupyterLite and
 | Lumen-PC-Bridge   | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge)                                                                     |
 | Lumen-RI          | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri)                                                                            |
 | Lumen-PAA         | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa)                                                                           |
+| Lumen-Pulse | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse) |
 
 To run Lumen-17 locally instead, follow its [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17/getting-started) page.
 
