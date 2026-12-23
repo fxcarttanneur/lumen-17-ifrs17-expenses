@@ -1,0 +1,8 @@
+# Keep LF line endings in every checkout, Windows included: the controls hash the data files byte for byte.
+* text=auto eol=lf
+*.xlsx binary
+*.pptx binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.gif binary

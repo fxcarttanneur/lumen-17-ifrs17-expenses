@@ -58,11 +58,11 @@ def test_close_review_and_lock(tmp_path):
     assert run(tmp_path, "check", "2026-07").returncode == 0
 
     gl = tmp_path / "lumen17-work/data/gl_trial_balance.csv"
-    original = gl.read_text()
-    gl.write_text(original.replace("Broker network", "Broker", 1))  # input changed after the review
+    original = gl.read_bytes()  # bytes: text mode changes line endings on Windows
+    gl.write_bytes(original.replace(b"Broker network", b"Broker", 1))  # input changed after the review
     r = run(tmp_path, "lock", "2026-07")
     assert r.returncode == 2 and "input data differ" in r.stderr
-    gl.write_text(original)
+    gl.write_bytes(original)
     assert run(tmp_path, "lock", "2026-07").returncode == 0
     assert (pack / "final/csm_input.csv").read_bytes() == (pack / "groups_of_contracts.csv").read_bytes()
 
