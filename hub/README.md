@@ -6,7 +6,7 @@ Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Cons
 
 Seven companion case studies of IFRS 17 in practice: four for life insurers and three for property and casualty insurers, gross and net of reinsurance. Each is a separate, self-contained project on synthetic data, and none needs another to run. The series was called Prism until December 2026.
 
-Lumen-17 and Lumen Suite are free and open source. The other six modules are commercial: their documentation is public here, and the versions of the first five released before the change in December 2026 stay under the MIT licence.
+Lumen-17 and Lumen Suite are free and open source. The other six modules and Lumen Suite Pro are commercial: the documentation of the modules is public here, and versions already released under the MIT licence keep it.
 
 | Project                                                                                        | Business                                | What it answers                                                                                                                                                                                                                     |
 | ---------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -18,21 +18,25 @@ Lumen-17 and Lumen Suite are free and open source. The other six modules are com
 | [Lumen-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri)                   | Property & Casualty, net of reinsurance | Why the net Combined Ratio differs between Swiss statutory accounts and IFRS 17 once quota share, surplus and excess of loss treaties are taken into account, including the Loss-Recovery Component                                 |
 | [Lumen-PAA](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa)                 | Property & Casualty                     | Which multi-year groups may use the Premium Allocation Approach, which groups are onerous, and how the undiscounted Combined Ratio leads to the IFRS 17 one, quarter by quarter                                                     |
 
-## Lumen Suite: all seven modules in one close
+## Lumen Suite: one command line, two editions
 
-[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) brings the seven projects together under one command line, one close run and one release archive. It holds no actuarial formulas or data of its own: it runs the modules you have installed, calling each one's own entry point in turn, and writes a single close summary for the group. Life (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI, Lumen-PAA) logic stay in separate packages, and each module still runs on its own.
+[**Lumen Suite**](https://github.com/fxcarttanneur/lumen-suite) is free (MIT). It gives the `lumen` command and runs Lumen-17 from end to end: the monthly expense closes, the control gates and a close summary.
 
-| Command                   | Module            | What it runs                                                                      |
-| ------------------------- | ----------------- | --------------------------------------------------------------------------------- |
-| `lumen run life-expenses` | Lumen-17          | GL expense attribution and two-stage step-down (IFRS 17.B65-B66)                  |
-| `lumen run life-csm`      | Lumen-CSM         | CSM roll-forward and reconciliation, GMM and VFA                                  |
-| `lumen run life-aom`      | Lumen-AoM         | Analysis of movement of the LRC and CFO variance commentary, GMM and VFA          |
-| `lumen run life-bridge`   | Lumen-Life-Bridge | Swiss statutory to IFRS 17 equity and profit bridge, GMM and VFA                  |
-| `lumen run pc-gross`      | Lumen-PC-Bridge   | Gross Swiss statutory to IFRS 17 Combined Ratio walk (PAA, LIC)                   |
-| `lumen run pc-net`        | Lumen-RI          | Reinsurance held and gross-to-net close bridge (IFRS 17.60-70A)                   |
-| `lumen run pc-paa`        | Lumen-PAA         | PAA eligibility, onerous groups, LRC and LIC, Combined Ratio walk (IFRS 17.53-59) |
+**Lumen Suite Pro** is commercial. It adds the six commercial modules to the same command, for one close across life and P\&C and a single close summary for the group.
 
-`lumen run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `lumen status` shows which modules are installed, with their versions, and how to get the missing ones, and `lumen bundle-docs` packages the free module's code, notebook and documentation into one release archive.
+Neither holds actuarial formulas or data of its own: they call each module's own entry point in turn. Life (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI, Lumen-PAA) logic stay in separate packages, and each module still runs on its own.
+
+| Command                   | Module            | Edition | What it runs                                                                      |
+| ------------------------- | ----------------- | ------- | --------------------------------------------------------------------------------- |
+| `lumen run life-expenses` | Lumen-17          | Free    | GL expense attribution and two-stage step-down (IFRS 17.B65-B66)                  |
+| `lumen run life-csm`      | Lumen-CSM         | Pro     | CSM roll-forward and reconciliation, GMM and VFA                                  |
+| `lumen run life-aom`      | Lumen-AoM         | Pro     | Analysis of movement of the LRC and CFO variance commentary, GMM and VFA          |
+| `lumen run life-bridge`   | Lumen-Life-Bridge | Pro     | Swiss statutory to IFRS 17 equity and profit bridge, GMM and VFA                  |
+| `lumen run pc-gross`      | Lumen-PC-Bridge   | Pro     | Gross Swiss statutory to IFRS 17 Combined Ratio walk (PAA, LIC)                   |
+| `lumen run pc-net`        | Lumen-RI          | Pro     | Reinsurance held and gross-to-net close bridge (IFRS 17.60-70A)                   |
+| `lumen run pc-paa`        | Lumen-PAA         | Pro     | PAA eligibility, onerous groups, LRC and LIC, Combined Ratio walk (IFRS 17.53-59) |
+
+`lumen run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `lumen status` shows which modules are installed, with their versions, and how to get the missing ones.
 
 **What it changes in the close.** For a composite insurer, the figures of the first six modules put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P\&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P\&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. Lumen-PAA has no such figures yet. See [Close KPIs](close-kpis.md) for every figure and its source.
 
@@ -43,6 +47,8 @@ Lumen-17 has a notebook that runs its close inside the web page (JupyterLite and
 | Project           | Edition    | Where to get it                                                                                                                                                                                    |
 | ----------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Lumen-17          | Free (MIT) | [Monthly close notebook](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb), [GitHub](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses) |
+| Lumen Suite       | Free (MIT) | [GitHub](https://github.com/fxcarttanneur/lumen-suite)                                                                                                                                             |
+| Lumen Suite Pro   | Commercial | Not part of the free edition                                                                                                                                                                       |
 | Lumen-CSM         | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm)                                                                           |
 | Lumen-AoM         | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom)                                                                           |
 | Lumen-Life-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge)                                                                   |
