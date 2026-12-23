@@ -32,7 +32,7 @@ audit questions sit.
 
 The case study figures come from code, not from a spreadsheet. The
 [case study results](case_study/RESULTS.md), their CSV files and charts are written by
-[`case_study/run_case_study.py`](../case_study/run_case_study.py), which runs the twelve monthly closes on the committed
+[`case_study/run_case_study.py`](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/case_study/run_case_study.py), which runs the twelve monthly closes on the committed
 synthetic data. Do not edit them by hand. `tests/test_case_study.py` fails CI if a fresh run no longer gives the
 committed figures, or if the results quoted in [chapter 1](01-executive-summary.md), or in section 6, the abstract and the conclusion of
 the [white paper](paper/lumen17_white_paper.md), differ from them. The charts are not compared. To refresh the results after
