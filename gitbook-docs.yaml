@@ -112,3 +112,15 @@ site:
           default: true
           content:
             directory: ./lumen-pulse
+    - type: section
+      key: section-8
+      title: Lumen-ALM
+      path: lumen-alm
+      children:
+        - type: space
+          key: space-8
+          title: Lumen-ALM
+          path: lumen-alm
+          default: true
+          content:
+            directory: ./lumen-alm
