@@ -29,7 +29,11 @@ In Claude Code:
 In the Claude app: Customize, Plugins, Add, Add marketplace, then `fxcarttanneur/lumen-17-ifrs17-expenses`.
 Code execution must be turned on.
 
-Then ask, for example: "Run the January 2026 IFRS 17 expense close and explain the exceptions."
+## Try it
+
+- "Run the January 2026 IFRS 17 expense close and explain the exceptions."
+- "Why did posting 202601-ITC-005 go to P&L, and what does the review propose?"
+- "What happens to September 2026 P&L if the IT Cloud key had 5 points more non-attributable, taken from maintenance?"
 
 ## What it runs and where data goes
 
@@ -37,6 +41,19 @@ The skill runs the bundled Python scripts where Claude runs code, and writes to 
 directory. It needs Python 3.11 or later with numpy and pandas; if they are missing, Claude may install them from PyPI.
 The scripts make no network calls and need no API key. What Claude reads from the results is part of your conversation
 with Claude.
+
+## Privacy
+
+The plugin collects no data and sends none to its author or to any other service. Its results stay in the
+`lumen17-work` folder until you delete it. Your conversation with Claude is covered by Anthropic's own privacy terms.
+
+## Help
+
+- **"Missing package":** run `python -m pip install numpy pandas`, or let Claude do it.
+- **"Already reviewed or locked":** a reviewed month is protected. Ask Claude to use a new work folder.
+- **"input data differ":** an input file changed after the close. Close and review the month again in a new work folder.
+
+For anything else, [open an issue](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues).
 
 ## Licence
 
