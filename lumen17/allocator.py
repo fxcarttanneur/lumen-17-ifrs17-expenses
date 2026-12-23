@@ -7,8 +7,9 @@ Stage 0  Classification
          exception list for review instead of silently inflating the CSM.
 
 Stage 1  Support cascade (step-down)
-         Facilities is spread over every other centre by floor space, then HR
-         (its own cost plus what it received) by FTE. In matrix form the cost
+         The first support centre of ``support_order`` is spread over every other
+         centre, then the next one with what it received. In the example, Facilities
+         goes by floor space, then HR by FTE. In matrix form the cost
          vector after Stage 1 is  c' = c_direct + S^T c_support, where each row
          of S holds one support centre's driver shares (see ``stage1_matrix``).
 
@@ -37,16 +38,8 @@ from decimal import ROUND_FLOOR, Decimal
 import numpy as np
 import pandas as pd
 
-from .config import (
-    CC_BY_CODE,
-    CENT,
-    COST_CENTERS,
-    HYBRID_OPERATIONAL,
-    SUPPORT_ORDER,
-    VAGUE_DESCRIPTIONS,
-    Bucket,
-    Role,
-)
+from . import config as C
+from .config import Bucket, CENT, Role
 from .schemas import SHARE_COLUMNS, month_end
 
 ZERO = Decimal("0.00")
@@ -82,11 +75,16 @@ def split_exact(total: Decimal, weights: dict[str, Decimal | int]) -> dict[str, 
 
 
 def is_vague(description: str) -> bool:
-    """True when a description says nothing about what was bought (blank, 'Misc', a bare invoice number)."""
+    """True when a description says nothing about what was bought (blank, 'Misc', a bare invoice number).
+
+    The insurer lists the words in ``policy.json``."""
     d = description.strip().lower()
-    if d.startswith("credit note"):
-        d = d[len("credit note"):].lstrip(" -")
-    return d in VAGUE_DESCRIPTIONS or re.fullmatch(r"invoice\s*#?\s*\d*", d) is not None
+    for words in C.CREDIT_NOTE_WORDS:
+        if d.startswith(words):
+            d = d[len(words):].lstrip(" -")
+            break
+    invoice = "|".join(re.escape(w) for w in C.INVOICE_WORDS)
+    return d in C.VAGUE_DESCRIPTIONS or (bool(invoice) and re.fullmatch(rf"(?:{invoice})\s*#?\s*\d*", d) is not None)
 
 
 # --------------------------------------------------------------------------- #
@@ -133,9 +131,9 @@ class AllocationResult:
 # --------------------------------------------------------------------------- #
 def stage1_matrix(drivers_month: pd.DataFrame) -> pd.DataFrame:
     """Driver-share matrix S: row = support provider, column = receiver, shares sum to 1 per row."""
-    codes = [cc.code for cc in COST_CENTERS]
-    s = pd.DataFrame(Decimal(0), index=list(SUPPORT_ORDER), columns=codes, dtype=object)
-    for p in SUPPORT_ORDER:
+    codes = [cc.code for cc in C.COST_CENTERS]
+    s = pd.DataFrame(Decimal(0), index=list(C.SUPPORT_ORDER), columns=codes, dtype=object)
+    for p in C.SUPPORT_ORDER:
         d = drivers_month[drivers_month["provider"] == p]
         tot = sum(Decimal(v) for v in d["value"])
         for r in d.itertuples(index=False):
@@ -145,9 +143,9 @@ def stage1_matrix(drivers_month: pd.DataFrame) -> pd.DataFrame:
 
 def run_stage1(support_cost: dict[str, Decimal], drivers_month: pd.DataFrame) -> pd.DataFrame:
     """Sequential step-down with exact cents. Returns rows provider, receiver, amount."""
-    received: dict[str, Decimal] = {cc.code: ZERO for cc in COST_CENTERS}
+    received: dict[str, Decimal] = {cc.code: ZERO for cc in C.COST_CENTERS}
     rows = []
-    for p in SUPPORT_ORDER:
+    for p in C.SUPPORT_ORDER:
         pool = support_cost.get(p, ZERO) + received[p]
         d = drivers_month[drivers_month["provider"] == p]
         weights = {r.receiver: int(r.value) for r in d.itertuples(index=False) if int(r.value) > 0}
@@ -178,7 +176,7 @@ def allocate_month(
     overrides = overrides or {}
     gl_m = gl[gl["month"] == month]
     eligible = {r.posting_id for r in gl_m.itertuples(index=False)
-                if r.cost_center in HYBRID_OPERATIONAL and is_vague(r.description)}
+                if r.cost_center in C.HYBRID_OPERATIONAL and is_vague(r.description)}
     not_eligible = sorted(set(overrides) - eligible)
     if not_eligible:
         raise ValueError(f"overrides allowed only for postings caught by the fallback rule: {not_eligible}")
@@ -187,8 +185,8 @@ def allocate_month(
 
     ledger: list[dict] = []
     exceptions: list[dict] = []
-    support_cost: dict[str, Decimal] = {p: ZERO for p in SUPPORT_ORDER}
-    keyed_pool: dict[str, list[tuple[str, Decimal]]] = {cc: [] for cc in HYBRID_OPERATIONAL}
+    support_cost: dict[str, Decimal] = {p: ZERO for p in C.SUPPORT_ORDER}
+    keyed_pool: dict[str, list[tuple[str, Decimal]]] = {cc: [] for cc in C.HYBRID_OPERATIONAL}
 
     def book(source, cc, bucket, amount, rule):
         ledger.append({"month": month, "source": source, "cost_center": cc, "bucket": bucket.value,
@@ -197,7 +195,7 @@ def allocate_month(
     # ---- Stage 0: classification ----
     for r in gl_m.itertuples(index=False):
         amt = Decimal(r.amount)
-        cc = CC_BY_CODE[r.cost_center]
+        cc = C.CC_BY_CODE[r.cost_center]
         if cc.default_bucket is not None:
             book(r.posting_id, cc.code, cc.default_bucket, amt, f"direct_{cc.tier.value}")
         elif cc.role is Role.SUPPORT:
@@ -224,12 +222,12 @@ def allocate_month(
     cascaded = s1.groupby("receiver")["amount"].apply(lambda s: sum(s, ZERO)).to_dict()
 
     for receiver, amt in cascaded.items():
-        cc = CC_BY_CODE[receiver]
+        cc = C.CC_BY_CODE[receiver]
         if cc.default_bucket is not None:
             book(f"S1->{receiver}", receiver, cc.default_bucket, amt, "stage1_cascade_direct")
 
     # ---- Stage 2: attribution split of hybrid operational centres ----
-    for cc_code in HYBRID_OPERATIONAL:
+    for cc_code in C.HYBRID_OPERATIONAL:
         shares = {b.value: keys[cc_code][b] for b in Bucket}
         for posting_id, amt in keyed_pool[cc_code]:
             for b, part in split_exact(amt, shares).items():
@@ -267,7 +265,7 @@ def allocate_to_groups(acq: Decimal, maint: Decimal, pf_m: pd.DataFrame) -> pd.D
     rows = []
     for k in pf["key"]:
         product, cohort, group = k.split("|")
-        rows.append({"product": product, "cohort": int(cohort), "profitability_group": group,
+        rows.append({"product": product, "cohort": int(cohort) if cohort.isdigit() else cohort, "profitability_group": group,
                      "acquisition": acq_split.get(k, ZERO), "maintenance": maint_split.get(k, ZERO)})
     return pd.DataFrame(rows)
 

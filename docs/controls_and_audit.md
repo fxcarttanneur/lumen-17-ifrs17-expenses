@@ -37,9 +37,9 @@ Given the same input files and engine version, every output is identical (except
 
 ## B.4 Limits
 
-- The keyword rules and the 180-day / 3-point thresholds are policy choices; an insurer
-  should set them in its expense policy and have them approved.
-- The schedule treats weekends as non-working days only; add the holiday calendar in
-  `calendar_utils.HOLIDAYS`.
+- The keyword rules and the 180-day / 3-point thresholds are policy choices. Set your own in
+  `policy.json` ([chapter 7](07-make-it-your-own.md)) and have them approved.
+- The schedule knows weekends. Holidays count only if they are in `policy.json` and the
+  working-day check is run with `--data`.
 - IFRS 17 references in code and documents should be checked against the current
   official text of the Standard.

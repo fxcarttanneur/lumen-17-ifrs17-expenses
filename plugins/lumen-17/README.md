@@ -1,6 +1,6 @@
 # Lumen-17 for Claude
 
-Ask Claude to run a monthly IFRS 17 expense close for a synthetic life insurer, explain where each cost went and
+Ask Claude to run a monthly IFRS 17 expense close, for a synthetic life insurer or for your own ledger, explain where each cost went and
 why, and take you through the controller's sign-off. The plugin holds one skill, `ifrs17-expense-close`, and a copy of
 the open-source [Lumen-17](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses) engine.
 
@@ -12,10 +12,18 @@ the open-source [Lumen-17](https://github.com/fxcarttanneur/lumen-17-ifrs17-expe
 - Reports stale or drifting allocation keys, a three-way actual versus expected variance and a unit-cost forecast.
 - Proposes a treatment for unclear postings. You decide each one, and the month locks only after you do.
 
+## Make it your own
+
+Ask Claude to set the skill up for your company. It asks for your cost centres, products, currency and thresholds, looks at
+your extracts and proposes how to read them, and takes your wishes for language and wording. All of it is kept in your data
+folder, so an update of the plugin does not touch it. No code has to be changed.
+
+Your ledger becomes part of your conversation with Claude where Claude reads it, so check your company's rules first.
+
 ## What it does not do
 
-It does not cover other insurers' ledgers. The cost centres, products and currency are those of the synthetic insurer.
-It has been tested on synthetic data only, and it is not accounting, actuarial or audit advice.
+It has been tested on synthetic data only, so compare the first months on your own ledger with what you have reported. It
+runs in one currency and by calendar month. It is not accounting, actuarial or audit advice.
 
 ## Install
 
@@ -33,6 +41,7 @@ Code execution must be turned on.
 
 - "Run the January 2026 IFRS 17 expense close and explain the exceptions."
 - "Why did posting 202601-ITC-005 go to P&L, and what does the review propose?"
+- "Set the expense close up for my company. My ledger extract is in this folder."
 - "What happens to September 2026 P&L if the IT Cloud key had 5 points more non-attributable, taken from maintenance?"
 
 ## What it runs and where data goes

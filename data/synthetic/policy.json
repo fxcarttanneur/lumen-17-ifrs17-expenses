@@ -1,0 +1,37 @@
+{
+  "entity": "Synthetic life insurer",
+  "currency": "CHF",
+  "support_order": [
+    "FAC",
+    "HR"
+  ],
+  "products": {
+    "TERM": "Term Life",
+    "ENDOW": "Endowment"
+  },
+  "profitability_groups": [
+    "ONEROUS",
+    "REMAINING"
+  ],
+  "key_max_age_days": 180,
+  "key_drift_limit": 0.03,
+  "expense_inflation": 0.02,
+  "unclear_postings": {
+    "descriptions": [
+      "adjustment",
+      "misc",
+      "miscellaneous",
+      "n/a",
+      "other",
+      "sundry",
+      "tbd",
+      "various"
+    ],
+    "credit_note_words": [
+      "credit note"
+    ],
+    "invoice_words": [
+      "invoice"
+    ]
+  }
+}

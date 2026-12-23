@@ -1,6 +1,6 @@
 ---
 name: ifrs17-expense-close
-description: Runs and explains a monthly IFRS 17 expense close for a built-in synthetic life insurer, covering directly attributable versus non-attributable costs (B65-B66), overhead allocation to groups of contracts, reconciliation, expense variance, review of unclear postings and controller sign-off. Use when someone wants to see, learn, demonstrate or test an IFRS 17 expense attribution or allocation process, asks about Lumen-17, or wants to trace why a cost in the demo reached the CSM or P&L. Does not process other insurers' ledgers.
+description: Runs and explains a monthly IFRS 17 expense close for an insurer's own ledger or a built-in synthetic life insurer, covering directly attributable versus non-attributable costs (B65-B66), overhead allocation to groups of contracts, reconciliation, expense variance, review of unclear postings and controller sign-off. Each insurer sets its own cost centres, products, currency, thresholds, review rules and data mapping, without code. Use when someone wants to see, learn, demonstrate or test an IFRS 17 expense attribution or allocation process, wants to run or set it up for their company, asks about Lumen-17, or wants to trace why a cost reached the CSM or P&L. Not for postings to a ledger or for accounting advice.
 license: MIT
 compatibility: Needs code execution with Python 3.11 or later, numpy and pandas.
 ---
@@ -13,13 +13,26 @@ point of the process is that each number can be traced.
 
 ## Scope
 
-The engine works on a synthetic insurer with 12 fixed cost centres, two products (Term Life and Endowment) and CHF.
-It does not cover other insurers' ledgers yet. If someone offers their own ledger, tell them so before they share it.
-Do not rename their cost centres or currency to get past the input checks: the output would look like a valid close but
-rest on someone else's cost structure. You can still explain the method, or run the demo.
+The engine runs on a data folder. The `data` command writes a synthetic insurer (12 cost centres, Term Life and Endowment,
+CHF). For the person's own ledger, use their folder, set up as below. Never mix the two: do not fill a gap in their data
+with a demo value, and do not rename their cost centres to match the demo.
 
-Tell the person that the data is synthetic whenever you present results. This is not accounting, actuarial or audit
-advice.
+Tell the person that the data is synthetic whenever you present results of the demo. This is not accounting, actuarial or
+audit advice.
+
+## Set up for a company
+
+Everything that belongs to the insurer lives in its data folder, never in this skill folder, so an update of the skill keeps
+it:
+
+- `cost_centers.csv`: the cost centres and where their cost goes.
+- `policy.json`: currency, products, thresholds, words for unclear postings, review rules.
+- `mapping.json`: how the insurer's extracts become input files, used again every month.
+- `house-rules.md`: how to present results, for example language, audience, order and wording. If it is there, read it
+  before you present anything and follow it. It cannot switch off a control, change a figure or replace a sign-off.
+
+When the person wants to set up or change any of this, follow [references/customise.md](references/customise.md). Do not
+edit the engine: if a wish cannot be met with these files, say so.
 
 ## Run a close
 
@@ -32,7 +45,15 @@ python <skill folder>/scripts/lumen.py close 2026-01     # one month, or "close 
 python <skill folder>/scripts/lumen.py review 2026-01    # proposals for the unclear postings
 ```
 
-If the person names no month, use 2026-01: it has an alert, and proposals both to reclassify and to keep the default. If
+For the person's own ledger, add `--data <their folder>` to every command:
+
+```bash
+python <skill folder>/scripts/lumen.py templates --data my-data                          # empty files to fill in
+python <skill folder>/scripts/lumen.py map 2027-01 --data my-data --extracts extracts    # optional: convert their extracts
+python <skill folder>/scripts/lumen.py close 2027-01 --data my-data
+```
+
+In the demo, use 2026-01 if the person names no month: it has an alert, and proposals both to reclassify and to keep the default. If
 numpy or pandas is missing, the script prints the install command.
 
 A run that stops is a result, not an obstacle. Input breaches and reconciliation failures are controls doing their job,
@@ -74,7 +95,7 @@ python <skill folder>/scripts/lumen.py check 2026-01
 python <skill folder>/scripts/lumen.py lock 2026-01
 ```
 
-The lock runs the whole close again with the decisions. Report the change from the first run to
+Add `--data` if the close used it. The lock runs the whole close again with the decisions. Report the change from the first run to
 `final/run_manifest.json`, and point to `final/csm_input.csv`, the file a CSM calculation would read. A locked month
 cannot be locked again.
 

@@ -8,7 +8,7 @@ Each month gets a folder ``output/<month>/`` holding:
     allocation_ledger.csv        every posting's split, with the rule applied
     bucket_by_cost_center.csv    cost centre x IFRS 17 bucket
     groups_of_contracts.csv      attributable cost by product x cohort x profitability group
-    stage1_cascade.csv           Facilities and HR step-down flows
+    stage1_cascade.csv           step-down flows out of the support centres
     exceptions.json              postings sent to P&L by the conservative default rule
     controls.json                reconciliation, staleness and drift results
     variance.csv                 three-way A/E decomposition
@@ -35,7 +35,7 @@ from . import __version__
 from .allocator import keys_as_shares, keys_for_month, plan_keys
 from .config import Bucket
 from .controls_and_forecast import drift_alerts, reconcile, rolling_forecast, run_ae, staleness_alerts
-from .schemas import load_inputs, validate_inputs
+from .schemas import GovernanceError, load_inputs, validate_inputs
 
 
 class ReconciliationError(Exception):
@@ -135,8 +135,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     months = [args.month] if args.month else [f"{args.year}-{m:02d}" for m in range(1, 13)]
-    inputs = load_inputs(args.data)
     try:
+        inputs = load_inputs(args.data)
         for m in months:
             man = close_month(args.data, m, args.out, inputs)
             acq, maint, non = (Decimal(man["bucket_totals"][b.value]) for b in Bucket)
@@ -145,6 +145,9 @@ def main(argv: list[str] | None = None) -> int:
                   f"exceptions {man['n_exceptions']:>2}  alerts {', '.join(man['alerts']) or '-'}")
     except ReconciliationError as e:
         print(f"RUN STOPPED - reconciliation failed: {e}", file=sys.stderr)
+        return 2
+    except (GovernanceError, ValueError, FileNotFoundError) as e:  # ValueError includes SetupError
+        print(e, file=sys.stderr)
         return 2
     return 0
 

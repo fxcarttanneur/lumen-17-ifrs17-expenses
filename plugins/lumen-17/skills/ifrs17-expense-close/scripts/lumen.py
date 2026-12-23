@@ -1,6 +1,8 @@
 """Command line of the ifrs17-expense-close skill: runs the bundled Lumen-17 engine.
 
     python lumen.py data                    write the synthetic insurer's input files
+    python lumen.py templates --data my-data                          empty input files for your own insurer
+    python lumen.py map 2027-01 --data my-data --extracts extracts    turn your extracts into input files
     python lumen.py close 2026-07           close a month (or a whole year: close 2026)
     python lumen.py review 2026-07          propose a treatment for each exception
     python lumen.py check 2026-07           is every decision made and signed?
@@ -23,10 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["data", "close", "review", "check", "lock"])
+    ap.add_argument("command", choices=["data", "templates", "map", "close", "review", "check", "lock"])
     ap.add_argument("period", nargs="?", help="YYYY-MM, or YYYY for close and data (data defaults to 2026)")
     ap.add_argument("--work", type=Path, default=Path("lumen17-work"))
     ap.add_argument("--data", type=Path, help="input folder (default <work>/data)")
+    ap.add_argument("--extracts", type=Path, help="for map: folder with your own files")
     args = ap.parse_args(argv)
 
     if sys.version_info < (3, 11):
@@ -40,6 +43,11 @@ def main(argv: list[str] | None = None) -> int:
         return 3
 
     period = args.period or ("2026" if args.command == "data" else "")
+    if args.command == "templates":
+        if args.data is None:
+            ap.error("templates: name the new folder with --data")
+        from lumen17 import templates
+        return templates.main(["--out", str(args.data)])
     is_year = re.fullmatch(r"\d{4}", period) is not None
     is_month = re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", period) is not None
     if not (is_month or (is_year and args.command in ("data", "close"))) or (args.command == "data" and not is_year):
@@ -58,8 +66,14 @@ def main(argv: list[str] | None = None) -> int:
         data_generator.main(["--year", period, "--seed", "17", "--out", str(data)])
         return 0
 
+    if args.command == "map":
+        if args.data is None or args.extracts is None:
+            ap.error("map: needs --data and --extracts")
+        from lumen17 import mapping
+        return mapping.main(["--data", str(data), "--extracts", str(args.extracts), "--period", period])
+
     if not (data / "gl_trial_balance.csv").exists():
-        print(f"No input files in {data}. Run the data command first.", file=sys.stderr)
+        print(f"No input files in {data}. Run the data command for the example, or templates for your own.", file=sys.stderr)
         return 1
 
     if args.command == "close":
@@ -70,13 +84,7 @@ def main(argv: list[str] | None = None) -> int:
                   file=sys.stderr)
             return 1
         from lumen17 import pipeline
-        from lumen17.schemas import GovernanceError
-        try:
-            return pipeline.main(["--data", str(data), "--out", str(out),
-                                  "--month" if is_month else "--year", period])
-        except GovernanceError as e:
-            print(e, file=sys.stderr)
-            return 2
+        return pipeline.main(["--data", str(data), "--out", str(out), "--month" if is_month else "--year", period])
 
     if not (pack / "run_manifest.json").exists():
         print(f"{period} is not closed yet. Run the close command first.", file=sys.stderr)
@@ -87,8 +95,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{period} already has a review. Running it again would erase the decisions.", file=sys.stderr)
             return 1
         from lumen17 import agent_reviewer
-        agent_reviewer.main(["--pack", str(pack), "--data", str(data), "--register", str(register),
-                             "--mode", "offline"])
+        try:
+            agent_reviewer.main(["--pack", str(pack), "--data", str(data), "--register", str(register),
+                                 "--mode", "offline"])
+        except ValueError as e:  # the set-up changed and is not valid any more
+            print(e, file=sys.stderr)
+            return 2
         return 0
 
     from lumen17 import lock

@@ -6,7 +6,7 @@
     {
       "name": "lumen-17",
       "source": "./plugins/lumen-17",
-      "description": "Run and explain an IFRS 17 expense close on a built-in synthetic life insurer"
+      "description": "Run and explain an IFRS 17 expense close on your own ledger or a built-in synthetic life insurer"
     }
   ]
 }

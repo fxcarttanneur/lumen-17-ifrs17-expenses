@@ -1,6 +1,6 @@
 {
   "generator": "lumen17.data_generator",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "year": 2026,
   "seed": 17,
   "currency": "CHF",
@@ -28,6 +28,9 @@
     "attribution_keys.csv": {
       "sha256": "ccd0b0cefc7b172ec7efe09e8efc469b75699c15ecb7ae8735a5d595569edeb8",
       "rows": 12
+    },
+    "policy.json": {
+      "sha256": "252e49523ce3f45bf0ded7c1fce44b9e688e0723ad51cd6b94acd14b6e81f74c"
     }
   }
 }

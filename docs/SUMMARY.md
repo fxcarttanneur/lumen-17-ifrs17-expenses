@@ -11,6 +11,7 @@
 * [4. Variance analysis and forecast](04-variance-and-forecast.md)
 * [5. Close acceleration DAG](operations.md)
 * [6. AI governance and control gates](06-ai-governance-controls.md)
+* [7. Make it your own](07-make-it-your-own.md)
 
 ## Results and paper
 

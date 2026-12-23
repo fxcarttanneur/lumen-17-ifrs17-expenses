@@ -81,16 +81,21 @@ and published to GitHub Pages by `.github/workflows/jupyterlite.yml` on every pu
 ## Use it in Claude
 
 The repository is also a plugin marketplace with one free skill. It lets Claude run the close on the synthetic insurer,
-explain where each cost went, and take you through the sign-off. In Claude Code:
+or on your own ledger, explain where each cost went, and take you through the sign-off. In Claude Code:
 
 ```text
 /plugin marketplace add fxcarttanneur/lumen-17-ifrs17-expenses
 /plugin install lumen-17@lumen
 ```
 
-In the Claude app, add the same repository under Customize, Plugins, Add, Add marketplace. The skill does not cover other
-insurers' ledgers; see the [plugin page](plugins/lumen-17/README.md). It carries its own copy of the engine: after a change
+In the Claude app, add the same repository under Customize, Plugins, Add, Add marketplace. See the
+[plugin page](plugins/lumen-17/README.md) for what it does. It carries its own copy of the engine: after a change
 to `lumen17/`, run `python scripts/sync_skill_engine.py`.
+
+## Make it your own
+
+Your cost centres, currency, products, thresholds and review rules go into a data folder, and a mapping turns your
+extracts into the input files. No code has to be changed: see [chapter 7](docs/07-make-it-your-own.md).
 
 ## The synthetic insurer
 

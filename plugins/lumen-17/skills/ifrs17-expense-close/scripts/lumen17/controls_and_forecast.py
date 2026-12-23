@@ -4,10 +4,10 @@ Controls (each returns a :class:`ControlResult`):
 
 * **Reconciliation** - allocated total equals raw GL total to the cent; bucket
   totals equal the ledger; groups of contracts carry exactly the attributable cost.
-* **Driver staleness** - a hybrid key whose study is older than 180 days at the
-  close date raises an alert.
+* **Driver staleness** - a hybrid key whose study is older than the limit of the policy (180 days
+  in the example) at the close date raises an alert.
 * **Drift** - a hybrid key whose attributable share (acquisition + maintenance)
-  rises by more than 3 points quarter on quarter raises an "expense stuffing" alert.
+  rises by more than the limit of the policy (3 points in the example) quarter on quarter raises an "expense stuffing" alert.
 
 Three-way A/E decomposition, for each attributable bucket (the volume measure is
 new business for acquisition and policies in force for maintenance):
@@ -34,7 +34,8 @@ from decimal import Decimal
 import pandas as pd
 
 from .allocator import ZERO, AllocationResult, allocate_month, keys_for_month, plan_as_gl
-from .config import CENT, SUPPORT_ORDER, DRIFT_THRESHOLD_QOQ, DRIVER_STALENESS_DAYS, Bucket
+from . import config as C
+from .config import Bucket, CENT
 from .schemas import month_end
 
 
@@ -59,7 +60,7 @@ def reconcile(result: AllocationResult) -> list[ControlResult]:
     groups_acq = sum(result.groups["acquisition"], ZERO)
     groups_maint = sum(result.groups["maintenance"], ZERO)
     # cost leaving the support layer (flows between support centres, e.g. FAC -> HR, are internal)
-    stage1_out = sum(result.stage1.loc[~result.stage1["receiver"].isin(SUPPORT_ORDER), "amount"], ZERO)
+    stage1_out = sum(result.stage1.loc[~result.stage1["receiver"].isin(C.SUPPORT_ORDER), "amount"], ZERO)
 
     checks = [
         ("allocated_vs_gl", allocated - result.gl_total, f"allocated {allocated} vs GL {result.gl_total}"),
@@ -71,7 +72,7 @@ def reconcile(result: AllocationResult) -> list[ControlResult]:
            for name, diff, detail in checks]
     support_in = result.meta["support_cost"]
     diff = stage1_out - support_in
-    out.append(ControlResult("reconciliation.stage1_cascade", "pass" if diff == 0 else "fail", "FAC,HR",
+    out.append(ControlResult("reconciliation.stage1_cascade", "pass" if diff == 0 else "fail", ",".join(C.SUPPORT_ORDER) or "none",
                              f"cascaded {stage1_out} vs support GL {support_in}", str(diff)))
     return out
 
@@ -84,10 +85,10 @@ def staleness_alerts(keys: pd.DataFrame, month: str) -> list[ControlResult]:
     out = []
     for cc, row in keys_for_month(keys, month).iterrows():
         age = (close - date.fromisoformat(row["study_date"])).days
-        status = "alert" if age > DRIVER_STALENESS_DAYS else "pass"
+        status = "alert" if age > C.DRIVER_STALENESS_DAYS else "pass"
         out.append(ControlResult("driver_staleness", status, cc,
                                  f"{row['basis']} dated {row['study_date']} is {age} days old "
-                                 f"(limit {DRIVER_STALENESS_DAYS})", str(age)))
+                                 f"(limit {C.DRIVER_STALENESS_DAYS})", str(age)))
     return out
 
 
@@ -110,10 +111,10 @@ def drift_alerts(keys: pd.DataFrame, month: str) -> list[ControlResult]:
         p = prev.loc[cc]
         attr_prev = Decimal(p["attributable_acquisition"]) + Decimal(p["attributable_maintenance"])
         delta = attr_now - attr_prev
-        status = "alert" if delta > DRIFT_THRESHOLD_QOQ else "pass"
+        status = "alert" if delta > C.DRIFT_THRESHOLD_QOQ else "pass"
         out.append(ControlResult("key_drift_qoq", status, cc,
                                  f"attributable share {attr_prev} -> {attr_now} ({delta:+}) vs limit "
-                                 f"+{DRIFT_THRESHOLD_QOQ}", str(delta)))
+                                 f"+{C.DRIFT_THRESHOLD_QOQ}", str(delta)))
     return out
 
 
@@ -165,14 +166,16 @@ def run_ae(inputs, keys_actual, keys_plan, month: str,
 # --------------------------------------------------------------------------- #
 # Forecast
 # --------------------------------------------------------------------------- #
-def rolling_forecast(history: pd.DataFrame, month: str, annual_inflation: Decimal = Decimal("0.02"),
+def rolling_forecast(history: pd.DataFrame, month: str, annual_inflation: Decimal | None = None,
                      quarters: int = 4) -> pd.DataFrame:
     """Project the maintenance unit cost (per policy per month) four quarters ahead.
 
     ``history`` is the variance table for every month closed so far. The base is
     the average actual unit cost of the last three closed months, so a one-off
-    month does not swing the projection; it is then inflated quarterly.
+    month does not swing the projection; it is then inflated quarterly,
+    at the ``expense_inflation`` of the policy unless another rate is given.
     """
+    annual_inflation = C.EXPENSE_INFLATION if annual_inflation is None else annual_inflation
     h = history[(history["bucket"] == Bucket.ATTR_MAINT.value) & (history["month"] <= month)].sort_values("month")
     last3 = h.tail(3)
     base = (sum(last3["actual"], ZERO) / sum(last3["volume_actual"])) if len(last3) else Decimal(0)
