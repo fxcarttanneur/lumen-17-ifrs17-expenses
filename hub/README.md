@@ -4,7 +4,7 @@ Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Cons
 
 ## The Lumen series
 
-Eight companion case studies of IFRS 17 in practice: four for life insurers, three for property and casualty insurers, gross and net of reinsurance, and one for the group. Each is a separate, self-contained project on synthetic data, and none needs another to run.
+The Lumen series is made of eight companion case studies of IFRS 17 in practice: four for life insurers, three for property and casualty insurers, gross and net of reinsurance, and one for the group. Each is a separate, self-contained project on synthetic data, and none needs another to run. The welcome page of each module has a "Part of the Lumen series" section that leads to the other seven.
 
 Lumen-17 and Lumen Suite are free and open source. The other seven modules and Lumen Suite Pro are commercial: the documentation of the modules is public here, and versions already released under the MIT licence keep it.
 
