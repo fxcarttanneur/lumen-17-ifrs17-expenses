@@ -43,7 +43,7 @@ For bonds at fair value through OCI, the loss allowance is booked in OCI and doe
 
 ## Economic result
 
-The economic result takes every asset at its full fair value return and deducts the finance effect on the fulfilment cash flows. The CSM is left out: under the general model it does not move with current rates, and it is not a cash obligation.
+For the economic result, every asset counts with its full fair value return, and the finance effect on the fulfilment cash flows is deducted. The CSM is left out because it is not a cash obligation and, under the general model, does not move with current rates.
 
 <!-- BEGIN GENERATED: mismatch -->
 | CHF million | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 |
@@ -57,11 +57,11 @@ The economic result takes every asset at its full fair value return and deducts 
 | **Booked in P&L** | 4.62 | 12.35 | 3.65 | -1.66 |
 <!-- END GENERATED: mismatch -->
 
-A mismatch is not an error. It shows how much of the result a reader should not take as value created or lost.
+A mismatch does not mean that something was booked wrongly. It tells the reader which part of the result does not represent value created or lost.
 
 ## Unexplained
 
-The engine works with sensitivities, not with cash flows. The synthetic data values every bond in full, so the difference is real.
+The engine estimates each effect from sensitivities, while the synthetic data values every bond in full. The two never agree exactly, and the difference is shown here.
 
 <!-- BEGIN GENERATED: unexplained -->
 | Unexplained, P&L and OCI, CHF million | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 |
@@ -72,4 +72,4 @@ The engine works with sensitivities, not with cash flows. The synthetic data val
 | **Net** | +0.06 | +0.12 | +0.24 | -0.20 |
 <!-- END GENERATED: unexplained -->
 
-Above a limit in the policy file, the item goes to a person. In Q2 both sides exceed it, because sensitivities measured at the opening are a quarter old when rates move, and because the life durations have no second-order term.
+Amounts above a limit set in the policy file are flagged for review. In Q2 both assets and liabilities exceed it. The asset sensitivities were measured at the opening and are a quarter old by the closing date, and the life durations have no second-order term.

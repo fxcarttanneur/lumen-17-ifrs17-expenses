@@ -14,7 +14,7 @@
 
 The Australian standards [AASB 17](https://www.legislation.gov.au/F2017L01184/2026-06-30/2026-06-30/text/original/epub/OEBPS/document_1/document_1.html), [AASB 9](https://www.legislation.gov.au/F2015L00145/2025-12-31/2025-12-31/text/original/epub/OEBPS/document_1/document_1.html), [AASB 121](https://standards.aasb.gov.au/node/729) and [AASB 140](https://standards.aasb.gov.au/node/906) incorporate the IFRS text with the same paragraph numbers. Paragraphs added for Australia are marked "Aus". Check the text that applies in your jurisdiction.
 
-This documentation paraphrases the standards and does not replace them. Check the current text before you rely on a reference.
+The standards are paraphrased here, so check the current text before you rely on a reference.
 
 ## Companion projects
 

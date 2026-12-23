@@ -1,8 +1,8 @@
 # 3. Rate gap and stresses
 
-## Key rates before duration
+## Key rates and duration
 
-The main measure is the change in value for one basis point at 1, 2, 5, 10, 20 and 30 years. A duration in years is a second view, shown only where the liability is large enough for the figure to mean something.
+The main measure is the change in value for one basis point at 1, 2, 5, 10, 20 and 30 years. The pack also gives a duration in years, but only where the liabilities are large enough for that figure to be meaningful.
 
 <!-- BEGIN GENERATED: ladder -->
 | CHF thousand for +1 bp, end of 2026 | 1y | 2y | 5y | 10y | 20y | 30y | All |
@@ -27,16 +27,16 @@ The main measure is the change in value for one basis point at 1, 2, 5, 10, 20 a
 | Shareholders' fund | not shown | not shown | not shown |
 <!-- END GENERATED: gap -->
 
-The life business looks matched: its total is close to zero. It is not matched at each point of the curve. It would gain if 10-year rates rose alone and lose if 20-year rates did.
+The total for life business is close to zero, which suggests a matched book, but the individual maturities do not match. The business would gain if only 10-year rates rose, and lose if only 20-year rates did.
 
-Contracts with direct participation features and their funds are left out, because policyholders bear most of the movement.
+Contracts with direct participation features and the funds behind them are left out, because policyholders bear most of the movement.
 
 ## Where the sensitivities come from
 
 * **Non-life and reinsurance:** Lumen-PAA and Lumen-RI are run again with each key rate 50 basis points up and down.
-* **Life:** Lumen-AoM has one duration for each portfolio. Lumen-ALM places it on the two nearest key rates. This is an assumption and is marked as such.
+* **Life:** Lumen-AoM has one duration for each portfolio. Lumen-ALM spreads it over the two nearest key rates. This is an assumption, and the pack marks it as one.
 
-The first source can be tested against full runs:
+For non-life and reinsurance, the shortcut can be tested against full runs:
 
 <!-- BEGIN GENERATED: extrapolation -->
 | Change of non-life and reinsurance liabilities, CHF million | -100 bp, shortcut | -100 bp, full run | -200 bp, shortcut | -200 bp, full run |
@@ -47,7 +47,7 @@ The first source can be tested against full runs:
 | 2026Q4 | 5.40 | 5.40 | 11.09 | 11.12 |
 <!-- END GENERATED: extrapolation -->
 
-The shortcut misses groups that turn onerous only beyond the calibrated range. Shocks above 50 basis points are therefore marked as extrapolations.
+The shortcut misses groups that become onerous only outside the calibrated range, so shocks above 50 basis points are marked as extrapolations.
 
 ## Stresses
 
@@ -73,8 +73,8 @@ The shortcut misses groups that turn onerous only beyond the calibrated range. S
 \* Outside the calibrated range of 50 basis points. Immediate effects before tax. Target capital is held constant.
 <!-- END GENERATED: stress -->
 
-* **Credit spreads.** Assets lose value. How much the liabilities gain depends on how the insurer sets its illiquidity premium. The first case assumes nothing, the second passes on half.
-* **Expected credit losses** do not follow from a spread. The move to stage 2 is a separate assumption. It hits P&L and has no economic effect of its own.
-* **Equities and property.** The insurer's share of a fall in the funds reduces the CSM of each group until it is used up. After that it hits profit. One group's margin does not cover another's loss.
-* **Guarantees.** The rate stresses leave out the cost of guarantees in participating contracts. It rises when rates fall, so the gain shown for lower rates is too favourable.
-* **Bonds inside the funds** are part of the rate stresses but not of the spread stresses.
+* **Credit spreads.** Wider spreads reduce the value of the assets. Whether the liabilities fall too depends on how the insurer sets its illiquidity premium. The first case assumes no effect on the liabilities, and the second passes on half of the move.
+* **Expected credit losses** cannot be derived from a spread, so the move to stage 2 is a separate assumption. It reduces P&L but has no economic effect of its own.
+* **Equities and property.** The insurer's share of a fall in the funds first reduces the CSM of each group, and once that is used up it reduces profit. The margin of one group cannot absorb the loss of another.
+* **Guarantees.** The rate stresses leave out the cost of guarantees in participating contracts. That cost rises when rates fall, so the gain shown for lower rates is too high.
+* **Bonds inside the funds** are included in the rate stresses but not in the spread stresses.

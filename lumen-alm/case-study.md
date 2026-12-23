@@ -14,7 +14,7 @@ The liabilities come from runs of Lumen-CSM, Lumen-AoM, Lumen-PAA and Lumen-RI. 
 | Accounting mismatch in P&L | -6.70 | +4.85 | +1.47 | +8.05 |
 | SST ratio, supplied | 170% | 171% | 189% | 183% |
 
-Q2 is the quarter to look at. Rates fell by 40 basis points and bonds were sold at a gain, so P&L looks strong while the economic result is lower.
+Q2 is the most interesting quarter. Rates fell by 40 basis points and some bonds were sold at a gain, so P&L came out well above the economic result.
 
 ## P&L by driver
 
@@ -76,7 +76,7 @@ Q2 is the quarter to look at. Rates fell by 40 basis points and bonds were sold 
 | Liabilities | +0.02 | +0.97 | +0.02 | +0.07 |
 | **Net** | +0.06 | +0.12 | +0.24 | -0.20 |
 
-The bond sensitivities are measured at the opening, when each bond was a quarter longer. In Q2, when rates moved most, this leaves a visible remainder on both sides. It is shown and not spread over the other drivers.
+The bond sensitivities are measured at the opening, when each bond was a quarter longer. In Q2, when rates moved most, this leaves a visible remainder on both sides. It is shown separately and not spread over the other drivers.
 
 ## Interest rate position
 
@@ -140,7 +140,7 @@ The bond sensitivities are measured at the opening, when each bond was a quarter
 | SST ratio | 170% | 171% | 189% | 183% |
 | Internal limit | 180% | 180% | 180% | 180% |
 
-Alpina Life EU plans a dividend above its statutory amount in every quarter. The pack raises this as a question and draws no conclusion.
+Alpina Life EU plans a dividend above its statutory amount in every quarter. The pack flags this for review and draws no conclusion.
 
 ## Group result with Lumen-Pulse
 

@@ -8,13 +8,13 @@
 | AI skill | runs the engine, explains results, records decisions a person has given | calculate or change a figure, fill in a decision or a name |
 | Named person | decides on every flagged item and approves the pack | |
 
-## What reaches a person
+## What is flagged for review
 
-Material drivers, unexplained amounts above the limit, rate gaps above the limit, a solvency ratio below the internal limit, an unexplained amount in the bridge, and an entity whose planned dividend exceeds its statutory amount. The thresholds are the insurer's own, in `policy.json`. So are the names, segments and scenarios: see [chapter 7](07-make-it-your-own.md).
+The engine flags material drivers, unexplained amounts and rate gaps above their limits, a solvency ratio below the internal limit, an unexplained amount in the solvency bridge, and any entity whose planned dividend exceeds its statutory amount. The insurer sets the thresholds in `policy.json`, along with names, segments and scenarios (see [chapter 7](07-make-it-your-own.md)).
 
 ## Approval
 
-A person records `approve`, `edit` or `reject` for each item and signs with a name. The engine then runs the quarter again. If one input or output differs from the reviewed pack, the approval is refused. An approved pack cannot be overwritten.
+The reviewer records `approve`, `edit` or `reject` for each item and enters their name. The engine then runs the quarter again and refuses the approval if any input or output differs from the reviewed pack. An approved pack cannot be overwritten.
 
 ## Run times
 

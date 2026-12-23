@@ -1,8 +1,8 @@
 # 1. Executive summary
 
-An insurer's P&L can improve while its economic position gets worse. Assets and liabilities react to the same interest rates, but accounting rules send the effects to different places: some to P&L, some to OCI, some to the CSM, and some nowhere.
+An insurer can report a better P&L in a quarter in which its economic position got worse. Assets and liabilities react to the same interest rates, but the accounting rules book the effects in different places. Part goes to P&L, part to OCI and part to the CSM, and changes in the fair value of assets at amortised cost are not booked at all.
 
-Lumen-ALM answers one question: how much of the net financial result is economic, and how much is accounting mismatch?
+Lumen-ALM measures how much of the net financial result is economic and how much is accounting mismatch.
 
 <!-- BEGIN GENERATED: year -->
 | CHF million | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 |
@@ -14,7 +14,7 @@ Lumen-ALM answers one question: how much of the net financial result is economic
 | SST ratio, supplied | 170% | 171% | 189% | 183% |
 <!-- END GENERATED: year -->
 
-In Q2, rates fell by 40 basis points and bonds were sold at a gain. P&L showed CHF 12.35 million. The economic result was CHF 7.51 million.
+In Q2, rates fell by 40 basis points and some bonds were sold at a gain. P&L showed CHF 12.35 million, against an economic result of CHF 7.51 million.
 
 ## What it delivers each quarter
 
@@ -24,8 +24,8 @@ In Q2, rates fell by 40 basis points and bonds were sold at a gain. P&L showed C
 4. A bridge from IFRS equity to the solvency capital the insurer supplies.
 5. A group result that adds the [Lumen-Pulse](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse) flash, before other expenses and tax.
 
-Entities, currencies, segments, thresholds, scenarios, names and data sources are the insurer's own settings: see [chapter 7](07-make-it-your-own.md).
+Each insurer sets its own entities, currencies, segments, thresholds, scenarios, names and data sources, as described in [chapter 7](07-make-it-your-own.md).
 
 ## What it does not do
 
-It gives no advice on investments, hedges or dividends. It does not model hedge accounting, options or tax, and it does not calculate solvency capital. All data in this documentation is synthetic, and the solvency figures are made up.
+Lumen-ALM gives no advice on investments, hedges or dividends. Hedge accounting, options and tax are not modelled, and solvency capital has to be supplied by the insurer. All data in this documentation is synthetic, and the solvency figures are made up.
