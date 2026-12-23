@@ -21,9 +21,15 @@ def run(cwd, *args):
 
 
 def test_bundled_engine_matches_the_package():
-    source = {p.name: p.read_bytes() for p in (ROOT / "lumen17").glob("*.py")}
+    source = {p.name: p.read_bytes() for p in (ROOT / "lumen17").glob("*.py")
+              if p.name != "llm_review.py"}
     bundled = {p.name: p.read_bytes() for p in (SCRIPTS / "lumen17").glob("*.py")}
     assert bundled == source, "run python scripts/sync_skill_engine.py"
+
+
+def test_skill_reads_no_api_key():
+    for p in SCRIPTS.rglob("*.py"):
+        assert "environ" not in p.read_text() and "API_KEY" not in p.read_text(), p.name
 
 
 def test_plugin_version_matches_the_engine():

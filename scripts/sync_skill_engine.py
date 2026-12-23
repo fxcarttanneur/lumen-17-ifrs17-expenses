@@ -11,8 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "lumen17"
 TARGET = ROOT / "plugins/lumen-17/skills/ifrs17-expense-close/scripts/lumen17"
+LEFT_OUT = ("llm_review.py",)  # needs an API key; the skill's review is always offline
 
 if __name__ == "__main__":
     shutil.rmtree(TARGET, ignore_errors=True)
-    shutil.copytree(SOURCE, TARGET, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    shutil.copytree(SOURCE, TARGET, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", *LEFT_OUT))
     print(f"copied {len(list(TARGET.glob('*.py')))} files to {TARGET.relative_to(ROOT)}")
