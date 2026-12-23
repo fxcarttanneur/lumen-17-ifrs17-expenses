@@ -1,0 +1,14 @@
+{
+  "name": "lumen-17",
+  "displayName": "Lumen-17",
+  "version": "0.2.0",
+  "description": "Run and explain an IFRS 17 expense close on a built-in synthetic life insurer: allocation, controls, variance, review and sign-off.",
+  "author": {
+    "name": "Francois-Xavier Cart-Tanneur",
+    "url": "https://github.com/fxcarttanneur"
+  },
+  "homepage": "https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17",
+  "repository": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses",
+  "license": "MIT",
+  "keywords": ["ifrs-17", "insurance", "expense-allocation", "financial-close", "actuarial"]
+}

@@ -1,0 +1,55 @@
+# Method
+
+## Allocation
+
+| Stage | What happens |
+|---|---|
+| 0. Classify | Underwriting, Acquisition Commissions, Claims and Policy Administration are fully attributable. M&A and Group Strategy, Investor Relations and Group Branding go to P&L. In a hybrid centre, a posting with a blank or vague description goes to P&L by default and is listed as an exception. |
+| 1. Support cascade | Facilities is spread over all other centres by square metres, then HR, including what it received, by full-time equivalents. |
+| 2. Attribution split | IT Cloud, Actuarial & Risk and Legal & Compliance are split into acquisition, maintenance and non-attributable with the key in force that month. |
+| 3. Groups of contracts | Acquisition cost goes to the current cohort's groups by new business, maintenance cost to all groups by policies in force. |
+
+Each split rounds to the cent with the largest-remainder method, so the parts always add up to the original amount.
+
+## IFRS 17 basis
+
+Costs directly attributable to fulfilling contracts enter the fulfilment cash flows (B65), including an allocation of
+fixed and variable overheads (B65(l)). Costs that cannot be directly attributed to the portfolio of contracts are
+expensed (B66(d)). Unclear costs default to P&L so that nothing is deferred without evidence. Check references against
+the current text of the Standard before relying on them.
+
+## Controls
+
+- Reconciliation: any difference, even one cent, stops the run.
+- Staleness: alert when the study behind a key is more than 180 days old at month end.
+- Drift: alert when a key's attributable share rises by more than 3 points quarter on quarter.
+
+The limits are policy choices of the demo, not requirements of the Standard.
+
+## Variance (actual minus expected)
+
+| Component | Formula |
+|---|---|
+| Volume | (actual volume - plan volume) x expected unit cost |
+| Allocation drift | actual ledger with actual keys - actual ledger with plan keys |
+| Unit cost | actual ledger with plan keys - expected - volume |
+
+The three add up exactly. Allocation drift is a change in how cost is shared, not in what was spent, so keep it apart
+from unit cost when you explain performance.
+
+## Review proposals
+
+The rules use the vendor's clearly described postings in the same centre and earlier approved decisions. With too little
+evidence they keep the P&L default. Confidence reflects how consistent that evidence is; it is not a probability that the
+accounting is right.
+
+## Built into the synthetic year
+
+- The Actuarial & Risk key changes in Q3 2026: its attributable share moves from 60% to 64%, which triggers the drift alert.
+- The Actuarial study used in the first half is more than 180 days old.
+- Term Life new business runs about 12% below plan in Q2.
+
+## Not modelled
+
+The asset for insurance acquisition cash flows (28A-28F, B35A-B35D), the premium allocation approach, and a driver-based
+expense forecast.

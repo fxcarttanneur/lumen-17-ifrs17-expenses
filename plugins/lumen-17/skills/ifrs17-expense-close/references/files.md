@@ -1,0 +1,32 @@
+# Files
+
+Paths are relative to the work folder (`lumen17-work` by default). Amounts are CHF with exactly two decimals.
+
+## Which file answers which question
+
+| Question | File |
+|---|---|
+| Totals, status and alerts of a month | `output/<month>/run_manifest.json` |
+| Did the ledger reconcile? Is a key stale or drifting? | `output/<month>/controls.json` |
+| Where did one posting go, and by which rule? | `output/<month>/allocation_ledger.csv` (filter on `posting_id`) |
+| How was a cost centre split? | `output/<month>/bucket_by_cost_center.csv` |
+| Cost by product, cohort and profitability group | `output/<month>/groups_of_contracts.csv` |
+| How Facilities and HR were spread | `output/<month>/stage1_cascade.csv` |
+| Which postings were unclear? | `output/<month>/exceptions.json` |
+| Why did actual differ from expected? | `output/<month>/variance.csv` |
+| Unit-cost outlook | `output/<month>/forecast.csv` |
+| Proposals, confidence and evidence | `output/<month>/review/proposals.json` |
+| Decisions and approver | `output/<month>/review/decisions.json` |
+| Figures after sign-off | `output/<month>/final/`, same files plus `csm_input.csv` and `lock_manifest.json` |
+| Decisions kept as precedents | `governance/approved_mappings.csv` |
+
+## Inputs (`data/`)
+
+| File | Contents |
+|---|---|
+| `gl_trial_balance.csv` | postings: id, date, month, GL account, cost centre, amount, currency, description, vendor |
+| `plan.csv` | expected expense by cost centre and month |
+| `portfolio.csv` | policies in force and new business by group of contracts, plan and actual |
+| `support_drivers.csv` | square metres (Facilities) and full-time equivalents (HR) |
+| `attribution_keys.csv` | keys of the hybrid centres, with study date, owner and sign-off |
+| `cost_centers.csv` | the cost-centre list, for reference only: changing it does not change the engine |
