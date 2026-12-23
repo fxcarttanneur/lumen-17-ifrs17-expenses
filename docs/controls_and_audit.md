@@ -17,7 +17,7 @@ file proves that it ran. [Chapter 6](06-ai-governance-controls.md) explains how 
 | C7 | Judgement is human and attributable | reclassifications need a named approver; the merge is blocked until every item is decided (`review_gate.yml`); the lock re-runs C1 to C6 | preventive, manual + automated | `decisions.json`, pull request history, `final/lock_manifest.json` |
 | C8 | Decisions are consistent over time | each decision is written to `governance/approved_mappings.csv`; the agent proposes it again, citing the source (for vague descriptions, as a precedent in the evidence only) | detective | register, `proposals.json` (`source: register`) |
 | C9 | The record cannot be quietly changed | every output file is hashed in `run_manifest.json`; the lock manifest hashes the final CSM input; a locked month cannot be locked again; the five input files are hashed in `run_manifest.json` when the month is closed, and the lock refuses if any of them has changed since | detective | manifests; Git history |
-| C10 | The AI cannot alter numbers | the agent writes proposals only; LLM answers are schema-checked per posting; commentary with figures not in the Audit Pack is dropped | preventive, automated | `agent_reviewer.py`, tests `tests/test_agent_and_lock.py` |
+| C10 | The AI cannot alter numbers | the agent writes proposals only; LLM answers are schema-checked per posting; commentary with figures not in the Audit Pack is dropped | preventive, automated | `agent_reviewer.py`, `llm_review.py`, tests `tests/test_agent_and_lock.py` |
 | C11 | Change management | every code change runs the test suite in CI | preventive | `tests.yml` runs |
 
 ## B.2 Audit trail for one posting

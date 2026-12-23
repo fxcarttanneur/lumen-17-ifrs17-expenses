@@ -113,11 +113,12 @@ def test_llm_failure_falls_back_to_offline(pack, data_dir, tmp_path):
 
 
 def test_grounding_check():
+    from lumen17.llm_review import figures_are_grounded
     facts = {"gl_total": "5780717.49"}
-    assert ag.figures_are_grounded("Ledger CHF 5,780,717.49 balanced.", facts)
-    assert not ag.figures_are_grounded("Ledger CHF 5,780,999.00.", facts)
-    assert not ag.figures_are_grounded("Exceptions of CHF 7,807.", facts)  # substring of the total
-    assert ag.figures_are_grounded("Ledger CHF 5,780,717 balanced.", facts)  # rounded to francs
+    assert figures_are_grounded("Ledger CHF 5,780,717.49 balanced.", facts)
+    assert not figures_are_grounded("Ledger CHF 5,780,999.00.", facts)
+    assert not figures_are_grounded("Exceptions of CHF 7,807.", facts)  # substring of the total
+    assert figures_are_grounded("Ledger CHF 5,780,717 balanced.", facts)  # rounded to francs
 
 
 # ---- lock --------------------------------------------------------------------- #
