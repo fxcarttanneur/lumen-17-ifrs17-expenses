@@ -1,6 +1,6 @@
 # 1. Executive summary
 
-## 1.1 The problem
+## 1.1 Before the final result
 
 The final IFRS 17 result arrives days after the quarter ends, because the actuarial models have to run on closing data. Until then the CFO works with a provisional run from before the quarter end, a changed market and a few phone calls.
 
@@ -35,8 +35,8 @@ The two misses have different causes. In Q3 the reserving committee strengthened
 
 This is a synthetic year, built to show the method. It cannot prove an accuracy for a real insurer. An insurer should collect its own error history before it relies on the figure. [Chapter 3](03-accuracy-and-band.md) explains the target and the band.
 
-## 1.4 What it is not
+## 1.4 Limits of use
 
-* It is not a close. The final close replaces the flash, and nothing is posted.
+* The final close replaces the flash, and nothing is posted.
 * It covers insurance lines only: no investment income, other expenses or tax.
-* It is not guidance for investors. A flash estimate can be inside information.
+* It must not be used as guidance for investors. A flash estimate can be inside information.
