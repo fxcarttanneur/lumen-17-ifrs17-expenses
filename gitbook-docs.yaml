@@ -98,6 +98,5 @@ site:
           title: Lumen-PAA docs
           path: lumen-paa
           default: true
-          draft: true
           content:
             directory: null
