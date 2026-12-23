@@ -1,6 +1,6 @@
 # 7. Make it your own
 
-The synthetic group is an example. Your company, its systems and its wording go into two files that stay with your data, so an update of the module does not touch them. No code has to be changed.
+The synthetic group is an example. Your company, its systems and its wording go into up to three files that stay with your data, so an update of the module does not touch them. No code has to be changed.
 
 | File, next to the quarter folders | Holds |
 | --- | --- |
