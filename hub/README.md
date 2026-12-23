@@ -38,7 +38,7 @@ Neither holds actuarial formulas or data of its own: they call each module's own
 
 `lumen run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `lumen status` shows which modules are installed, with their versions, and how to get the missing ones.
 
-**What it changes in the close.** For a composite insurer, the figures of the first six modules put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P\&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P\&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. Lumen-PAA has no such figures yet. See [Close KPIs](close-kpis.md) for every figure and its source.
+**What it changes in the close.** For a composite insurer, the figures of the first six modules put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P\&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P\&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. Lumen-PAA closes a quarter in 0.13 s but has no estimate of the days saved. See [Close KPIs](close-kpis.md) for every figure and its source.
 
 ## Get the modules
 
