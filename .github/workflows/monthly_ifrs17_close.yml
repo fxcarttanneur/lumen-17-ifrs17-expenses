@@ -64,7 +64,7 @@ jobs:
       - name: Review agent (LLM if LUMEN17_LLM_API_KEY is set, offline otherwise)
         if: steps.gate.outputs.go == 'true'
         env:
-          LUMEN17_LLM_API_KEY: ${{ secrets.LUMEN17_LLM_API_KEY || secrets.PRISM17_LLM_API_KEY }}
+          LUMEN17_LLM_API_KEY: ${{ secrets.LUMEN17_LLM_API_KEY }}
         run: python -m lumen17.agent_reviewer --pack "closes/${{ steps.setup.outputs.month }}" --data "${{ steps.setup.outputs.data }}"
 
       - name: Upload Audit Pack
@@ -80,7 +80,7 @@ jobs:
           # A pull request opened with GITHUB_TOKEN does not trigger other workflows, so the
           # review gate would not run on it. Set LUMEN17_PR_TOKEN (fine-grained PAT or GitHub
           # App token with contents and pull-requests write) for the gate to run at once.
-          GH_TOKEN: ${{ secrets.LUMEN17_PR_TOKEN || secrets.PRISM17_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.LUMEN17_PR_TOKEN || secrets.GITHUB_TOKEN }}
           M: ${{ steps.setup.outputs.month }}
         run: |
           git config user.name "lumen17-bot"
