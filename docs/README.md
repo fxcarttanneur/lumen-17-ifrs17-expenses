@@ -59,7 +59,7 @@ Each project is a separate, self-contained case study on synthetic data, and non
 | [Lumen-PC-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) | Property & Casualty, gross | Premium Allocation Approach (IFRS 17.53-59), discounted Liability for Incurred Claims | why the gross IFRS 17 Combined Ratio differs from the Local GAAP one, driver by driver |
 | [Lumen-RI](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri) | Property & Casualty, net of reinsurance | reinsurance contracts held under the PAA (IFRS 17.60-70A) | why the net Combined Ratios differ once quota share, surplus and excess of loss treaties are taken into account |
 
-[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) runs the six modules in one close from a single command line. Lumen-17 and Lumen Suite are free and open source; the other five modules are commercial.
+[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) is a free command line that runs Lumen-17. Lumen Suite Pro, which is commercial, adds the other modules and runs them all in one close. Lumen-17 and Lumen Suite are open source; the other modules are commercial.
 
 ## Links
 
