@@ -100,4 +100,4 @@ site:
           default: true
           draft: true
           content:
-            directory: ./lumen-paa
+            directory: null
