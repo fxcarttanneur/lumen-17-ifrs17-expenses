@@ -75,6 +75,20 @@ Jupyter (`pip install -e ".[notebooks]"`), and CI runs them on every push. The s
 and published to GitHub Pages by `.github/workflows/jupyterlite.yml` on every push to `main`
 (`lite/build.sh` builds it locally).
 
+## Use it in Claude
+
+The repository is also a plugin marketplace with one free skill. It lets Claude run the close on the synthetic insurer,
+explain where each cost went, and take you through the sign-off. In Claude Code:
+
+```text
+/plugin marketplace add fxcarttanneur/lumen-17-ifrs17-expenses
+/plugin install lumen-17@lumen
+```
+
+In the Claude app, add the same repository under Customize, Plugins, Add, Add marketplace. The skill does not cover other
+insurers' ledgers; see the [plugin page](plugins/lumen-17/README.md). It carries its own copy of the engine: after a change
+to `lumen17/`, run `python scripts/sync_skill_engine.py`.
+
 ## The synthetic insurer
 
 | Item | Setup |

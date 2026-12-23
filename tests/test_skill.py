@@ -1,0 +1,69 @@
+"""The Claude skill carries its own copy of the engine and runs it from any folder."""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import lumen17
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins/lumen-17"
+SCRIPTS = PLUGIN / "skills/ifrs17-expense-close/scripts"
+
+
+def run(cwd, *args):
+    # a key in the environment must not switch the review to the paid mode
+    env = {**os.environ, "LUMEN17_LLM_API_KEY": "not-a-key"}
+    return subprocess.run([sys.executable, str(SCRIPTS / "lumen.py"), *args], cwd=cwd, env=env,
+                          capture_output=True, text=True)
+
+
+def test_bundled_engine_matches_the_package():
+    source = {p.name: p.read_bytes() for p in (ROOT / "lumen17").glob("*.py")}
+    bundled = {p.name: p.read_bytes() for p in (SCRIPTS / "lumen17").glob("*.py")}
+    assert bundled == source, "run python scripts/sync_skill_engine.py"
+
+
+def test_plugin_version_matches_the_engine():
+    manifest = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())
+    assert manifest["version"] == lumen17.__version__
+
+
+def test_close_review_and_lock(tmp_path):
+    assert run(tmp_path, "close", "2026-07").returncode == 1  # no data yet
+    assert run(tmp_path, "data").returncode == 0
+    assert run(tmp_path, "close", "2026-07").returncode == 0
+    r = run(tmp_path, "review", "2026-07")
+    assert r.returncode == 0 and json.loads(r.stdout)["mode"] == "offline"
+
+    assert run(tmp_path, "lock", "2026-07").returncode == 2  # nothing decided
+    assert run(tmp_path, "review", "2026-07").returncode == 1  # would erase decisions
+    assert run(tmp_path, "close", "2026-07").returncode == 1
+
+    pack = tmp_path / "lumen17-work/output/2026-07"
+    form = pack / "review/decisions.json"
+    d = json.loads(form.read_text())
+    d["approved_by"] = "Test Controller"
+    for entry in d["decisions"].values():
+        entry["decision"] = "non_attributable"
+    form.write_text(json.dumps(d))
+    assert run(tmp_path, "check", "2026-07").returncode == 0
+
+    gl = tmp_path / "lumen17-work/data/gl_trial_balance.csv"
+    original = gl.read_text()
+    gl.write_text(original.replace("Broker network", "Broker", 1))  # input changed after the review
+    r = run(tmp_path, "lock", "2026-07")
+    assert r.returncode == 2 and "not the ones" in r.stderr
+    gl.write_text(original)
+    assert run(tmp_path, "lock", "2026-07").returncode == 0
+    assert (pack / "final/csm_input.csv").read_bytes() == (pack / "groups_of_contracts.csv").read_bytes()
+
+
+def test_input_breach_is_reported_without_a_traceback(tmp_path):
+    run(tmp_path, "data")
+    gl = tmp_path / "lumen17-work/data/gl_trial_balance.csv"
+    gl.write_text(gl.read_text().replace(",CHF,", ",EUR,"))
+    r = run(tmp_path, "close", "2026-07")
+    assert r.returncode == 2 and "wrong_currency" in r.stderr and "Traceback" not in r.stderr
