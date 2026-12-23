@@ -35,4 +35,6 @@ The [case study](case-study.md) and the result tables in the other pages are wri
 
 The modules are separate and share no code. Their results are copied into Lumen-Pulse with the version and SHA-256 of each source. Lumen-Pulse is a commercial product, and all data in this documentation is synthetic.
 
+To cite the white paper, use [doi:10.5281/zenodo.25573798](https://doi.org/10.5281/zenodo.25573798).
+
 **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur)).

@@ -2,6 +2,8 @@
 
 *White paper on Lumen-Pulse. All figures are from a synthetic insurer.*
 
+The paper is also available as a PDF on Zenodo: [doi:10.5281/zenodo.25573798](https://doi.org/10.5281/zenodo.25573798). The PDF is licensed under CC BY-NC-ND 4.0, and the software is not part of it.
+
 ## Summary
 
 A flash close gives the CFO an IFRS 17 result on working day 2, before the actuarial runs are finished. The arithmetic is modest: a provisional position, a few sensitivities and a run rate. The hard part is honesty about what the figure is worth.

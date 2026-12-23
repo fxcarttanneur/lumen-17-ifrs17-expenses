@@ -15,6 +15,10 @@ International Accounting Standards Board, *IFRS 17 Insurance Contracts* (issued 
 
 This documentation paraphrases the Standard and is not a substitute for it. The paragraphs were checked in the compiled Australian standard [AASB 17](https://www.legislation.gov.au/F2017L01184/2026-06-30/2026-06-30/text/original/epub/OEBPS/document_1/document_1.html) (compiled for periods from 1 July 2026), which reproduces the IFRS 17 paragraphs. Check the current text before you rely on a reference.
 
+## White paper
+
+Cart-Tanneur, F.-X. (2026), *A flash close that measures itself: white paper on Lumen-Pulse, an IFRS 17 flash close for composite insurers*. [doi:10.5281/zenodo.25573798](https://doi.org/10.5281/zenodo.25573798).
+
 ## Companion projects
 
 * [Lumen-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm): the contractual service margin of life business.
