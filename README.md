@@ -16,7 +16,7 @@ Margin; **non-attributable** costs go straight to P&L. Hybrid cost centres such 
 IT, Actuarial, Legal, HR and Facilities serve both, and that split is where most
 judgement, error and audit questions sit.
 
-> **Part of the Lumen series.** Each project is a separate, self-contained case study on synthetic data, and none needs another to run. The series was called Prism until December 2026.
+> **Part of the Lumen series.** Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
 >
 > | Project | Business | IFRS 17 model | Question it answers |
 > | :-- | :-- | :-- | :-- |

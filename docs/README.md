@@ -48,7 +48,7 @@ Run times vary from one machine to the next; the accounting figures do not.
 
 ## Part of the Lumen series
 
-Each project is a separate, self-contained case study on synthetic data, and none needs another to run. The series was called Prism until December 2026.
+Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
 
 | Project | Business | IFRS 17 model | Question it answers |
 | :-- | :-- | :-- | :-- |
