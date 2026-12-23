@@ -77,8 +77,8 @@ The close refuses to run for a month that already has a pack in `closes/` or an 
   pull-requests write). A pull request opened with the default `GITHUB_TOKEN` does not start
   other workflows, so without it the gate only runs once a person pushes to the branch.
   The close pull request is opened as a draft either way.
-- The lock step checks that the data it re-runs on have the same input manifest as the
-  reviewed pack, that every exception has a decision and that no other posting does.
+- The lock step checks that the five input files are byte for byte those of the reviewed
+  pack, so add the next month's data only after the lock. It also checks that every exception has a decision and that no other posting does.
 
 ## 5.5 Connecting real data
 
