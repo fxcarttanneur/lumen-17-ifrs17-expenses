@@ -2,7 +2,8 @@
 
     python -m lumen17.lock --pack output/2026-07 --data data/synthetic
 
-Refuses to run while any decision is still "pending" or no approver is named.
+Refuses to run while any decision is still "pending", no approver is named, or an
+input file has changed since the month was closed for review.
 Re-runs the full close with the approved reclassifications (all controls again,
 reconciliation to the cent), writes ``<pack>/final/`` with ``csm_input.csv`` and
 ``lock_manifest.json``, and records each decision in the approved-mapping register
@@ -23,6 +24,7 @@ from pathlib import Path
 from .agent_reviewer import CHOICES
 from .config import Bucket
 from .pipeline import ReconciliationError, close_month
+from .schemas import load_inputs
 
 
 class LockError(Exception):
@@ -66,7 +68,15 @@ def lock(pack: Path, data_dir: Path, register: Path) -> dict:
     overrides = {pid: d for pid, d in decisions.items() if d != Bucket.NON_ATTR.value}
 
     reviewed = json.loads((pack / "run_manifest.json").read_text())
-    manifest = close_month(data_dir, month, pack.parent, overrides=overrides, folder=final)
+    inputs = load_inputs(data_dir)
+    reviewed_files = reviewed.get("input_files_sha256")
+    if not reviewed_files:
+        raise LockError("the pack does not record its input files: close the month again and review it")
+    changed = [name for name, sha in inputs.file_hashes.items() if reviewed_files.get(name) != sha]
+    if changed:
+        raise LockError(f"input data differ from the data the controller reviewed: {', '.join(changed)}")
+
+    manifest = close_month(data_dir, month, pack.parent, inputs, overrides=overrides, folder=final)
     if manifest["input_manifest_sha256"] != reviewed["input_manifest_sha256"]:
         shutil.rmtree(final)
         raise LockError("input data differ from the data the controller reviewed "

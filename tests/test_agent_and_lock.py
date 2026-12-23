@@ -1,4 +1,5 @@
 import json
+import shutil
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -208,6 +209,30 @@ def test_lock_refuses_changed_inputs(pack, data_dir, tmp_path):
     with pytest.raises(lk.LockError, match="input data differ"):
         lk.lock(pack, data_dir, tmp_path / "reg.csv")
     assert not (pack / "final").exists()
+
+
+@pytest.mark.parametrize("name", ["gl_trial_balance", "attribution_keys", "portfolio", "plan", "support_drivers"])
+def test_lock_refuses_an_input_file_edited_after_the_review(name, pack, data_dir, tmp_path):
+    data = tmp_path / "data"
+    shutil.copytree(data_dir, data)
+    run_offline(pack, data, tmp_path)
+    _decide(pack, "non_attributable")
+    path = data / f"{name}.csv"
+    lines = path.read_text().splitlines(keepends=True)
+    path.write_text("".join([lines[0], *lines[2:], lines[1]]))  # manifest.json still looks right
+    with pytest.raises(lk.LockError, match=f"input data differ.*{name}.csv"):
+        lk.lock(pack, data, tmp_path / "reg.csv")
+    assert not (pack / "final").exists()
+
+
+def test_lock_refuses_a_pack_without_input_hashes(pack, data_dir, tmp_path):
+    run_offline(pack, data_dir, tmp_path)
+    _decide(pack, "non_attributable")
+    man = json.loads((pack / "run_manifest.json").read_text())
+    del man["input_files_sha256"]
+    (pack / "run_manifest.json").write_text(json.dumps(man))
+    with pytest.raises(lk.LockError, match="close the month again"):
+        lk.lock(pack, data_dir, tmp_path / "reg.csv")
 
 
 def test_nth_working_day_rejects_non_positive():

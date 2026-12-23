@@ -13,18 +13,12 @@ engine's offline rules, so nothing here calls a network service or needs an API 
 from __future__ import annotations
 
 import argparse
-import hashlib
-import json
 import re
 import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # the skill folder may be read-only
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-
-def input_hashes(data: Path) -> dict[str, str]:
-    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(data.glob("*.csv"))}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -54,7 +48,6 @@ def main(argv: list[str] | None = None) -> int:
     data = args.data or args.work / "data"
     out = args.work / "output"
     pack = out / period
-    hashes = args.work / "input_hashes"  # one file per closed month, checked again at the lock
     register = args.work / "governance" / "approved_mappings.csv"
 
     if args.command == "data":
@@ -79,16 +72,11 @@ def main(argv: list[str] | None = None) -> int:
         from lumen17 import pipeline
         from lumen17.schemas import GovernanceError
         try:
-            code = pipeline.main(["--data", str(data), "--out", str(out),
+            return pipeline.main(["--data", str(data), "--out", str(out),
                                   "--month" if is_month else "--year", period])
         except GovernanceError as e:
             print(e, file=sys.stderr)
             return 2
-        if code == 0:
-            hashes.mkdir(parents=True, exist_ok=True)
-            for m in [period] if is_month else [f"{period}-{i:02d}" for i in range(1, 13)]:
-                (hashes / f"{m}.json").write_text(json.dumps(input_hashes(data), indent=2) + "\n")
-        return code
 
     if not (pack / "run_manifest.json").exists():
         print(f"{period} is not closed yet. Run the close command first.", file=sys.stderr)
@@ -102,12 +90,6 @@ def main(argv: list[str] | None = None) -> int:
         agent_reviewer.main(["--pack", str(pack), "--data", str(data), "--register", str(register),
                              "--mode", "offline"])
         return 0
-
-    recorded = hashes / f"{period}.json"
-    if not recorded.exists() or json.loads(recorded.read_text()) != input_hashes(data):
-        print(f"The input files are not the ones {period} was closed on. Close it again in another --work folder.",
-              file=sys.stderr)
-        return 2
 
     from lumen17 import lock
     extra = ["--check"] if args.command == "check" else []

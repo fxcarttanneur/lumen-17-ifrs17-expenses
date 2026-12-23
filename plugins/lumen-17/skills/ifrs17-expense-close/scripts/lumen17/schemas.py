@@ -18,6 +18,8 @@ never through floats.
 from __future__ import annotations
 
 import calendar
+import hashlib
+import io
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -80,6 +82,7 @@ class Inputs:
     support_drivers: pd.DataFrame
     attribution_keys: pd.DataFrame
     source: Path | None = field(default=None)
+    file_hashes: dict[str, str] = field(default_factory=dict)  # SHA-256 of each file as it was read
 
 
 # --------------------------------------------------------------------------- #
@@ -88,10 +91,12 @@ class Inputs:
 def load_inputs(folder: Path | str) -> Inputs:
     """Read every input CSV as text so amounts and shares keep their exact digits."""
     folder = Path(folder)
-    frames = {}
+    frames, hashes = {}, {}
     for name in REQUIRED_COLUMNS:
-        frames[name] = pd.read_csv(folder / f"{name}.csv", dtype=str, keep_default_na=False)
-    return Inputs(**frames, source=folder)
+        raw = (folder / f"{name}.csv").read_bytes()
+        hashes[f"{name}.csv"] = hashlib.sha256(raw).hexdigest()
+        frames[name] = pd.read_csv(io.BytesIO(raw), dtype=str, keep_default_na=False)
+    return Inputs(**frames, source=folder, file_hashes=hashes)
 
 
 def to_decimal(text: str) -> Decimal:

@@ -55,7 +55,7 @@ def test_close_review_and_lock(tmp_path):
     original = gl.read_text()
     gl.write_text(original.replace("Broker network", "Broker", 1))  # input changed after the review
     r = run(tmp_path, "lock", "2026-07")
-    assert r.returncode == 2 and "not the ones" in r.stderr
+    assert r.returncode == 2 and "input data differ" in r.stderr
     gl.write_text(original)
     assert run(tmp_path, "lock", "2026-07").returncode == 0
     assert (pack / "final/csm_input.csv").read_bytes() == (pack / "groups_of_contracts.csv").read_bytes()

@@ -118,6 +118,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
         "exceptions_amount": str(sum((Decimal(e["amount"]) for e in result.exceptions), Decimal("0.00"))),
         "alerts": [f"{a.control}:{a.subject}" for a in alerts],
         "input_manifest_sha256": _sha256(input_manifest) if input_manifest and input_manifest.exists() else None,
+        "input_files_sha256": inputs.file_hashes,
         "outputs": {p.name: _sha256(p) for p in sorted(folder.iterdir()) if p.name != "run_manifest.json"},
     }
     (folder / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
