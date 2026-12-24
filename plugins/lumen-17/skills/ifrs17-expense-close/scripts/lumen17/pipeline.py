@@ -55,7 +55,7 @@ def locked_overrides(out_dir: Path, month: str) -> dict[str, str] | None:
     lock = out_dir / month / "final" / "lock_manifest.json"
     if not lock.exists():
         return None
-    decisions = json.loads(lock.read_text()).get("decisions", {})
+    decisions = json.loads(lock.read_text(encoding="utf-8")).get("decisions", {})
     return {pid: d for pid, d in decisions.items() if d != Bucket.NON_ATTR.value} or None
 
 
@@ -99,8 +99,8 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
     _write_csv(result.stage1, folder / "stage1_cascade.csv")
     _write_csv(variance, folder / "variance.csv")
     _write_csv(forecast, folder / "forecast.csv")
-    (folder / "exceptions.json").write_text(json.dumps(result.exceptions, indent=2) + "\n")
-    (folder / "controls.json").write_text(json.dumps([c.to_dict() for c in controls], indent=2) + "\n")
+    (folder / "exceptions.json").write_text(json.dumps(result.exceptions, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (folder / "controls.json").write_text(json.dumps([c.to_dict() for c in controls], indent=2) + "\n", encoding="utf-8", newline="\n")
 
     alerts = [c for c in controls if c.status == "alert"]
     totals = {b.value: str(v) for b, v in result.bucket_totals().items()}
@@ -121,7 +121,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
         "input_files_sha256": inputs.file_hashes,
         "outputs": {p.name: _sha256(p) for p in sorted(folder.iterdir()) if p.name != "run_manifest.json"},
     }
-    (folder / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (folder / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     return manifest
 
 
