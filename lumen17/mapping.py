@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -26,6 +27,38 @@ _ONE_CHAR = (lambda x: isinstance(x, str) and len(x) == 1, "one character")
 _DICT = (lambda x: isinstance(x, dict), "names with their values")
 OPTIONS = {"delimiter": _ONE_CHAR, "decimal": _ONE_CHAR, "thousands": _ONE_CHAR, "encoding": A_TEXT, "columns": _DICT,
            "values": _DICT, "factor": _DICT, "where": _DICT}
+
+
+_CODE = re.compile(r"[\w.,:/+-]{1,24}")
+
+
+def _show(value: str) -> str:
+    """A code or a number as it stands. Anything longer may be free text from outside, so it is not repeated."""
+    return repr(value) if _CODE.fullmatch(value) else "a longer text"
+
+
+def columns(extracts: Path, codes: list[str]) -> list[str]:
+    """What a mapping needs to know of the extracts: their column names, and the codes in the columns named."""
+    out, found = [], set()
+    for path in sorted(extracts.glob("*.csv")):
+        raw = path.read_bytes()
+        try:
+            text, encoding = raw.decode("utf-8-sig"), "utf-8"
+        except UnicodeDecodeError:
+            text, encoding = raw.decode("cp1252", errors="replace"), "cp1252"
+        first = text.split("\n", 1)[0]
+        delimiter = max(";,\t|", key=first.count)
+        head, *rows = [r for r in csv.reader(text.splitlines(), delimiter=delimiter) if r] or [[]]
+        out += [f"{path.name}: {len(rows)} rows, delimiter {delimiter!r}, {encoding}", f"  columns: {', '.join(head)}"]
+        for name in (c for c in codes if c in head):
+            found.add(name)
+            i = head.index(name)
+            values = {r[i].strip() for r in rows if len(r) > i}
+            short = sorted(v for v in values if _CODE.fullmatch(v))
+            other = len(values) - len(short)
+            out.append(f"  codes in {name}: {', '.join(short[:200])}" + (" ..." if len(short) > 200 else "")
+                       + (f" ({other} other values are not codes and are not shown)" if other else ""))
+    return out + [f"no extract has a column {c}" for c in codes if c not in found]
 
 
 def _exact(text: str, rule: dict, column: str, constant: bool) -> str:
@@ -81,7 +114,7 @@ def convert(name: str, rule: dict, extracts: Path, period: str) -> tuple[pd.Data
         codes = rule.get("values", {}).get(column)
         if codes is not None:
             unknown = cells[~cells.isin(list(codes))]
-            problems += [f"row {i + 2}, {column}: no translation for {v!r}" for i, v in unknown.items()]
+            problems += [f"row {i + 2}, {column}: no translation for {_show(v)}" for i, v in unknown.items()]
             cells = cells.map({k: str(v) for k, v in codes.items()}).fillna("")
         if column not in TEXT:
             done = []
@@ -89,9 +122,9 @@ def convert(name: str, rule: dict, extracts: Path, period: str) -> tuple[pd.Data
                 try:
                     done.append(_exact(v, rule, column, constant or codes is not None) if v else v)
                 except InvalidOperation:
-                    problems.append(f"row {i + 2}, {column}: {v!r} is not a number")
+                    problems.append(f"row {i + 2}, {column}: {_show(v)} is not a number")
                 except ValueError as e:
-                    problems.append(f"row {i + 2}, {column}: {v} has {e}")
+                    problems.append(f"row {i + 2}, {column}: {_show(v)} has {e}")
             cells = pd.Series(done, dtype=str)
         out[column] = list(cells)
     return (empty, problems) if problems else (pd.DataFrame(out, columns=list(wanted)), [])
