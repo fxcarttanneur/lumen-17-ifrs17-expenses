@@ -6,7 +6,7 @@ decisions: explain the choice, do not make it.
 
 1. Run `templates --data <folder>`. This writes empty input files and a `policy.json` to fill in.
 2. Fill in `cost_centers.csv` and `policy.json` (below).
-3. If they have extracts, look at the headers and a few rows, then propose `mapping.json`. List every code in a mapped
+3. If they have extracts, look at the headers and a few rows without the description and vendor columns, then propose `mapping.json`. List every code in a mapped
    column and let them confirm the translation. Run `map`.
 4. Complete the other files from their figures. The attribution keys need a study, a named owner and a sign-off: ask for
    them, and never fill one in yourself.

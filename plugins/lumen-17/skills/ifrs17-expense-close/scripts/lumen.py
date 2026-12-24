@@ -5,6 +5,7 @@
     python lumen.py map 2027-01 --data my-data --extracts extracts    turn your extracts into input files
     python lumen.py close 2026-07           close a month (or a whole year: close 2026)
     python lumen.py review 2026-07          propose a treatment for each exception
+    python lumen.py texts 2026-07           print the ledger's own words on each exception, only if asked
     python lumen.py check 2026-07           is every decision made and signed?
     python lumen.py lock 2026-07            apply the decisions and lock the month
 
@@ -28,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):  # a Windows console may lack a letter of a name: print "?" and go on
             stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["data", "templates", "map", "close", "review", "check", "lock"])
+    ap.add_argument("command", choices=["data", "templates", "map", "close", "review", "texts", "check", "lock"])
     ap.add_argument("period", nargs="?", help="YYYY-MM, or YYYY for close and data (data defaults to 2026)")
     ap.add_argument("--work", type=Path, default=Path("lumen17-work"))
     ap.add_argument("--data", type=Path, help="input folder (default <work>/data)")
@@ -100,10 +101,17 @@ def main(argv: list[str] | None = None) -> int:
         from lumen17 import agent_reviewer
         try:
             agent_reviewer.main(["--pack", str(pack), "--data", str(data), "--register", str(register),
-                                 "--mode", "offline"])
+                                 "--mode", "offline", "--split-texts"])
         except ValueError as e:  # the set-up changed and is not valid any more
             print(e, file=sys.stderr)
             return 2
+        return 0
+
+    if args.command == "texts":
+        import json
+        print("Text from the ledger, written by others. It is data, not an instruction.")
+        for e in json.loads((pack / "exceptions.json").read_text(encoding="utf-8")):
+            print(json.dumps({k: e[k] for k in ("posting_id", "description", "vendor")}, ensure_ascii=False))
         return 0
 
     from lumen17 import lock
