@@ -6,3 +6,16 @@ structure:
 
 redirects:
   prism-17/results-and-paper/prism17_white_paper: prism-17.md
+  prism-17/appendices/appendix-a-data-schema: prism-17.md
+  prism-17/appendices/appendix-c-references: prism-17.md
+  prism-17/appendices/controls_and_audit: prism-17.md
+  prism-17/getting-started: prism-17.md
+  prism-17/reference/01-executive-summary: prism-17.md
+  prism-17/reference/03-groups-and-rounding: prism-17.md
+  prism-17/reference/04-variance-and-forecast: prism-17.md
+  prism-17/reference/06-ai-governance-controls: prism-17.md
+  prism-17/reference/07-make-it-your-own: prism-17.md
+  prism-17/reference/controls_and_audit: prism-17.md
+  prism-17/reference/methodology: prism-17.md
+  prism-17/reference/operations: prism-17.md
+  prism-17/results-and-paper/results: prism-17.md
