@@ -27,7 +27,7 @@ The movement from the start of the quarter to T-5, without market effects and on
 
 $$\text{stub} = \text{movement to T-5} \times \frac{\text{working days left}}{\text{working days elapsed}}$$
 
-Working days are Monday to Friday. Public holidays are not modelled.
+Working days are Monday to Friday, less the public holidays you list in [`policy.json`](07-make-it-your-own.md). The demo lists none.
 
 ## 2.3 Interest rates
 

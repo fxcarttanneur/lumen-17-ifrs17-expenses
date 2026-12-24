@@ -16,6 +16,8 @@ Rules write the commentary, with no language model involved. A control checks th
 * a movement or plan variance of 3% or more, if it is at least CHF 0.1 million;
 * every event entered by a person.
 
+These are the demo's limits. You set your own in [`policy.json`](07-make-it-your-own.md).
+
 ## 6.3 The estimate label
 
 Every flash report, table and data file carries `[FLASH ESTIMATE - T-5 + WD1 DELTA]`. The manifest holds the SHA-256 of every input and output.
@@ -28,7 +30,7 @@ Text for investor relations is internal preparation. A flash estimate can be ins
 
 ## 6.5 The commercial skill
 
-`ifrs17-flash-close` packages the engine for AI assistants that support skills. The engine makes no network call. The files the assistant reads are handled under the terms of the AI service it runs on, so check those before you use confidential data.
+`ifrs17-flash-close` packages the engine for AI assistants that support skills. [Chapter 7](07-make-it-your-own.md) shows how to set it up for your company. The engine makes no network call. The files the assistant reads are handled under the terms of the AI service it runs on, so check those before you use confidential data.
 
 ## 6.6 Run times (measured)
 

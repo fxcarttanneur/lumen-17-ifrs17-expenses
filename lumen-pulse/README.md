@@ -15,6 +15,7 @@ All calculations are plain code that gives the same result for the same inputs. 
 | See where the CSM and earnings are heading | [4. CSM runway](04-csm-runway.md) |
 | Ask what a shock would do | [5. What-ifs and tipping points](05-what-ifs.md) |
 | See what the AI may and may not do | [6. Governance and the AI skill](06-governance-and-skill.md) |
+| Run it on your own book, with your own settings | [7. Make it your own](07-make-it-your-own.md) |
 | Read the Q1 to Q4 2026 results | [Case study results](case-study.md) |
 | Read the full argument and its limits | [White paper](white-paper.md) |
 | Prepare your own data | [Appendix A. Data schema](appendix-a-data-schema.md) |
