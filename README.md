@@ -2,6 +2,7 @@
 
 [![Docs on GitBook](https://img.shields.io/badge/docs-GitBook-blue?logo=gitbook)](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17)
 [![Run in your browser](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
+[![Get the skill](https://img.shields.io/badge/get%20the%20skill-skills.sh-black)](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close)
 [![Tests](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
@@ -87,7 +88,11 @@ or on your own ledger, explain where each cost went, and take you through the si
 /plugin install lumen-17@lumen
 ```
 
-Or, for Cursor, Codex and other agents: `npx skills add fxcarttanneur/lumen-17-ifrs17-expenses`.
+Or get it from [skills.sh](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close), for Claude Code, Cursor, Codex and other agents:
+
+```bash
+npx skills add fxcarttanneur/lumen-17-ifrs17-expenses
+```
 
 In the Claude app, add the same repository under Customize, Plugins, Add, Add marketplace. See the
 [plugin page](plugins/lumen-17/README.md) for what it does. It carries its own copy of the engine: after a change

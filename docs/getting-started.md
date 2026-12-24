@@ -2,7 +2,8 @@
 
 This page takes you from nothing to a locked monthly close on the synthetic insurer. Pick
 the browser route to look around without installing anything, or the local route to run the
-full pipeline, the tests and the scheduled workflows.
+full pipeline, the tests and the scheduled workflows, or the skill to let an AI agent run the
+close with you.
 
 ## Option 1: run it in your browser
 
@@ -80,6 +81,21 @@ the agent can reuse them next month.
 ```bash
 pytest
 ```
+
+## Option 3: use the free skill
+
+With the skill, Claude or another AI agent runs the close for you, explains the results and asks you to decide on each unclear posting.
+It works on the synthetic insurer or on your own ledger. Get it from [skills.sh](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close) with [Node.js](https://nodejs.org):
+
+```bash
+npx skills add fxcarttanneur/lumen-17-ifrs17-expenses
+```
+
+In the Claude app, use Customize, Plugins, Add, Add marketplace, then `fxcarttanneur/lumen-17-ifrs17-expenses`. Code execution must be
+turned on. Then ask: "Run the January 2026 IFRS 17 expense close and explain the exceptions."
+
+The skill needs Python 3.11 or later. What the agent reads from your ledger becomes part of your conversation with its AI provider, so
+check your company's rules first.
 
 ## Close your own ledger
 
