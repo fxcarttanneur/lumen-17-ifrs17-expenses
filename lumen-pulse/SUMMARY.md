@@ -8,6 +8,7 @@
 * [4. CSM runway](04-csm-runway.md)
 * [5. What-ifs and tipping points](05-what-ifs.md)
 * [6. Governance and the AI skill](06-governance-and-skill.md)
+* [7. Make it your own](07-make-it-your-own.md)
 * [Case study results](case-study.md)
 * [White paper](white-paper.md)
 * [Appendix A. Data schema](appendix-a-data-schema.md)

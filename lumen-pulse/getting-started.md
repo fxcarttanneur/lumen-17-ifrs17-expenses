@@ -56,7 +56,7 @@ python -m lumen_pulse.templates --quarter 2027Q1 --out my-data           # empty
 python -m lumen_pulse.templates --quarter 2027Q1 --out my-data --seal    # after filling them in
 ```
 
-[Appendix A](appendix-a-data-schema.md) describes each file. The seal stores the SHA-256 of every file, so a later change stops the flash. Set the thresholds in `policy.json` to your own before the first run.
+[Chapter 7](07-make-it-your-own.md) takes you through the set-up: your thresholds, source systems, stresses and names, how to convert your own extracts, and what to do if you write only life or only non-life. [Appendix A](appendix-a-data-schema.md) describes each file. The seal stores the SHA-256 of every file, so a later change stops the flash.
 
 ## 7. Replay an incident
 

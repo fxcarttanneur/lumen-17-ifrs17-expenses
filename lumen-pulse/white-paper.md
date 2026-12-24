@@ -113,7 +113,7 @@ The engine drafts text for three audiences by rules. Every number in it is check
 * All data is synthetic, and so are the errors. The year shows how the measurement works and says nothing about a real insurer.
 * The synthetic group joins books that were built separately. Its reinsurance does not mirror its gross business.
 * Insurance lines only: no investment income, other expenses or tax. The total is an aggregation, not a consolidation.
-* The effect of interest rates on guarantees in variable fee business is not modelled. Public holidays are not modelled either.
+* The effect of interest rates on guarantees in variable fee business is not modelled. The synthetic year counts no public holidays; an insurer can list its own.
 * Claims shocks are shown before reinsurance recoveries.
 * The upstream modules do not export the input files yet. The demonstration derives them from full runs.
 * No saving of working time is claimed, because none was observed.
