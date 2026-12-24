@@ -17,6 +17,7 @@ audit questions sit.
 | If you want to | Read |
 |---|---|
 | Run a monthly close in ten minutes, in the browser or locally | [Getting started](getting-started.md) |
+| Ask Claude or another AI agent to run the close, with the free skill | [Getting started, option 3](getting-started.md#option-3-use-the-free-skill) |
 | Understand what the pipeline does and why | [1. Executive summary](01-executive-summary.md) |
 | Check the maths that takes a posting to its IFRS 17 bucket | [2. Allocation mathematics](methodology.md) |
 | See how cost reaches the groups of contracts without losing a cent | [3. Groups of contracts and exact rounding](03-groups-and-rounding.md) |
@@ -70,6 +71,7 @@ Each project is a separate, self-contained case study on synthetic data, and non
 
 * **This site:** [https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17)
 * **Source code:** [github.com/fxcarttanneur/lumen-17-ifrs17-expenses](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses)
+* **Get the free skill:** [skills.sh](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close)
 * **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 * **Lumen series:** [all projects and Lumen Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues)
