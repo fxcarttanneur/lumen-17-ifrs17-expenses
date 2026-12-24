@@ -78,6 +78,14 @@ python <skill folder>/scripts/lumen.py close 2027-01 --data my-data
 In the demo, use 2026-01 if the person names no month: it has an alert, and proposals both to reclassify and to keep the default. If
 numpy or pandas is missing, the script prints the install command.
 
+In Codex on Windows, `python` may not be found even though it is installed: the sandbox does not see a Python from the
+Microsoft Store. The Codex app comes with its own, which has numpy and pandas. Look for it before you report that Python is
+missing, and use it in place of `python` in every command:
+
+```powershell
+& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe" <skill folder>\scripts\lumen.py data
+```
+
 A run that stops is a result, not an obstacle. Input breaches and reconciliation failures are controls doing their job,
 so report what was found and do not edit the inputs to make the message go away.
 
