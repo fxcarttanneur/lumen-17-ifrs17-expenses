@@ -6,7 +6,7 @@ days 1-7 and this check lets only the right day through:
     python -m lumen17.calendar_utils --nth-working-day 3        # exit 0 if today is it
     python -m lumen17.calendar_utils --previous-month           # prints YYYY-MM to close
 
-Weekends only; add your own holiday calendar in HOLIDAYS for production.
+Weekends are left out, and with --data also the ``holidays`` of that folder's policy.json.
 """
 
 from __future__ import annotations
@@ -14,12 +14,13 @@ from __future__ import annotations
 import argparse
 import sys
 from datetime import date, timedelta
+from pathlib import Path
 
-HOLIDAYS: set[date] = set()
+from . import config as C
 
 
 def is_working_day(d: date) -> bool:
-    return d.weekday() < 5 and d not in HOLIDAYS
+    return d.weekday() < 5 and d not in C.HOLIDAYS
 
 
 def nth_working_day(year: int, month: int, n: int) -> date:
@@ -44,7 +45,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--nth-working-day", type=int)
     ap.add_argument("--previous-month", action="store_true")
     ap.add_argument("--today", type=date.fromisoformat, default=date.today())
+    ap.add_argument("--data", type=Path, help="data folder, for the holidays in its policy.json")
     a = ap.parse_args(argv)
+    if a.data:
+        C.configure_from(a.data)
     if a.previous_month:
         print(previous_month(a.today))
         return 0

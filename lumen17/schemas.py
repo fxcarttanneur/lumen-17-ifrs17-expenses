@@ -28,15 +28,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from .config import (
-    CC_BY_CODE,
-    CURRENCY,
-    HYBRID_OPERATIONAL,
-    ONE,
-    PRODUCTS,
-    PROFITABILITY_GROUPS,
-    SUPPORT_ORDER,
-)
+from . import config as C
+from . import setup_file as F
+from .config import ONE
 
 AMOUNT_RE = re.compile(r"^-?\d+\.\d{2}$")
 MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -89,9 +83,12 @@ class Inputs:
 # Loading
 # --------------------------------------------------------------------------- #
 def load_inputs(folder: Path | str) -> Inputs:
-    """Read every input CSV as text so amounts and shares keep their exact digits."""
+    """Read the set-up, then every input CSV as text so amounts and shares keep their exact digits."""
     folder = Path(folder)
+    C.configure_from(folder)
     frames, hashes = {}, {}
+    for name in (F.POLICY, "cost_centers.csv"):
+        hashes[name] = hashlib.sha256((folder / name).read_bytes()).hexdigest()
     for name in REQUIRED_COLUMNS:
         raw = (folder / f"{name}.csv").read_bytes()
         hashes[f"{name}.csv"] = hashlib.sha256(raw).hexdigest()
@@ -140,9 +137,9 @@ def validate_gl(gl: pd.DataFrame) -> list[Breach]:
     for r in gl.itertuples(index=False):
         if not AMOUNT_RE.match(r.amount):
             out.append(Breach(t, "amount_not_two_decimals", f"{r.posting_id}: {r.amount!r}"))
-        if r.cost_center not in CC_BY_CODE:
+        if r.cost_center not in C.CC_BY_CODE:
             out.append(Breach(t, "unknown_cost_center", f"{r.posting_id}: {r.cost_center!r}"))
-        if r.currency != CURRENCY:
+        if r.currency != C.CURRENCY:
             out.append(Breach(t, "wrong_currency", f"{r.posting_id}: {r.currency!r}"))
         if not MONTH_RE.match(r.month):
             out.append(Breach(t, "bad_month", f"{r.posting_id}: {r.month!r}"))
@@ -161,7 +158,7 @@ def validate_plan(plan: pd.DataFrame) -> list[Breach]:
     for r in plan.itertuples(index=False):
         if not AMOUNT_RE.match(r.planned_amount):
             out.append(Breach(t, "amount_not_two_decimals", f"{r.month}/{r.cost_center}: {r.planned_amount!r}"))
-        if r.cost_center not in CC_BY_CODE:
+        if r.cost_center not in C.CC_BY_CODE:
             out.append(Breach(t, "unknown_cost_center", f"{r.month}: {r.cost_center!r}"))
     dupes = plan[plan.duplicated(["month", "cost_center"])]
     out += [Breach(t, "duplicate_plan_line", f"{r.month}/{r.cost_center}") for r in dupes.itertuples(index=False)]
@@ -176,9 +173,11 @@ def validate_portfolio(pf: pd.DataFrame) -> list[Breach]:
     count_cols = ("plan_policies_in_force", "policies_in_force", "plan_new_business", "new_business")
     for r in pf.itertuples(index=False):
         key = f"{r.month}/{r.product}/{r.cohort}/{r.profitability_group}"
-        if r.product not in PRODUCTS:
+        if not r.cohort.strip() or "|" in r.cohort:
+            out.append(Breach(t, "bad_cohort", key))
+        if r.product not in C.PRODUCTS:
             out.append(Breach(t, "unknown_product", key))
-        if r.profitability_group not in PROFITABILITY_GROUPS:
+        if r.profitability_group not in C.PROFITABILITY_GROUPS:
             out.append(Breach(t, "unknown_profitability_group", key))
         for c in count_cols:
             v = getattr(r, c)
@@ -199,12 +198,13 @@ def validate_support_drivers(drivers: pd.DataFrame) -> list[Breach]:
         return out
     for r in drivers.itertuples(index=False):
         key = f"{r.month}/{r.provider}->{r.receiver}"
-        if r.provider not in SUPPORT_ORDER:
+        if r.provider not in C.SUPPORT_ORDER:
             out.append(Breach(t, "unknown_provider", key))
             continue
-        if r.receiver not in CC_BY_CODE:
+        if r.receiver not in C.CC_BY_CODE:
             out.append(Breach(t, "unknown_receiver", key))
-        closed = SUPPORT_ORDER[: SUPPORT_ORDER.index(r.provider) + 1]
+            continue
+        closed = C.SUPPORT_ORDER[: C.SUPPORT_ORDER.index(r.provider) + 1]
         if r.receiver in closed:
             out.append(Breach(t, "step_down_violation", f"{key}: {r.receiver} is already cascaded"))
         if not r.value.isdigit():
@@ -215,15 +215,16 @@ def validate_support_drivers(drivers: pd.DataFrame) -> list[Breach]:
     return out
 
 
-def validate_attribution_keys(keys: pd.DataFrame, close_month: str | None = None) -> list[Breach]:
-    """Check every key row; if ``close_month`` is given, also check coverage for that month."""
+def validate_attribution_keys(keys: pd.DataFrame, close_month: str | None = None,
+                              earlier: tuple[str, ...] = ()) -> list[Breach]:
+    """Check every key row; if ``close_month`` is given, also that it and the ``earlier`` months have one key each."""
     t = "attribution_keys"
     out = _check_columns(t, keys)
     if out:
         return out
     for r in keys.itertuples(index=False):
         key = f"{r.cost_center} {r.valid_from}..{r.valid_to}"
-        if r.cost_center not in HYBRID_OPERATIONAL:
+        if r.cost_center not in C.HYBRID_OPERATIONAL:
             out.append(Breach(t, "not_a_hybrid_cost_center", key))
         try:
             shares = [Decimal(getattr(r, c)) for c in SHARE_COLUMNS]
@@ -247,35 +248,41 @@ def validate_attribution_keys(keys: pd.DataFrame, close_month: str | None = None
         if signed is not None and vt is not None and signed.date() > vt:
             out.append(Breach(t, "signed_off_after_period", f"{key}: signed {r.signed_off_at}"))
 
-    if close_month is not None:
-        first = date.fromisoformat(f"{close_month}-01")
-        last = month_end(close_month)
-        for cc in HYBRID_OPERATIONAL:
+    for month in [] if close_month is None else sorted({*earlier, close_month}):
+        first = date.fromisoformat(f"{month}-01")
+        last = month_end(month)
+        for cc in C.HYBRID_OPERATIONAL:
             live = keys[(keys["cost_center"] == cc) & (keys["valid_from"] <= last.isoformat())
                         & (keys["valid_to"] >= first.isoformat())]
             if len(live) == 0:
-                out.append(Breach(t, "no_key_for_month", f"{cc} {close_month}"))
+                out.append(Breach(t, "no_key_for_month", f"{cc} {month}"))
             elif len(live) > 1:
-                out.append(Breach(t, "overlapping_keys", f"{cc} {close_month}: {len(live)} rows"))
+                out.append(Breach(t, "overlapping_keys", f"{cc} {month}: {len(live)} rows"))
     return out
 
 
 def validate_inputs(inputs: Inputs, close_month: str | None = None) -> None:
     """Run every guardrail; raise GovernanceError listing all breaches if any fail."""
+    if close_month is not None and not MONTH_RE.match(close_month):
+        raise GovernanceError([Breach("run", "bad_close_month", close_month)])
+    # the close also runs the earlier months of the year, and compares with the keys of January
+    booked = set(inputs.gl_trial_balance["month"]) if "month" in inputs.gl_trial_balance.columns else set()
+    months = sorted({close_month, *(m for m in booked if MONTH_RE.match(m) and m[:4] == close_month[:4] and m <= close_month)}
+                    ) if close_month else []
     breaches = (
         validate_gl(inputs.gl_trial_balance)
         + validate_plan(inputs.plan)
         + validate_portfolio(inputs.portfolio)
         + validate_support_drivers(inputs.support_drivers)
-        + validate_attribution_keys(inputs.attribution_keys, close_month)
+        + validate_attribution_keys(inputs.attribution_keys, close_month, (f"{close_month[:4]}-01", *months) if close_month else ())
     )
-    if close_month is not None:
-        if not MONTH_RE.match(close_month):
-            breaches.append(Breach("run", "bad_close_month", close_month))
-        else:
-            for name in ("gl_trial_balance", "portfolio", "plan", "support_drivers"):
-                df = getattr(inputs, name)
-                if "month" in df.columns and not (df["month"] == close_month).any():
-                    breaches.append(Breach(name, "no_data_for_close_month", close_month))
+    for name in ("gl_trial_balance", "portfolio", "plan", "support_drivers"):
+        df = getattr(inputs, name)
+        if "month" in df.columns and (name != "support_drivers" or C.SUPPORT_ORDER):
+            breaches += [Breach(name, "no_data_for_close_month", m) for m in months if not (df["month"] == m).any()]
+    if not breaches:
+        drivers = set(zip(inputs.support_drivers["month"], inputs.support_drivers["provider"]))
+        breaches += [Breach("support_drivers", "no_drivers_for_provider", f"{m}/{p}")
+                     for m in months for p in C.SUPPORT_ORDER if (m, p) not in drivers]
     if breaches:
         raise GovernanceError(breaches)

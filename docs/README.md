@@ -23,6 +23,7 @@ audit questions sit.
 | Follow the actual-versus-expected variance and the unit-cost forecast | [4. Variance analysis and forecast](04-variance-and-forecast.md) |
 | Schedule it, plug in real data or measure your manual baseline | [5. Close acceleration DAG](operations.md) |
 | See what the review agent may do and what a controller signs | [6. AI governance and control gates](06-ai-governance-controls.md) |
+| Close your own ledger without changing the code | [7. Make it your own](07-make-it-your-own.md) |
 | Look up an input file or an output | [Appendix A. Data schema](appendix-a-data-schema.md) |
 | See what an auditor can test, and which file proves it | [Appendix B. Controls C1 to C11](controls_and_audit.md) |
 | See the Q1-Q4 2026 results on the synthetic insurer | [Case study results](case_study/RESULTS.md) |

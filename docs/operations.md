@@ -77,14 +77,13 @@ The close refuses to run for a month that already has a pack in `closes/` or an 
   pull-requests write). A pull request opened with the default `GITHUB_TOKEN` does not start
   other workflows, so without it the gate only runs once a person pushes to the branch.
   The close pull request is opened as a draft either way.
-- The lock step checks that the five input files are byte for byte those of the reviewed
+- The lock step checks that the input files and the set-up are byte for byte those of the reviewed
   pack, so add the next month's data only after the lock. It also checks that every exception has a decision and that no other posting does.
 
 ## 5.5 Connecting real data
 
-Replace `data/synthetic/` with an extract in the same layout (see [Appendix A](appendix-a-data-schema.md)).
-`schemas.py` defines exactly what is accepted. Cost centres and the step-down order live in
-`lumen17/config.py`. Keep real data out of a public repository: point the workflow at a
+Point `--data` at your own folder. [Chapter 7](07-make-it-your-own.md) shows how to fill it: your cost centres and
+settings, and a mapping that turns your extracts into the input files. The code stays as it is. Keep real data out of a public repository: point the workflow at a
 private data source instead of committing files.
 
 ## 5.6 Enterprise schedulers
@@ -99,8 +98,8 @@ python -m lumen17.lock --pack <dir>/<YYYY-MM> --data <dir>
 ```
 
 - **Airflow:** one DAG on a daily schedule for days 1-7 (no `TimeDeltaSensor` needed) and a `ShortCircuitOperator`
-  calling `calendar_utils.nth_working_day`; `BashOperator` tasks for close and review; an `ExternalTaskSensor` or a
-  deferrable sensor on `decisions.json` before the lock task.
+  calling `calendar_utils` with `--nth-working-day` and `--data`; `BashOperator` tasks for close and review; an
+  `ExternalTaskSensor` or a deferrable sensor on `decisions.json` before the lock task.
 - **Dagster:** assets `audit_pack` -> `review` -> `locked_close`, a schedule with the same guard, and an asset check
   that wraps `lock --check`.
 

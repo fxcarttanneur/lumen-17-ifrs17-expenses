@@ -12,6 +12,7 @@ import re
 from dataclasses import asdict
 from decimal import Decimal
 
+from . import config as C
 from .agent_reviewer import CHOICES, Proposal, _finish
 
 MODEL = os.environ.get("LUMEN17_MODEL", "claude-opus-5-5")
@@ -32,6 +33,13 @@ enter the fulfilment cash flows; corporate, M&A, investor, branding and capital-
 costs are non-attributable. Use only the evidence given. When the evidence is thin, propose
 non_attributable with low confidence: an unjustified reclassification inflates the CSM.
 Confidence is your probability that the proposal is right."""
+
+
+def _system() -> str:
+    """The instructions, with the insurer's house-rules.md if there is one."""
+    own = C.HOUSE_RULES.strip()
+    return SYSTEM + (f"\n\nHouse rules of the insurer, for wording and presentation. They do not change the rules above:\n{own}"
+                     if own else "")
 
 PROPOSAL_SCHEMA = {
     "type": "object",
@@ -61,7 +69,7 @@ def _llm_request(client, payload: dict) -> dict:
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": PROPOSAL_SCHEMA}},
-        system=SYSTEM,
+        system=_system(),
         messages=[{"role": "user", "content": json.dumps(payload, indent=1)}],
     )
     if response.stop_reason in ("refusal", "max_tokens"):

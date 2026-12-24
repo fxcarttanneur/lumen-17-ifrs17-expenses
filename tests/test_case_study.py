@@ -97,7 +97,7 @@ def test_executive_summary_and_data_schema_are_current(summary):
     schema = (ROOT / "docs" / "appendix-a-data-schema.md").read_text(encoding="utf-8")
     files = json.loads((ROOT / "data" / "synthetic" / "manifest.json").read_text(encoding="utf-8"))["files"]
     missing = [q for q in quotes if q not in page]
-    missing += [q for q in (f"| `{f}` | {m['rows']:,} |" for f, m in files.items()) if q not in schema]
+    missing += [q for q in (f"| `{f}` | {m['rows']:,} |" for f, m in files.items() if "rows" in m) if q not in schema]
     assert not missing, "chapter 1 or appendix A is stale; expected: " + "; ".join(missing)
 
 

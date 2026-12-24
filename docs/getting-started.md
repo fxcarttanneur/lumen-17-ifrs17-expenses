@@ -37,7 +37,7 @@ python -m lumen17.data_generator --year 2026 --seed 17 --out data/synthetic
 ```
 
 This writes the ledger, plan, portfolio, Stage 1 drivers and attribution keys to
-`data/synthetic/`, with a `manifest.json` holding the seed and a SHA-256 of every file.
+`data/synthetic/`, with the set-up of the insurer (`policy.json`, `cost_centers.csv`) and a `manifest.json` holding the seed and a SHA-256 of every file.
 
 ### 2. Close a month (or the whole year)
 
@@ -80,6 +80,10 @@ the agent can reuse them next month.
 ```bash
 pytest
 ```
+
+## Close your own ledger
+
+You fill in a data folder and leave the code alone. [Make it your own](07-make-it-your-own.md) explains how.
 
 ## Run the monthly close on GitHub Actions
 

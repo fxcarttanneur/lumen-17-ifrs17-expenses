@@ -9,7 +9,8 @@ One call produces a year of monthly inputs:
 * ``plan.csv``               the expected (budget) expense per cost centre and month
 * ``support_drivers.csv``    Stage 1 drivers: square metres (Facilities) and FTE (HR)
 * ``attribution_keys.csv``   Stage 2 keys for hybrid centres, with owner sign-off
-* ``cost_centers.csv``       the taxonomy, for reference
+* ``cost_centers.csv``       the cost centres and where their cost goes
+* ``policy.json``            the other settings (see ``config.DEMO_POLICY``)
 * ``manifest.json``          seed, parameters and SHA-256 of every file
 
 Money is generated as integer cents and written with exactly two decimals, so no
@@ -40,17 +41,9 @@ import numpy as np
 import pandas as pd
 
 from . import __version__
-from .config import (
-    COST_CENTERS,
-    CURRENCY,
-    FIRST_COHORT,
-    HYBRID_OPERATIONAL,
-    PRODUCTS,
-    PROFITABILITY_GROUPS,
-    SUPPORT_DRIVER_BASIS,
-    SUPPORT_ORDER,
-    Tier,
-)
+from . import config as C
+from . import setup_file as F
+from .config import FIRST_COHORT, Tier
 
 # --------------------------------------------------------------------------- #
 # Portfolio assumptions
@@ -146,7 +139,7 @@ def _cents_to_str(cents: int) -> str:
 # --------------------------------------------------------------------------- #
 def generate_portfolio(cfg: GeneratorConfig, rng: np.random.Generator) -> pd.DataFrame:
     rows = []
-    for product in PRODUCTS:
+    for product in C.PRODUCTS:
         nb_annual = ANNUAL_NEW_BUSINESS[product]
         lapse = MONTHLY_LAPSE[product]
         onerous = float(ONEROUS_SHARE[product])
@@ -157,10 +150,10 @@ def generate_portfolio(cfg: GeneratorConfig, rng: np.random.Generator) -> pd.Dat
         act_if: dict[tuple[int, str], float] = {}
         for cohort in range(FIRST_COHORT, cfg.year):
             months_elapsed = (cfg.year - cohort) * 12 - 6  # sold on average mid-year
-            for g in PROFITABILITY_GROUPS:
+            for g in C.PROFITABILITY_GROUPS:
                 v = nb_annual * group_share[g] * (1 - lapse) ** months_elapsed
                 plan_if[(cohort, g)] = act_if[(cohort, g)] = v
-        for g in PROFITABILITY_GROUPS:
+        for g in C.PROFITABILITY_GROUPS:
             plan_if[(cfg.year, g)] = act_if[(cfg.year, g)] = 0.0
 
         for m, month_end in enumerate(_month_ends(cfg.year), start=1):
@@ -169,7 +162,7 @@ def generate_portfolio(cfg: GeneratorConfig, rng: np.random.Generator) -> pd.Dat
             act_nb_total = plan_nb_total * shock * rng.normal(1.0, 0.04)
             act_lapse = lapse * rng.normal(1.0, 0.10)
             for cohort in range(FIRST_COHORT, cfg.year + 1):
-                for g in PROFITABILITY_GROUPS:
+                for g in C.PROFITABILITY_GROUPS:
                     key = (cohort, g)
                     is_new = cohort == cfg.year
                     plan_nb = plan_nb_total * group_share[g] if is_new else 0.0
@@ -204,10 +197,10 @@ def _volume_factors(portfolio: pd.DataFrame) -> pd.DataFrame:
 def generate_plan(cfg: GeneratorConfig) -> pd.DataFrame:
     rows = []
     for m, month_end in enumerate(_month_ends(cfg.year), start=1):
-        for cc in COST_CENTERS:
+        for cc in C.COST_CENTERS:
             cents = round(cc.monthly_base * 100 * EXPENSE_SEASONALITY[m - 1])
             rows.append({"month": month_end.strftime("%Y-%m"), "cost_center": cc.code,
-                         "planned_amount": _cents_to_str(cents), "currency": CURRENCY})
+                         "planned_amount": _cents_to_str(cents), "currency": C.CURRENCY})
     return pd.DataFrame(rows)
 
 
@@ -224,7 +217,7 @@ def generate_gl(cfg: GeneratorConfig, rng: np.random.Generator, portfolio: pd.Da
     rows = []
     for m, month_end in enumerate(_month_ends(cfg.year), start=1):
         month = month_end.strftime("%Y-%m")
-        for cc in COST_CENTERS:
+        for cc in C.COST_CENTERS:
             volume = 1.0
             if cc.code == "ACQCOM":
                 volume = float(factors.loc[month, "nb_ratio"])
@@ -243,7 +236,7 @@ def generate_gl(cfg: GeneratorConfig, rng: np.random.Generator, portfolio: pd.Da
             templates = DESCRIPTIONS[cc.code]
             for i, cents in enumerate(parts, start=1):
                 desc, vendor = templates[int(rng.integers(len(templates)))]
-                if cc.tier is Tier.HYBRID and cc.code in HYBRID_OPERATIONAL and rng.random() < VAGUE_PROBABILITY:
+                if cc.tier is Tier.HYBRID and cc.code in C.HYBRID_OPERATIONAL and rng.random() < VAGUE_PROBABILITY:
                     vague_desc, vague_vendor = VAGUE[int(rng.integers(len(VAGUE)))]
                     # Often the vendor is still known (a bare invoice from Azure); sometimes nothing is.
                     desc, vendor = vague_desc, (vendor if rng.random() < KNOWN_VENDOR_PROBABILITY else vague_vendor)
@@ -257,7 +250,7 @@ def generate_gl(cfg: GeneratorConfig, rng: np.random.Generator, portfolio: pd.Da
                     "gl_account": cc.gl_account,
                     "cost_center": cc.code,
                     "amount": _cents_to_str(cents),
-                    "currency": CURRENCY,
+                    "currency": C.CURRENCY,
                     "description": desc,
                     "vendor": vendor,
                 })
@@ -272,10 +265,10 @@ def generate_support_drivers(cfg: GeneratorConfig, rng: np.random.Generator) -> 
     rows = []
     for month_end in _month_ends(cfg.year):
         month = month_end.strftime("%Y-%m")
-        for i, provider in enumerate(SUPPORT_ORDER):
-            basis = SUPPORT_DRIVER_BASIS[provider]
-            already_closed = set(SUPPORT_ORDER[: i + 1])
-            for cc in COST_CENTERS:
+        for i, provider in enumerate(C.SUPPORT_ORDER):
+            basis = C.SUPPORT_DRIVER_BASIS[provider]
+            already_closed = set(C.SUPPORT_ORDER[: i + 1])
+            for cc in C.COST_CENTERS:
                 if cc.code in already_closed:
                     continue
                 base = getattr(cc, basis)
@@ -310,7 +303,7 @@ def cost_center_table() -> pd.DataFrame:
     return pd.DataFrame([{
         "cost_center": cc.code, "name": cc.name, "tier": cc.tier.value, "role": cc.role.value,
         "gl_account": cc.gl_account, "default_bucket": cc.default_bucket.value if cc.default_bucket else "",
-    } for cc in COST_CENTERS])
+    } for cc in C.COST_CENTERS])
 
 
 # --------------------------------------------------------------------------- #
@@ -322,6 +315,7 @@ def _sha256(path: Path) -> str:
 
 def generate(cfg: GeneratorConfig) -> dict[str, Path]:
     """Generate every input file and a manifest. Returns {name: path}."""
+    C.use_demo()
     rng = np.random.default_rng(cfg.seed)
     cfg.out.mkdir(parents=True, exist_ok=True)
 
@@ -340,13 +334,15 @@ def generate(cfg: GeneratorConfig) -> dict[str, Path]:
         df.to_csv(path, index=False, lineterminator="\n")
         paths[name] = path
 
+    F.write(cfg.out, C.DEMO_POLICY)
+    paths["policy"] = cfg.out / F.POLICY
     manifest = {
         "generator": "lumen17.data_generator",
         "version": __version__,
         "year": cfg.year,
         "seed": cfg.seed,
-        "currency": CURRENCY,
-        "files": {p.name: {"sha256": _sha256(p), "rows": len(tables[n])} for n, p in paths.items()},
+        "currency": C.CURRENCY,
+        "files": {p.name: {"sha256": _sha256(p), **({"rows": len(tables[n])} if n in tables else {})} for n, p in paths.items()},
     }
     manifest_path = cfg.out / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")

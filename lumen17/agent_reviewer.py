@@ -35,15 +35,15 @@ from pathlib import Path
 import pandas as pd
 
 from .allocator import is_vague
-from .config import CC_BY_CODE, Bucket
+from . import config as C
+from .config import Bucket
 
 APPLY_KEY = "apply_key"
 CHOICES = [b.value for b in Bucket] + [APPLY_KEY]
-MIN_CONFIDENCE_TO_RECOMMEND = 0.70
-UNINFORMATIVE_VENDORS = {"various", "unknown vendor", "internal", ""}
 
 # --------------------------------------------------------------------------- #
-# Transparent keyword rules (IFRS 17.B65 / B66). Order matters: first match wins.
+# Transparent keyword rules (IFRS 17.B65 / B66). Order matters: first match wins,
+# and the insurer's own rules in ``policy.json`` come before these.
 # --------------------------------------------------------------------------- #
 RULES: list[tuple[str, str, str]] = [
     (r"m&a|due diligence|data room|group strategy|investor|brand|sponsorship|board governance",
@@ -61,7 +61,10 @@ RULES: list[tuple[str, str, str]] = [
 
 def classify_text(description: str) -> tuple[str, str] | None:
     d = description.lower()
-    for pattern, choice, why in RULES:
+    for words, choice, why in C.OWN_RULES:
+        if any(w in d for w in words):
+            return choice, why
+    for pattern, choice, why in RULES if C.STANDARD_RULES else ():
         if re.search(pattern, d):
             return choice, why
     return None
@@ -99,7 +102,7 @@ def vendor_history(gl: pd.DataFrame, cost_center: str, vendor: str, up_to_month:
 
 
 def _finish(p: Proposal) -> Proposal:
-    p.recommend = ("reclassify" if p.proposed != Bucket.NON_ATTR.value and p.confidence >= MIN_CONFIDENCE_TO_RECOMMEND
+    p.recommend = ("reclassify" if p.proposed != Bucket.NON_ATTR.value and p.confidence >= C.MIN_CONFIDENCE
                    else "keep_default")
     return p
 
@@ -125,7 +128,7 @@ def triage_offline(exc: dict, gl: pd.DataFrame, register: pd.DataFrame) -> Propo
                                           f"{last['approved_by']} for {last['month']}."))
 
     # 2. what this vendor's clearly described postings in the same centre were for
-    if exc["vendor"].lower() not in UNINFORMATIVE_VENDORS:
+    if exc["vendor"].lower() not in C.UNINFORMATIVE_VENDORS:
         votes: dict[str, list[str]] = {}
         why: dict[str, str] = {}
         for pid, desc in vendor_history(gl, exc["cost_center"], exc["vendor"], exc["month"]):
@@ -141,14 +144,14 @@ def triage_offline(exc: dict, gl: pd.DataFrame, register: pd.DataFrame) -> Propo
                 mix = ", ".join(f"{len(v)} {k.replace('_', ' ')}" for k, v in sorted(votes.items()))
                 return _finish(Proposal(
                     **base, proposed=Bucket.NON_ATTR.value, confidence=0.35, source="vendor_history",
-                    rationale=f"{exc['vendor']} is used for mixed purposes in {CC_BY_CODE[exc['cost_center']].name} "
+                    rationale=f"{exc['vendor']} is used for mixed purposes in {C.CC_BY_CODE[exc['cost_center']].name} "
                               f"({mix}), so its history does not show what this posting was for. Keep the P&L "
                               "default and ask the cost-centre owner for the invoice."))
             conf = round(min(0.9, 0.4 + 0.5 * share), 2)
             return _finish(Proposal(
                 **{**base, "evidence": base["evidence"] + votes[best][:5]}, proposed=best, confidence=conf, source="vendor_history",
                 rationale=f"{len(votes[best])} of {n} clearly described postings from {exc['vendor']} in "
-                          f"{CC_BY_CODE[exc['cost_center']].name} were {best.replace('_', ' ')}: {why[best]}."))
+                          f"{C.CC_BY_CODE[exc['cost_center']].name} were {best.replace('_', ' ')}: {why[best]}."))
 
     # 3. not enough evidence: keep the conservative default
     return _finish(Proposal(**base, proposed=Bucket.NON_ATTR.value, confidence=0.30, source="insufficient_evidence",
@@ -159,8 +162,8 @@ def triage_offline(exc: dict, gl: pd.DataFrame, register: pd.DataFrame) -> Propo
 # --------------------------------------------------------------------------- #
 # Narrative
 # --------------------------------------------------------------------------- #
-def _chf(x) -> str:
-    return f"CHF {Decimal(str(x)):,.2f}"
+def _amount(x) -> str:
+    return f"{C.CURRENCY} {Decimal(str(x)):,.2f}"
 
 
 def build_facts(pack: Path) -> dict:
@@ -189,10 +192,10 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
         "",
         "## Summary",
         "",
-        f"- Ledger total {_chf(facts['gl_total'])}, reconciliation **{facts['reconciliation']}** (to the cent).",
-        f"- Attributable acquisition {_chf(bt['attributable_acquisition'])}, attributable maintenance "
-        f"{_chf(bt['attributable_maintenance'])}, non-attributable (P&L) {_chf(bt['non_attributable'])}.",
-        f"- {facts['exceptions']} posting(s), {_chf(facts['exceptions_amount'])}, sent to P&L by the conservative "
+        f"- Ledger total {_amount(facts['gl_total'])}, reconciliation **{facts['reconciliation']}** (to the cent).",
+        f"- Attributable acquisition {_amount(bt['attributable_acquisition'])}, attributable maintenance "
+        f"{_amount(bt['attributable_maintenance'])}, non-attributable (P&L) {_amount(bt['non_attributable'])}.",
+        f"- {facts['exceptions']} posting(s), {_amount(facts['exceptions_amount'])}, sent to P&L by the conservative "
         "default because their description was vague.",
     ]
     if commentary:
@@ -210,7 +213,7 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
                      f"| {Decimal(v['volume_variance']):,.2f} | {Decimal(v['unit_cost_variance']):,.2f} "
                      f"| {Decimal(v['allocation_drift']):,.2f} | {Decimal(v['total_variance']):,.2f} |")
     lines += ["", "Positive = actual above expected. Allocation drift is the effect of changed attribution keys alone.",
-              "", "## Maintenance unit-cost forecast (CHF per policy per month)", "",
+              "", f"## Maintenance unit-cost forecast ({C.CURRENCY} per policy per month)", "",
               "| " + " | ".join(f["quarter"] for f in facts["forecast"]) + " |",
               "|" + "---:|" * len(facts["forecast"]),
               "| " + " | ".join(f["forecast_unit_cost"] for f in facts["forecast"]) + " |",
@@ -234,6 +237,7 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
 
 
 def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Path | None = None, client=None) -> dict:
+    C.configure_from(data_dir)
     gl = pd.read_csv(data_dir / "gl_trial_balance.csv", dtype=str, keep_default_na=False)
     exceptions = json.loads((pack / "exceptions.json").read_text())
     register = load_register(register_path or Path("governance/approved_mappings.csv"))
