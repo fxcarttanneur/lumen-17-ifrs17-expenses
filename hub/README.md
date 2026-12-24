@@ -1,6 +1,6 @@
 # FX Cart-Tanneur Docs
 
-Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur)). Each project has its own section in the menu at the top of this site.
+Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur)). Choose a project in the table below, or switch between projects with the selector above the list of pages.
 
 ## The Lumen series
 

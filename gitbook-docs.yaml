@@ -2,125 +2,64 @@ $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
   title: FX Cart-Tanneur Docs
   structure:
-    - type: section
-      key: section-home
-      title: Home
-      path: home
-      default: true
-      children:
-        - type: space
-          key: space-home
-          title: Home
-          path: home
-          default: true
-          content:
-            directory: ./hub
-    - type: section
-      key: section-lumen-17
-      title: Lumen-17
-      path: lumen-17
-      children:
-        - type: space
-          key: lumen-17
-          title: Lumen-17
-          path: docs
-          default: true
-          content:
-            directory: ./
-    - type: section
-      key: section-1
-      title: Lumen-PC-Bridge
-      path: lumen-pc-bridge
-      description: ""
-      children:
-        - type: space
-          key: space-1
-          title: Lumen-PC-Bridge
-          path: lumen-pc-bridge
-          default: true
-          content:
-            directory: null
-    - type: section
-      key: section-2
-      title: Lumen-RI
-      path: lumen-ri
-      children:
-        - type: space
-          key: space-2
-          title: Lumen-RI
-          path: lumen-ri
-          default: true
-          content:
-            directory: null
-    - type: section
-      key: section-3
-      title: Lumen-CSM
-      path: lumen-csm
-      children:
-        - type: space
-          key: space-3
-          title: Lumen-CSM
-          path: lumen-csm
-          default: true
-          content:
-            directory: null
-    - type: section
-      key: section-4
-      title: Lumen-AoM
-      path: lumen-aom
-      children:
-        - type: space
-          key: space-4
-          title: Lumen-AoM
-          path: lumen-aom
-          default: true
-          content:
-            directory: null
-    - type: section
-      key: section-5
-      title: Lumen-Life-Bridge
-      path: lumen-life-bridge
-      children:
-        - type: space
-          key: space-5
-          title: Lumen-Life-Bridge
-          path: lumen-life-bridge
-          default: true
-          content:
-            directory: null
-    - type: section
-      key: section-6
-      title: Lumen-PAA
-      path: lumen-paa
-      children:
-        - type: space
-          key: space-6
-          title: Lumen-PAA docs
-          path: lumen-paa
-          default: true
-          content:
-            directory: null
-    - type: section
-      key: section-7
-      title: Lumen-Pulse
-      path: lumen-pulse
-      children:
-        - type: space
-          key: space-7
-          title: Lumen-Pulse
-          path: lumen-pulse
-          default: true
-          content:
-            directory: ./lumen-pulse
-    - type: section
-      key: section-8
-      title: Lumen-ALM
-      path: lumen-alm
-      children:
-        - type: space
-          key: space-8
-          title: Lumen-ALM
-          path: lumen-alm
-          default: true
-          content:
-            directory: ./lumen-alm
+  - type: space
+    key: space-home
+    title: Home
+    path: home
+    default: true
+    content:
+      directory: ./hub
+  - type: space
+    key: lumen-17
+    title: Lumen-17
+    path: lumen-17
+    content:
+      directory: ./
+  - type: space
+    key: space-1
+    title: Lumen-PC-Bridge
+    path: lumen-pc-bridge
+    content:
+      directory: null
+  - type: space
+    key: space-2
+    title: Lumen-RI
+    path: lumen-ri
+    content:
+      directory: null
+  - type: space
+    key: space-3
+    title: Lumen-CSM
+    path: lumen-csm
+    content:
+      directory: null
+  - type: space
+    key: space-4
+    title: Lumen-AoM
+    path: lumen-aom
+    content:
+      directory: null
+  - type: space
+    key: space-5
+    title: Lumen-Life-Bridge
+    path: lumen-life-bridge
+    content:
+      directory: null
+  - type: space
+    key: space-6
+    title: Lumen-PAA
+    path: lumen-paa
+    content:
+      directory: null
+  - type: space
+    key: space-7
+    title: Lumen-Pulse
+    path: lumen-pulse
+    content:
+      directory: ./lumen-pulse
+  - type: space
+    key: space-8
+    title: Lumen-ALM
+    path: lumen-alm
+    content:
+      directory: ./lumen-alm

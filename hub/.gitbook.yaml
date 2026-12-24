@@ -1,0 +1,8 @@
+root: ./
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md
+
+redirects:
+  prism-17/results-and-paper/prism17_white_paper: prism-17.md
