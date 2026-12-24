@@ -1,12 +1,12 @@
 # 6. AI governance and control gates
 
-Plain, repeatable code computes every figure in the close. The review agent sits at the edge: it reads a finished Audit
-Pack and proposes how to classify the postings the engine could not place. This chapter sets out the gates that protect
-the figures, what the agent may and may not do, and what a controller signs.
+Ordinary code computes every figure in the close. The review agent reads a finished Audit Pack and proposes how to
+classify the postings the engine could not place. This chapter sets out the gates that protect the figures, what the
+agent may and may not do, and what a controller signs.
 
-## 6.1 Deterministic core, probabilistic edge
+## 6.1 What the code does and what the agent may do
 
-Three boundaries hold in every mode:
+These rules hold in every mode:
 
 1. **The agent reads a closed month.** It works from the Audit Pack, which exists only if every reconciliation balanced.
 2. **The agent only writes proposals.** It cannot change an amount, a key or a bucket. Its output goes to `review/`.
@@ -26,7 +26,7 @@ These gates run in the engine on every close (`controls_and_forecast`), after th
 | Driver staleness | study date older than 180 days at month end | alert |
 | Key drift | $$\Delta(\kappa^{\text{acq}}+\kappa^{\text{mnt}})>+0.03$$ quarter on quarter | alert |
 
-There is no mode that releases figures with a failed reconciliation. An alert does not stop the run: it marks the month
+Figures with a failed reconciliation cannot be released. An alert does not stop the run: it marks the month
 `needs_review` and goes to the controller. [Appendix B](controls_and_audit.md) gives the full matrix, C1 to C11, with
 the evidence for each control.
 

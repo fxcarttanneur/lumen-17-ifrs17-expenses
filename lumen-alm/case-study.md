@@ -2,7 +2,7 @@
 
 > Written by `scripts/build_docs.py` from runs on synthetic data. Do not edit by hand.
 
-The liabilities come from runs of Lumen-CSM, Lumen-AoM, Lumen-PAA and Lumen-RI. Assets, hedges and solvency figures are made up. The books were built for different insurers, so the group total is an illustration.
+The liabilities come from runs of Lumen-CSM, Lumen-AoM, Lumen-PAA and Lumen-RI. Assets, hedges and solvency figures, target capital included, are made up. The books were built for different insurers, so the group total is an illustration.
 
 ## The year
 
@@ -12,9 +12,9 @@ The liabilities come from runs of Lumen-CSM, Lumen-AoM, Lumen-PAA and Lumen-RI. 
 | Net financial result in OCI | 1.90 | -8.85 | -1.97 | -2.29 |
 | Economic result | 11.31 | 7.51 | 2.18 | -9.71 |
 | Accounting mismatch in P&L | -6.70 | +4.85 | +1.47 | +8.05 |
-| SST ratio, supplied | 170% | 171% | 190% | 184% |
+| SST ratio, from supplied capital and target capital | 170% | 171% | 189% | 183% |
 
-Q2 is the quarter to look at. Rates fell by 40 basis points and bonds were sold at a gain, so P&L looks strong while the economic result is lower.
+Q2 is the most interesting quarter. Rates fell by 40 basis points and some bonds were sold at a gain, so P&L came out well above the economic result.
 
 ## P&L by driver
 
@@ -76,7 +76,7 @@ Q2 is the quarter to look at. Rates fell by 40 basis points and bonds were sold 
 | Liabilities | +0.02 | +0.97 | +0.02 | +0.07 |
 | **Net** | +0.06 | +0.12 | +0.24 | -0.20 |
 
-The bond sensitivities are measured at the opening, when each bond was a quarter longer. In Q2, when rates moved most, this leaves a visible remainder on both sides. It is shown and not spread over the other drivers.
+The bond sensitivities are measured at the opening, when each bond was a quarter longer. In Q2, when rates moved most, this leaves a visible remainder on both sides. It is shown separately and not spread over the other drivers.
 
 ## Interest rate position
 
@@ -103,23 +103,23 @@ The bond sensitivities are measured at the opening, when each bond was a quarter
 
 | CHF million, end of 2026 | Assets | Hedges | Liabilities | Economic | P&L | OCI | CSM | SST ratio |
 | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Rates +50 bp | -111.15 | -4.02 | +105.48 | -9.69 | -4.71 | +3.84 | -5.69 | 183% |
-| Rates -50 bp | +112.77 | +4.32 | -105.55 | +11.54 | +5.03 | -2.39 | +5.69 | 186% |
-| Rates +100 bp * | -220.69 | -7.73 | +210.89 | -17.52 | -9.11 | +9.14 | -11.38 | 181% |
+| Rates +50 bp | -111.15 | -4.02 | +105.48 | -9.69 | -4.71 | +3.84 | -5.69 | 181% |
+| Rates -50 bp | +112.77 | +4.32 | -105.55 | +11.54 | +5.03 | -2.39 | +5.69 | 185% |
+| Rates +100 bp * | -220.69 | -7.73 | +210.89 | -17.52 | -9.11 | +9.14 | -11.38 | 180% |
 | Rates -100 bp * | +227.17 | +8.95 | -211.18 | +24.93 | +10.38 | -3.33 | +11.38 | 188% |
-| Rates +200 bp * | -434.90 | -14.23 | +421.49 | -27.63 | -16.96 | +24.08 | -22.76 | 180% |
+| Rates +200 bp * | -434.90 | -14.23 | +421.49 | -27.63 | -16.96 | +24.08 | -22.76 | 178% |
 | Rates -200 bp * | +460.81 | +19.12 | -422.65 | +57.28 | +22.02 | -0.85 | +22.76 | 193% |
-| Steeper curve, 50 bp | +70.78 | +0.51 | -62.11 | +9.18 | +1.16 | +1.74 | +3.82 | 186% |
-| Flatter curve, 50 bp | -70.45 | -0.51 | +62.07 | -8.89 | -1.15 | -1.52 | -3.82 | 183% |
-| Credit spreads +75 bp * | -51.28 | +0.00 | +0.00 | -51.28 | +0.00 | -46.53 | +0.00 | 176% |
-| Credit spreads +75 bp, 50% passed on to liabilities * | -51.28 | +0.00 | +25.05 | -26.23 | -0.52 | -20.95 | +0.00 | 180% |
-| Credit spreads +150 bp * | -102.56 | +0.00 | +0.00 | -102.56 | +0.00 | -93.05 | +0.00 | 168% |
-| Credit spreads +150 bp, 50% passed on to liabilities * | -102.56 | +0.00 | +50.06 | -52.50 | -1.04 | -41.95 | +0.00 | 176% |
-| Equities and property -15% | -495.12 | +0.00 | +446.00 | -49.12 | -24.38 | -4.53 | -20.21 | 176% |
-| Equities and property -30% | -990.23 | +0.00 | +891.99 | -98.24 | -48.76 | -9.06 | -40.42 | 169% |
-| 5% of bonds and mortgages to stage 2 | +0.00 | +0.00 | +0.00 | +0.00 | -3.02 | +2.57 | +0.00 | 184% |
+| Steeper curve, 50 bp | +70.78 | +0.51 | -62.11 | +9.18 | +1.16 | +1.74 | +3.82 | 185% |
+| Flatter curve, 50 bp | -70.45 | -0.51 | +62.07 | -8.89 | -1.15 | -1.52 | -3.82 | 182% |
+| Credit spreads +75 bp * | -51.28 | +0.00 | +0.00 | -51.28 | +0.00 | -46.53 | +0.00 | 174% |
+| Credit spreads +75 bp, 50% passed on to liabilities * | -51.28 | +0.00 | +25.05 | -26.23 | -0.52 | -20.95 | +0.00 | 178% |
+| Credit spreads +150 bp * | -102.56 | +0.00 | +0.00 | -102.56 | +0.00 | -93.05 | +0.00 | 165% |
+| Credit spreads +150 bp, 50% passed on to liabilities * | -102.56 | +0.00 | +50.06 | -52.50 | -1.04 | -41.95 | +0.00 | 174% |
+| Equities and property -15% | -495.12 | +0.00 | +446.00 | -49.12 | -24.38 | -4.53 | -20.21 | 174% |
+| Equities and property -30% | -990.23 | +0.00 | +891.99 | -98.24 | -48.76 | -9.06 | -40.42 | 165% |
+| 5% of bonds and mortgages to stage 2 | +0.00 | +0.00 | +0.00 | +0.00 | -3.02 | +2.57 | +0.00 | 183% |
 
-\* Outside the calibrated range of 50 basis points. Immediate effects before tax, except the ratio. Target capital is held constant.
+\* Outside the calibrated range of 50 basis points. Immediate effects before tax. Target capital is an input from the insurer and is held constant.
 
 ## From IFRS equity to solvency capital
 
@@ -130,16 +130,19 @@ The bond sensitivities are measured at the opening, when each bond was a quarter
 | Risk adjustment, replaced by the market value margin | 114.33 | 114.85 | 115.09 | 116.62 |
 | Market value margin | -88.00 | -91.00 | -92.00 | -94.00 |
 | Assets at amortised cost, to fair value | 0.77 | 2.47 | 1.71 | 2.42 |
-| Tax on these differences | -70.59 | -69.38 | -68.31 | -64.56 |
-| Discounting of liabilities, after tax | -31.00 | -34.00 | -34.00 | -36.00 |
-| **Calculated** | 857.18 | 890.06 | 997.41 | 976.19 |
+| Discounting of liabilities | -31.00 | -34.00 | -34.00 | -36.00 |
+| Own deferred taxes, left out of the SST | 35.00 | 35.00 | 35.00 | 35.00 |
+| Planned dividends | -60.00 | -60.00 | -60.00 | -60.00 |
+| **Calculated** | 902.78 | 934.44 | 1,040.71 | 1,015.76 |
 | Not explained | 0.40 | -0.60 | 0.30 | 0.50 |
-| **Risk-bearing capital, supplied** | 857.58 | 889.46 | 997.71 | 976.69 |
-| Target capital | 505.00 | 520.00 | 525.00 | 530.00 |
-| SST ratio | 170% | 171% | 190% | 184% |
+| **Risk-bearing capital, supplied** | 903.18 | 933.84 | 1,041.01 | 1,016.26 |
+| **Target capital, supplied** | 530.00 | 545.00 | 550.00 | 555.00 |
+| SST ratio | 170% | 171% | 189% | 183% |
 | Internal limit | 180% | 180% | 180% | 180% |
 
-Alpina Life EU plans a dividend above its statutory amount in every quarter. The pack raises this as a question and draws no conclusion.
+Risk-bearing capital and target capital are inputs that the insurer supplies. Lumen-ALM does not calculate them. In this demo both are made up, so the ratios show the layout and say nothing about solvency.
+
+Alpina Life EU plans a dividend above its statutory amount in every quarter. The pack flags this for review and draws no conclusion.
 
 ## Group result with Lumen-Pulse
 
@@ -182,4 +185,4 @@ As proposed by the engine, before a person's decision:
 - With assets and liabilities at current value and the CSM left out, the result is 7.51m. The accounting mismatch is +4.85m, and its largest cause is 'Interest rate effects on liabilities booked in OCI' with +23.57m.
 - Interest rates moved the assets by +22.81m and the liabilities by -24.49m in OCI. +3.46m went through P&L.
 - One basis point more on every rate changes economic value by CHF -121,900. The net figure hides a gap of +193,570 at 10 years.
-- The stress with the largest loss is 'Credit spreads +150 bp': -98.98m of economic value and the SST ratio at 155%. The supplied ratio is 171%, below the internal limit of 180%.
+- The stress with the largest loss is 'Credit spreads +150 bp': -98.98m of economic value and the SST ratio at 153%. Target capital is supplied by the insurer and held constant. Before the stress, the ratio is 171%, below the internal limit of 180%.

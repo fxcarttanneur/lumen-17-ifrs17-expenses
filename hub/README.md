@@ -4,7 +4,7 @@ Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Cons
 
 ## The Lumen series
 
-The Lumen series is made of nine companion case studies of IFRS 17 in practice: four for life insurers, three for property and casualty insurers, gross and net of reinsurance, and two for the group. Each is a separate, self-contained project on synthetic data, and none needs another to run on its own data. The welcome page of each module has a "Part of the Lumen series" section that leads to the other eight.
+The Lumen series is nine case studies of IFRS 17 in practice: four for life insurers, three for property and casualty insurers, gross and net of reinsurance, and two for the group. Each one is a separate project on its own synthetic data and runs without the others. The welcome page of each module has a "Part of the Lumen series" section that leads to the other eight.
 
 Lumen-17 and Lumen Suite are free and open source. The other eight modules and Lumen Suite Pro are commercial: the documentation of the modules is public here, and versions already released under the MIT licence keep it.
 
@@ -26,7 +26,7 @@ Lumen-17 and Lumen Suite are free and open source. The other eight modules and L
 
 **Lumen Suite Pro** is commercial. It adds the eight commercial modules to the same command, for one close across life and P\&C and a single close summary for the group.
 
-Neither holds actuarial formulas or data of its own: they call each module's own entry point in turn. Life (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and Property & Casualty (Lumen-PC-Bridge, Lumen-RI, Lumen-PAA) logic stay in separate packages. Lumen-Pulse and Lumen-ALM sit above them and start from stored results of four of them. In `lumen run all`, Lumen-ALM also checks those results against the live runs and takes over the group summary of Lumen-Pulse. Each module still runs on its own.
+Neither edition holds actuarial formulas or data of its own: they call each module's own entry point in turn. The life modules (Lumen-17, Lumen-CSM, Lumen-AoM, Lumen-Life-Bridge) and the Property & Casualty modules (Lumen-PC-Bridge, Lumen-RI, Lumen-PAA) stay in separate packages. Lumen-Pulse and Lumen-ALM sit above them and start from stored results of four of them. In `lumen run all`, Lumen-ALM also checks those results against the live runs and takes over the group summary of Lumen-Pulse. Each module still runs on its own.
 
 | Command                   | Module            | Edition | What it runs                                                                      |
 | ------------------------- | ----------------- | ------- | --------------------------------------------------------------------------------- |
@@ -42,7 +42,9 @@ Neither holds actuarial formulas or data of its own: they call each module's own
 
 `lumen run all --verify` runs every installed module in sequence, applies each module's own control gates and writes one `suite_close_summary.json`. `lumen status` shows which modules are installed, with their versions, and how to get the missing ones.
 
-**What it changes in the close.** For a composite insurer, the figures of the first six modules put the life CFO sign-off at WD7 instead of WD13 (6 working days earlier), cut a quarterly CSM close from 54 to 7 analyst hours, and move the P\&C Combined Ratio walk and the ceded close into one close run, towards a 3-day P\&C close. These are estimates and targets, not measured closes; the run times, measured, are seconds per close. Lumen-PAA closes a quarter in 0.13 s and saves an estimated 4 working days a quarter, part of which overlaps with the P\&C walk. Lumen-Pulse adds an estimate of the group result on WD2; it does not shorten the close itself. Lumen-ALM explains the net financial result in about 0.04 s a quarter; no saving of days is claimed for it. See [Close KPIs](close-kpis.md) for every figure and its source.
+**What it changes in the close.** Take a composite insurer that uses the first six modules. The life CFO sign-off moves to WD7 instead of WD13 (6 working days earlier), and a quarterly CSM close takes 7 analyst hours instead of 54. The P\&C Combined Ratio walk and the ceded close become part of one close run, towards a 3-day P\&C close. These are estimates and targets, since no real close has been measured. The run times are measured, and they are seconds per close.
+
+The other three modules add the following. Lumen-PAA closes a quarter in 0.13 s and saves an estimated 4 working days a quarter, part of which overlaps with the P\&C walk. Lumen-Pulse adds an estimate of the group result on WD2; it does not shorten the close itself. Lumen-ALM explains the net financial result in about 0.04 s a quarter; no saving of days is claimed for it. See [Close KPIs](close-kpis.md) for every figure and its source.
 
 ## Get the modules
 

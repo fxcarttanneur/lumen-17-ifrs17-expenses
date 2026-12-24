@@ -1,8 +1,8 @@
 # What the nine modules change in a composite insurer's close
 
-This page gathers, for an insurer that writes both life and P&C business, the close figures that each Lumen module documents for itself. It adds no new figure: every number below is quoted from the module it names, with a link to the page that derives it.
+This page gathers the close figures that each Lumen module documents for itself, for an insurer that writes both life and P&C business. Every number below is quoted from the module it names, with a link to the page that derives it.
 
-Two kinds of number are kept apart, as in every module:
+The figures are of two kinds, and each module keeps them apart:
 
 * **Measured** figures are run times of the code on the synthetic books, taken by each module's own benchmark.
 * **Estimates** and **targets** describe a typical manual close and what the approach is designed to change. No real close was observed to produce them. Each module keeps its assumptions in one place, so you can replace them with your own figures and re-run.
@@ -23,7 +23,7 @@ Two kinds of number are kept apart, as in every module:
 | PAA eligibility, onerous groups and Combined Ratio walk (IFRS 17.53-59) | 5 working days | 1 working day of review | **about 4 working days** | estimate | [Lumen-PAA, section 6.6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/06-governance-and-skill) |
 | First view of the group IFRS 17 insurance result | WD7, with the final life sign-off above | WD2, as a flash estimate with a band | **an estimate 5 working days before the final figures** | target | [Lumen-Pulse, section 6.7](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse/06-governance-and-skill) |
 
-Read together, for a composite insurer: the life sign-off moves from about WD13 to WD7, and on the P&C side the gross walk and the ceded close, today 3 to 5 and 2 to 3 days of serial work after the figures are final, become part of one close run, towards a 3-day P&C close. The days that remain go to judgement: assumptions, review of the flagged movements, approval of the commentary and sign-off.
+For a composite insurer, the life sign-off moves from about WD13 to WD7. On the P&C side, the gross walk and the ceded close take 3 to 5 and 2 to 3 days of serial work today, after the figures are final. They become part of one close run, towards a 3-day P&C close. The days that remain go to judgement: assumptions, review of the flagged movements, approval of the commentary and sign-off.
 
 ## Machine time (measured)
 
@@ -37,13 +37,13 @@ Read together, for a composite insurer: the life sign-off moves from about WD13 
 | Lumen-RI | Q1 to Q4 close, valuation, bridge and 3,020 control checks | a few seconds | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri/reference/05-close-acceleration-dag) |
 | Lumen-PAA | one quarterly PAA close, 13 groups, Excel included | 0.12 to 0.13 s (year: 0.51 s) | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/06-governance-and-skill) |
 | Lumen-Pulse | one quarterly flash, all what-ifs and Excel included | 0.41 to 0.47 s | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse/06-governance-and-skill) |
-| Lumen-ALM | one quarterly attribution, all stresses and Excel included | 39 to 43 ms, without reading the other modules' outputs | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm/06-governance-and-skill) |
+| Lumen-ALM | one quarterly attribution, all stresses and Excel included | 41 to 45 ms, without reading the other modules' outputs | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm/06-governance-and-skill) |
 
-`lumen run all --verify` runs the nine in sequence. The arithmetic, the reconciliations and the first drafts of commentary take seconds, not days; on a real book, reading the source systems' extracts will dominate. Run times at the scale of a real book have not been measured.
+`lumen run all --verify` runs the nine in sequence. The arithmetic, the reconciliations and the first drafts of commentary take seconds. On a real book, reading the source systems' extracts will take most of the time. Run times at the scale of a real book have not been measured.
 
 ## Control evidence, every close
 
-Every module turns its reconciliation into controls that run on every close, so a break blocks the close instead of being found afterwards: twelve controls in Lumen-CSM, ten in Lumen-AoM (including a tie of the CSM and loss component to Lumen-CSM to the cent), ten in Lumen-Life-Bridge (equity and profit bridges with no balancing item), eight control gates each in Lumen-PC-Bridge and Lumen-RI, eleven controls each in Lumen-PAA and Lumen-Pulse, twelve in Lumen-ALM, and the attribution controls of Lumen-17. Each module's seeded incidents are each stopped by a single control.
+Every module runs its reconciliation as controls on every close, so a break stops the close when it happens. There are twelve controls in Lumen-CSM, ten in Lumen-AoM (including a tie of the CSM and loss component to Lumen-CSM to the cent), ten in Lumen-Life-Bridge (equity and profit bridges with no balancing item), eight control gates each in Lumen-PC-Bridge and Lumen-RI, eleven controls each in Lumen-PAA and Lumen-Pulse, twelve in Lumen-ALM, and the attribution controls of Lumen-17. Each seeded incident in a module is stopped by a single control.
 
 ## Limits
 

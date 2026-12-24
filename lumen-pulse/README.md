@@ -20,7 +20,7 @@ All calculations are plain code that gives the same result for the same inputs. 
 | Prepare your own data | [Appendix A. Data schema](appendix-a-data-schema.md) |
 | See what an auditor can test | [Appendix B. Controls](appendix-b-controls.md) |
 
-## Single source of truth
+## Where the figures come from
 
 The [case study](case-study.md) and the result tables in the other pages are written by `scripts/build_docs.py` from flash closes run on the synthetic data. The tests fail if a page no longer matches the code.
 

@@ -17,7 +17,7 @@ python -m lumen_alm.data_generator --out data/synthetic
 python -m lumen_alm.pipeline --data data/synthetic --year 2026 --out output     # or --quarter 2026Q2
 ```
 
-Each quarter gets a pack in `output/<quarter>/`. Start with `alm_pack.md`.
+The pack for each quarter is written to `output/<quarter>/`. Open `alm_pack.md` first.
 
 | Status | Meaning | Exit code |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Each quarter gets a pack in `output/<quarter>/`. Start with `alm_pack.md`.
 
 ## 3. Connect the other modules
 
-With Lumen Suite Pro, `lumen run all` runs every module and connects Lumen-ALM to them. By hand:
+If you have Lumen Suite Pro, `lumen run all` runs every module and connects Lumen-ALM to them. You can also do it by hand:
 
 ```bash
 python -m lumen_alm.connect --data data/synthetic --suite lumen_runs
@@ -42,7 +42,7 @@ See [chapter 5](05-connected-modules.md).
 python -m lumen_alm.whatif --quarter 2026Q4 --rates -75 --spread 50 --pass-through 0.5 --market -0.10
 ```
 
-Rates and spreads are in basis points. The answer is printed and nothing is written.
+Rates and spreads are in basis points. The answer is printed on screen and no file is written.
 
 ## 5. Decide and approve
 
@@ -53,7 +53,7 @@ python -m lumen_alm.approve --pack output/2026Q2 --data data/synthetic --check
 python -m lumen_alm.approve --pack output/2026Q2 --data data/synthetic
 ```
 
-The approval runs the quarter again and refuses if an input or an output has changed.
+The approval step runs the quarter again and refuses if an input or an output has changed since the review.
 
 ## 6. Use your own data
 
@@ -62,8 +62,8 @@ python -m lumen_alm.templates --quarter 2027Q1 --out my-data --currencies EUR,CH
 python -m lumen_alm.templates --quarter 2027Q1 --out my-data --seal    # after filling them in
 ```
 
-[Appendix A](appendix-a-data-schema.md) describes each file. The seal stores the SHA-256 of every file, so a later change stops the run. Fill in `policy.json` first: [chapter 7](07-make-it-your-own.md) explains each setting, and how to convert your own extracts instead of filling in files by hand.
+Fill in `policy.json` first; [chapter 7](07-make-it-your-own.md) explains each setting and also shows how to convert your own extracts, so that you do not have to fill in the files by hand. [Appendix A](appendix-a-data-schema.md) describes each file. Sealing stores the SHA-256 of every file, so the run stops if one is changed afterwards.
 
 ## 7. Use the AI skill
 
-`python scripts/build_skill.py` writes `dist/ifrs17-alm-attribution.zip`, ready to upload as a skill. It contains the engine, so it needs no other installation.
+`python scripts/build_skill.py` writes `dist/ifrs17-alm-attribution.zip`, ready to upload as a skill. The engine is included, so nothing else has to be installed.

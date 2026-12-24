@@ -6,11 +6,11 @@ The paper is also available as a PDF on Zenodo: [doi:10.5281/zenodo.25573798](ht
 
 ## Summary
 
-A flash close gives the CFO an IFRS 17 result on working day 2, before the actuarial runs are finished. The arithmetic is modest: a provisional position, a few sensitivities and a run rate. The hard part is honesty about what the figure is worth.
+A flash close gives the CFO an IFRS 17 result on working day 2, before the actuarial runs are finished. The calculation is short: a provisional position, a few sensitivities and a run rate. It is harder to say honestly what the figure is worth.
 
-This paper describes an engine for composite insurers that produces the flash with a band, projects the contractual service margin (CSM), answers what-if questions, and then compares itself with the final close. In the synthetic year of this paper the target of 95% was met for the group service result in two of four quarters. The reasons are more useful than a success rate.
+This paper describes an engine for composite insurers that produces the flash with a band, projects the contractual service margin (CSM), answers what-if questions, and then compares itself with the final close. In the synthetic year of this paper the target of 95% was met for the group service result in two of four quarters. The paper looks at why it was missed in the other two.
 
-## 1. Four shortcuts that fail
+## 1. Four shortcuts that give a wrong answer
 
 **"The flash is 95% accurate."** Accuracy is known only after the final close. Before that it is a target. It also depends on the line: an error that is invisible in the liabilities can be larger than the service result.
 
@@ -66,10 +66,10 @@ The target was met in 2 of 4 quarters and the band held in 2 of 4.
 | **Total** | +0.69 | -0.33 | -7.76 | -2.56 |
 <!-- END GENERATED: causes -->
 
-Three observations follow.
+What the year shows:
 
-1. **The market approximation was not the problem.** It caused the smallest errors. Work on finer sensitivities would not have changed the picture.
-2. **Decisions after WD2 were.** The largest error is a reserving decision. A flash can only be as good as the information that reaches it, so the useful measure is organisational: bring the reserving committee forward, or ask it on WD2 what it is considering.
+1. **The market approximation caused the smallest errors.** Work on finer sensitivities would not have changed the picture.
+2. **The largest error is a reserving decision taken after WD2.** A flash can only be as good as the information that reaches it. What would help is a change in the calendar: bring the reserving committee forward, or ask it on WD2 what it is considering.
 3. **The band was too narrow for this year.** It covers claims noise, market approximation and event estimates, and no late decisions. An insurer should set it from its own errors as they accumulate.
 
 ## 4. Looking ahead
@@ -89,9 +89,9 @@ Three observations follow.
 | Replacement ratio with accretion | 110% | 110% | 110% | 111% | 111% |
 <!-- END GENERATED: runway -->
 
-The runway combines the CSM with planned non-life margins and reinsurance costs. It is a plan calculation and says what the plan implies, not what will happen.
+The runway combines the CSM with planned non-life margins and reinsurance costs. It is a plan calculation: it works out what the plan implies and does not forecast what will happen.
 
-What-ifs start from the same flash position. They answer in well under a second, because they use the sensitivities. That has a price for large shifts:
+What-ifs start from the same flash position. They answer in well under a second because they use the sensitivities, which makes them less accurate for large shifts:
 
 <!-- BEGIN GENERATED: extrapolation -->
 | Non-life gross service result, CHF million | -100 bp, shortcut | -100 bp, full run | -200 bp, shortcut | -200 bp, full run |

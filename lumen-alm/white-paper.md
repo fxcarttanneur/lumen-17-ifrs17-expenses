@@ -4,25 +4,25 @@
 
 ## Summary
 
-An insurer's net financial result is investment income less the finance expense on its insurance liabilities. IFRS 9 and IFRS 17 each offer choices about where changes in value are booked. The two sides rarely line up, and the reader of the P&L cannot tell a real gap between assets and liabilities from an accounting one.
+An insurer's net financial result is its investment income less the finance expense on its insurance liabilities. Both IFRS 9 and IFRS 17 leave the insurer some choice about where a change in value is booked, and the choices made on the two sides rarely line up. Someone who reads only the P&L therefore cannot tell whether assets and liabilities have really drifted apart or whether the difference comes from the accounting.
 
-This paper describes an engine that separates the two. It splits the result by driver, compares it with an economic result, and names the causes of the difference. In the synthetic year of this paper, the economic result and the reported P&L differ in every quarter, by up to CHF 8 million, in both directions.
+This paper describes an engine that separates the two effects. It splits the result by driver, sets it against an economic result and explains the difference cause by cause. In the synthetic year used here, reported P&L differs from the economic result in every quarter, by up to about CHF 8 million, sometimes above it and sometimes below.
 
-## 1. Four shortcuts that fail
+## 1. Four common misreadings
 
-**"The duration gap includes the CSM."** Under the general model, the CSM accretes at a locked-in rate and does not react to current rates. Adding it to the liabilities makes them look longer or shorter than they are. The gap has to be measured on the fulfilment cash flows.
+**Including the CSM in the duration gap.** Under the general model the CSM accretes interest at a locked-in rate, so it does not react when current rates move. If it is added to the liabilities, they look longer or shorter than they are. The gap should be measured on the fulfilment cash flows.
 
-**"The total gap is small, so the book is matched."** Offsetting positions at different maturities add up to little. A change in the shape of the curve brings them out.
+**Taking a small total gap for a matched book.** A long position at one maturity and a short one at another can cancel out in the total and still cost money as soon as the curve changes shape.
 
-**"Wider spreads mean higher credit losses."** A wider spread lowers fair value at once. Expected credit losses follow credit risk and stages. One can move without the other, and they are booked in different places.
+**Reading wider spreads as higher credit losses.** A wider spread lowers fair value immediately, whereas expected credit losses depend on credit risk and on the stage of the asset. Either can move without the other, and they are booked in different places.
 
-**"The sale of bonds improved the result."** For bonds at fair value through OCI, a sale moves an existing gain from OCI to P&L. Nothing is earned.
+**Crediting a bond sale with an improved result.** When a bond at fair value through OCI is sold, a gain that already existed moves from OCI to P&L. The insurer is no better off than it was the day before.
 
 ## 2. The method
 
-Each holding, hedge and group of contracts gets seven drivers: carry, interest rates, credit, markets, exchange rates, realised gains, and whatever remains unexplained. Every driver has a P&L part and an OCI part. The parts add up to the booked result to the cent.
+The result of each holding, hedge and group of contracts is split into seven drivers: carry, interest rates, credit, markets, exchange rates, realised gains, and an unexplained remainder. Each driver has a P&L part and an OCI part, and together they add up to the booked result to the cent.
 
-The economic result takes every asset at its full fair value return and deducts the finance effect on the fulfilment cash flows. The difference to the P&L has five possible causes, listed below.
+For the economic result, every asset counts with its full fair value return, and the finance effect on the fulfilment cash flows is deducted. It can differ from P&L for five reasons, which the first table in section 3 lists.
 
 Sensitivities come from full runs of the source models for non-life business and reinsurance, and from duration assumptions for life business. [Chapter 2](02-attribution.md) has the details.
 
@@ -40,7 +40,7 @@ Sensitivities come from full runs of the source models for non-life business and
 | **Booked in P&L** | 4.62 | 12.35 | 3.65 | -1.66 |
 <!-- END GENERATED: mismatch -->
 
-Q2 is the instructive quarter. The 40 basis point fall in rates raised the value of bonds and liabilities alike, mostly in OCI. The swap that lengthens the assets is booked in P&L, and so is the gain on the bonds sold.
+Q2 shows the problem best. Rates fell by 40 basis points, which raised the value of both bonds and liabilities, and most of that went to OCI. The swap used to lengthen the assets, however, is booked in P&L, as is the gain on the bonds that were sold.
 
 <!-- BEGIN GENERATED: q2 -->
 | CHF million, 2026Q2 | Investments P&L | Investments OCI | Hedges P&L | Insurance finance P&L | Insurance finance OCI | Net P&L | Net OCI |
@@ -55,7 +55,7 @@ Q2 is the instructive quarter. The 40 basis point fall in rates raised the value
 | **Booked** | 124.19 | 21.62 | 3.07 | -114.90 | -30.47 | 12.35 | -8.85 |
 <!-- END GENERATED: q2 -->
 
-Of the CHF 12.35 million in P&L, CHF 2.70 million came from the sale and CHF 3.37 million from the swap. The loss that the swap was meant to offset is in OCI. Hedge accounting could reduce this mismatch. This version does not model it.
+Of the CHF 12.35 million in P&L, CHF 2.70 million came from the sale and CHF 3.37 million from the swap, while the loss that the swap was meant to offset sits in OCI. Hedge accounting could reduce this mismatch, but this version does not model it.
 
 ## 4. The gap
 
@@ -74,11 +74,11 @@ Of the CHF 12.35 million in P&L, CHF 2.70 million came from the sale and CHF 3.3
 | Group, net | -12 | -72 | -166 | 205 | -54 | 0 | -99 |
 <!-- END GENERATED: ladder -->
 
-Life business is almost neutral to a parallel shift and exposed to the shape of the curve. A single duration figure would have hidden this.
+The life business hardly reacts to a parallel shift, but it is exposed to a change in the shape of the curve. A single duration figure would not have shown that.
 
-## 5. One economy
+## 5. One set of interest rates
 
-The gap can be measured only if both sides see the same interest rates. The modules of this series were built one after the other and use three different rate paths for 2026. The same can happen in a real group, where life, non-life and investment teams take their curves from different systems.
+Measuring a gap only makes sense if assets and liabilities are valued on the same interest rates. The modules of this series were built one after the other, and between them they use three different rate paths for 2026. A real group can run into the same problem when its life, non-life and investment teams take their curves from different systems.
 
 <!-- BEGIN GENERATED: paths -->
 | Change of the CHF curve, basis points | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 | Year |
@@ -89,24 +89,24 @@ The gap can be measured only if both sides see the same interest rates. The modu
 | **Common path in Lumen-ALM** | +5 | -40 | +5 | -10 | -40 |
 <!-- END GENERATED: paths -->
 
-The engine refuses to run if the modules report different curves. For the demonstration, the non-life and reinsurance modules were run again on one path.
+If the modules report different curves, the engine refuses to run. For this demonstration, the non-life and reinsurance modules were run again on the path used for life business.
 
 ## 6. Solvency
 
-The engine explains the way from IFRS equity to the risk-bearing capital supplied by the insurer, and shows what it cannot explain. It compares the ratio with the insurer's own limit, and planned dividends with the statutory amounts. These are questions for a person. The engine does not say whether a dividend can be paid.
+The insurer supplies both its risk-bearing capital and its target capital from its own solvency calculation. The engine reconciles IFRS equity to the risk-bearing capital and shows any amount it cannot explain. It does not calculate or check target capital. Under the Swiss Solvency Test, the insurer's own taxes stay outside the balance sheet and planned dividends are deducted. The engine also compares the ratio with the insurer's own limit, and planned dividends with the distributable amounts from the statutory accounts. It raises these points for someone to look at and does not say whether a dividend can be paid.
 
 ## 7. Responsibility
 
-The commentary is written by rules, and every number in it is checked against the calculated figures. An AI assistant can run the engine, explain the output and record decisions. It does not calculate and it does not decide. A named person approves the pack.
+The draft commentary is generated by fixed rules, and every number in it is checked against the calculated figures. An AI assistant can run the engine, explain the output and record the decisions people make, but the calculations stay in the engine and the decisions stay with the reviewer. A named person approves the pack.
 
 ## 8. Limits
 
-* All data is synthetic. The liabilities come from books built for different insurers; assets, hedges and solvency figures are made up. The year shows how the method works and says nothing about a real insurer.
+* All data is synthetic. The liabilities come from books built for different insurers; assets, hedges and solvency figures are made up. The year illustrates the method and says nothing about any real insurer.
 * Life key rates rest on one duration for each portfolio, without a second-order term.
-* The effect of rates on guarantees in participating contracts is not in the stresses.
-* No hedge accounting, no options, no tax on the financial result. Solvency capital is supplied, not calculated.
+* The stresses leave out the effect of rates on guarantees in participating contracts.
+* Hedge accounting, options and tax on the financial result are not modelled, and the insurer has to supply its risk-bearing capital and target capital.
 * The group result adds a flash estimate that uses the original rate paths of the non-life modules.
-* Some application paragraphs of IFRS 9 and IFRS 17 could not be read in the source for this version. [Appendix C](appendix-c-references.md) lists them.
-* No saving of working time is claimed, because none was observed.
+* The IFRS paragraphs were read in the EU text and, for the application guidance, in the Australian text, which has the same paragraph numbers. The Swiss ordinance was read as in force on 26 February 2026.
+* No saving of working time was measured, and none is claimed.
 
 This paper is not accounting, actuarial, investment or audit advice.

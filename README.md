@@ -5,10 +5,9 @@
 [![Tests](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml/badge.svg)](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/actions/workflows/tests.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Lumen-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
-expenses into IFRS 17 buckets, allocates grey-area overheads, runs audit controls
-and forecasts unit costs. It replaces the monthly Excel mapping workbook with a
-reproducible, testable process.
+Lumen-17 is an open-source Python pipeline that sorts a life insurer's general-ledger expenses into IFRS 17 buckets,
+allocates the grey-area overheads, runs audit controls and forecasts unit costs. It takes the place of the Excel
+mapping workbook that is rebuilt every month, and its results can be reproduced and tested.
 
 Under IFRS 17 (B65-B66), costs **directly attributable** to fulfilling insurance
 contracts enter the fulfilment cash flows and flow through the Contractual Service
@@ -41,9 +40,9 @@ judgement, error and audit questions sit.
 
 ## Design principle
 
-Deterministic, auditable maths (allocation, reconciliation, variance analysis) is kept
-strictly apart from the AI agent, which only *proposes* classifications for exceptions
-and drafts commentary. A human approves every reclassification before the close is locked.
+The allocation, the reconciliation and the variance analysis are deterministic code, kept strictly apart from the AI
+agent. The agent *proposes* classifications for exceptions and drafts commentary, and a person approves every
+reclassification before the close is locked.
 
 ## Quick start
 

@@ -8,7 +8,7 @@
 | AI skill | run the engine, explain results, help map data, record decisions a person has given | calculate or adjust a figure, decide, or supply an approver's name |
 | Named person | enter events, approve, reword or reject each flagged item, approve the flash | approve with an open item or after a file has changed |
 
-The commentary is written by rules, not by a language model. A control checks that every number in it exists in the calculated figures. It names a cause only when the inputs contain one, and otherwise asks for confirmation from the business.
+Rules write the commentary, with no language model involved. A control checks that every number in it exists in the calculated figures. It names a cause only when the inputs contain one, and otherwise asks for confirmation from the business.
 
 ## 6.2 What is flagged
 

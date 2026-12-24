@@ -16,11 +16,11 @@
 | ALM-11 | no negative CSM; IFRS equity agrees with the balance sheet of the package | pack blocked |
 | ALM-12 | every number in the commentary is in the calculated figures | pack blocked |
 
-A refused run writes `integrity_exceptions.json`, the ALM Data Integrity Exception Log, and no figures. A control that needs a file left out in `policy.json` is not made, and the pack says so. A missing tenor is named and never interpolated. A missing sensitivity is never replaced by a proxy.
+A refused run writes `integrity_exceptions.json`, the ALM Data Integrity Exception Log, and no figures. If `policy.json` leaves out a file that a control needs, the control is skipped and the pack says so. The engine reports a missing tenor or sensitivity and never interpolates or replaces it.
 
 ## B.1 What the controls do not prove
 
-They prove that the pack is complete and consistent with its inputs. They do not prove that a sensitivity, a duration or a solvency figure is right.
+The controls show that the pack is complete and consistent with its inputs. They cannot show that a sensitivity, a duration or a solvency figure is correct.
 
 ## B.2 Seeded incidents
 

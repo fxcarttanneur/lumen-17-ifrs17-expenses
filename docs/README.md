@@ -1,10 +1,10 @@
 # Welcome to Lumen-17
 
-Lumen-17 is an open-source Python pipeline that sorts a life insurer's general-ledger
-expenses into IFRS 17 buckets, allocates grey-area overheads, runs audit controls and
-forecasts unit costs. It replaces the monthly Excel mapping workbook with a reproducible,
-testable process, and pairs it with an AI review agent that only proposes: a named
-controller approves every reclassification before the month is locked.
+Lumen-17 is an open-source Python pipeline that sorts a life insurer's general-ledger expenses into IFRS 17 buckets,
+allocates the grey-area overheads, runs audit controls and forecasts unit costs. It takes the place of the Excel
+mapping workbook that is rebuilt every month, and its results can be reproduced and tested. An AI review agent
+proposes how to classify unclear postings, and a named controller approves every reclassification before the month is
+locked.
 
 Under IFRS 17 (B65-B66), costs **directly attributable** to fulfilling insurance contracts
 enter the fulfilment cash flows and flow through the Contractual Service Margin;
@@ -29,15 +29,16 @@ audit questions sit.
 | See the Q1-Q4 2026 results on the synthetic insurer | [Case study results](case_study/RESULTS.md) |
 | Read the full argument, with literature and limits | [White paper](paper/lumen17_white_paper.md) |
 
-## Single source of truth
+## Where the figures come from
 
-The case study figures come from code, not from a spreadsheet. The
-[case study results](case_study/RESULTS.md), their CSV files and charts are written by
-[`case_study/run_case_study.py`](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/case_study/run_case_study.py), which runs the twelve monthly closes on the committed
-synthetic data. Do not edit them by hand. `tests/test_case_study.py` fails CI if a fresh run no longer gives the
-committed figures, or if the results quoted in [chapter 1](01-executive-summary.md), or in section 6, the abstract and the conclusion of
-the [white paper](paper/lumen17_white_paper.md), differ from them. The charts are not compared. To refresh the results after
-you change the code or the assumptions, then correct any quoted figure the test lists:
+The case study figures come from code. The [case study results](case_study/RESULTS.md), their CSV files and charts are
+written by
+[`case_study/run_case_study.py`](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/case_study/run_case_study.py),
+which runs the twelve monthly closes on the committed synthetic data. Do not edit them by hand.
+`tests/test_case_study.py` fails CI if a fresh run no longer gives the committed figures. It also fails if the results
+quoted in [chapter 1](01-executive-summary.md), or in section 6, the abstract and the conclusion of the
+[white paper](paper/lumen17_white_paper.md), differ from them. The charts are not compared. To refresh the results
+after you change the code or the assumptions, then correct any quoted figure the test lists:
 
 ```bash
 pip install -e . matplotlib

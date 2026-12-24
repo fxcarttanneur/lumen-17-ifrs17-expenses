@@ -18,7 +18,7 @@ A refused run writes `readiness_exceptions.json`, the Pre-Close Readiness Except
 
 ## B.1 What the controls do not prove
 
-They prove that the flash is complete and consistent with its inputs. They do not prove that it is right. A run rate can be a poor guide to the last five days, and a decision after WD2 is invisible. Only the comparison with the final close shows that.
+The controls show that the flash is complete and consistent with its inputs. They cannot show that it is right. A run rate can be a poor guide to the last five days, and a decision after WD2 is invisible. Only the comparison with the final close shows that.
 
 ## B.2 Seeded incidents
 
