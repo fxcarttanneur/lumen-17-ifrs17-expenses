@@ -37,6 +37,12 @@ In Claude Code:
 In the Claude app: Customize, Plugins, Add, Add marketplace, then `fxcarttanneur/lumen-17-ifrs17-expenses`.
 Code execution must be turned on.
 
+With the [skills](https://www.skills.sh) command line, for Claude Code, Cursor, Codex and other agents:
+
+```text
+npx skills add fxcarttanneur/lumen-17-ifrs17-expenses
+```
+
 ## Try it
 
 - "Run the January 2026 IFRS 17 expense close and explain the exceptions."
@@ -63,6 +69,19 @@ The plugin collects no data and sends none to its author or to any other service
 - **"input data differ":** an input file changed after the close. Close and review the month again in a new work folder.
 
 For anything else, [open an issue](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues).
+
+## The rest of the Lumen series
+
+Lumen-17 is free and works on its own. Separate commercial modules cover the next steps of a life insurer's close:
+
+| Module | Question it answers |
+|---|---|
+| [Lumen-CSM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm) | does the CSM roll-forward tie out to the subledger, to the cent? |
+| [Lumen-AoM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | why did the BEL, risk adjustment and CSM move over the quarter? |
+| [Lumen-Life-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge) | why do IFRS 17 equity and profit differ from the Swiss statutory ones? |
+
+The [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/) is public and lists the other modules, for property and casualty, reinsurance and group
+reporting. For access and terms, write to [lumenactuarial@ik.me](mailto:lumenactuarial@ik.me).
 
 ## Licence
 
