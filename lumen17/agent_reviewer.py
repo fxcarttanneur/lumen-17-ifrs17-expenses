@@ -167,8 +167,8 @@ def _amount(x) -> str:
 
 
 def build_facts(pack: Path) -> dict:
-    man = json.loads((pack / "run_manifest.json").read_text())
-    controls = json.loads((pack / "controls.json").read_text())
+    man = json.loads((pack / "run_manifest.json").read_text(encoding="utf-8"))
+    controls = json.loads((pack / "controls.json").read_text(encoding="utf-8"))
     var = pd.read_csv(pack / "variance.csv", dtype=str)
     fc = pd.read_csv(pack / "forecast.csv", dtype=str)
     return {
@@ -239,7 +239,7 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
 def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Path | None = None, client=None) -> dict:
     C.configure_from(data_dir)
     gl = pd.read_csv(data_dir / "gl_trial_balance.csv", dtype=str, keep_default_na=False)
-    exceptions = json.loads((pack / "exceptions.json").read_text())
+    exceptions = json.loads((pack / "exceptions.json").read_text(encoding="utf-8"))
     register = load_register(register_path or Path("governance/approved_mappings.csv"))
     proposals = [triage_offline(e, gl, register) for e in exceptions]
     facts = build_facts(pack)
@@ -255,12 +255,12 @@ def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Pat
 
     out = pack / "review"
     out.mkdir(exist_ok=True)
-    (out / "proposals.json").write_text(json.dumps([asdict(p) for p in proposals], indent=2) + "\n")
+    (out / "proposals.json").write_text(json.dumps([asdict(p) for p in proposals], indent=2) + "\n", encoding="utf-8", newline="\n")
     decisions = {"month": facts["month"], "approved_by": "", "decisions": {
         p.posting_id: {"decision": "pending", "agent_proposal": p.proposed, "agent_confidence": p.confidence,
                        "agent_recommendation": p.recommend} for p in proposals}}
-    (out / "decisions.json").write_text(json.dumps(decisions, indent=2) + "\n")
-    (out / "REVIEW.md").write_text(render_review(facts, proposals, commentary, used))
+    (out / "decisions.json").write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (out / "REVIEW.md").write_text(render_review(facts, proposals, commentary, used), encoding="utf-8", newline="\n")
     return {"mode": used, "n_proposals": len(proposals),
             "n_reclassify": sum(p.recommend == "reclassify" for p in proposals)}
 

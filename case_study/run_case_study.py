@@ -63,12 +63,12 @@ def annuity(years: int, rate: Decimal) -> Decimal:
 
 def simulated_controller(pack: Path) -> None:
     path = pack / "review" / "decisions.json"
-    d = json.loads(path.read_text())
+    d = json.loads(path.read_text(encoding="utf-8"))
     d["approved_by"] = "Simulated controller (case study)"
     for entry in d["decisions"].values():
         entry["decision"] = entry["agent_proposal"] if entry["agent_recommendation"] == "reclassify" \
             else Bucket.NON_ATTR.value
-    path.write_text(json.dumps(d, indent=2))
+    path.write_text(json.dumps(d, indent=2), encoding="utf-8", newline="\n")
 
 
 def run_cycle(work: Path) -> pd.DataFrame:
@@ -84,7 +84,7 @@ def run_cycle(work: Path) -> pd.DataFrame:
         simulated_controller(work / m)
         locked = lock.lock(work / m, DATA, register)
         t3 = time.perf_counter()
-        controls = json.loads((work / m / "final" / "controls.json").read_text())
+        controls = json.loads((work / m / "final" / "controls.json").read_text(encoding="utf-8"))
         recon = [c for c in controls if c["control"].startswith("reconciliation")]
         rows.append({
             "month": m,

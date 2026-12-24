@@ -35,7 +35,7 @@ def read_decisions(pack: Path) -> tuple[dict[str, str], str]:
     path = pack / "review" / "decisions.json"
     if not path.exists():
         raise LockError(f"{path} not found: run the review agent first")
-    d = json.loads(path.read_text())
+    d = json.loads(path.read_text(encoding="utf-8"))
     approver = str(d.get("approved_by", "")).strip()
     if not approver:
         raise LockError("approved_by is empty: a named controller must approve the close")
@@ -50,7 +50,7 @@ def read_decisions(pack: Path) -> tuple[dict[str, str], str]:
             out[pid] = decision
     proposals_path = pack / "review" / "proposals.json"
     if proposals_path.exists():
-        expected = {q["posting_id"] for q in json.loads(proposals_path.read_text())}
+        expected = {q["posting_id"] for q in json.loads(proposals_path.read_text(encoding="utf-8"))}
         given = set(d.get("decisions", {}))
         problems += [f"{pid} has no decision" for pid in sorted(expected - given)]
         problems += [f"{pid} is not one of this month's exceptions" for pid in sorted(given - expected)]
@@ -64,10 +64,10 @@ def lock(pack: Path, data_dir: Path, register: Path) -> dict:
     if (final / "lock_manifest.json").exists():
         raise LockError(f"{pack.name} is already locked")
     decisions, approver = read_decisions(pack)
-    month = json.loads((pack / "run_manifest.json").read_text())["month"]
+    month = json.loads((pack / "run_manifest.json").read_text(encoding="utf-8"))["month"]
     overrides = {pid: d for pid, d in decisions.items() if d != Bucket.NON_ATTR.value}
 
-    reviewed = json.loads((pack / "run_manifest.json").read_text())
+    reviewed = json.loads((pack / "run_manifest.json").read_text(encoding="utf-8"))
     inputs = load_inputs(data_dir)
     reviewed_files = reviewed.get("input_files_sha256")
     if not reviewed_files:
@@ -83,7 +83,7 @@ def lock(pack: Path, data_dir: Path, register: Path) -> dict:
                         f"(input manifest {manifest['input_manifest_sha256']} vs {reviewed['input_manifest_sha256']})")
     (final / "csm_input.csv").write_bytes((final / "groups_of_contracts.csv").read_bytes())
 
-    proposals = {p["posting_id"]: p for p in json.loads((pack / "review" / "proposals.json").read_text())}
+    proposals = {p["posting_id"]: p for p in json.loads((pack / "review" / "proposals.json").read_text(encoding="utf-8"))}
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     lock_manifest = {
         "month": month,
@@ -97,11 +97,11 @@ def lock(pack: Path, data_dir: Path, register: Path) -> dict:
         "csm_input_sha256": hashlib.sha256((final / "csm_input.csv").read_bytes()).hexdigest(),
         "run_manifest_sha256": hashlib.sha256((final / "run_manifest.json").read_bytes()).hexdigest(),
     }
-    (final / "lock_manifest.json").write_text(json.dumps(lock_manifest, indent=2) + "\n")
+    (final / "lock_manifest.json").write_text(json.dumps(lock_manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     register.parent.mkdir(parents=True, exist_ok=True)
     new_file = not register.exists()
-    with register.open("a", newline="") as f:
+    with register.open("a", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         if new_file:
             w.writerow(["cost_center", "vendor", "description", "decision", "approved_by", "approved_at", "month"])
