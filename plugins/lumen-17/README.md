@@ -76,6 +76,8 @@ The plugin collects no data and sends none to its author or to any other service
 ## Help
 
 - **"Missing package":** run `python -m pip install numpy pandas`, or let Claude do it.
+- **Codex on Windows says Python is missing:** its sandbox does not see a Python from the Microsoft Store. Ask Codex to use
+  the Python that comes with the Codex app, in `.cache\codex-runtimes` in your user folder. It has numpy and pandas.
 - **"Already reviewed or locked":** a reviewed month is protected. Ask Claude to use a new work folder.
 - **"input data differ":** an input file changed after the close. Close and review the month again in a new work folder.
 
