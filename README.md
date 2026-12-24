@@ -32,7 +32,7 @@ judgement, error and audit questions sit.
 > Lumen-CSM takes the attributable expenses of Lumen-17 as an input; a copy of that data is in its repository.
 > Lumen-PC-Bridge uses the same B65/B66 step-down method. No code is shared between the repositories.
 >
-> [Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) is a free command line that runs Lumen-17. Lumen Suite Pro, which is commercial, adds the other modules and runs them all in one close. Lumen-17 and Lumen Suite are open source; the other modules are commercial. For access and terms, write to [lumenactuarial@ik.me](mailto:lumenactuarial@ik.me).
+> [Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) is a free command line that runs Lumen-17. Lumen Suite Pro, which is commercial, adds the other modules and runs them all in one close. Lumen-17 and Lumen Suite are open source; the other modules are commercial. They are adapted to each insurer, so it starts with a conversation: [lumenactuarial@ik.me](mailto:lumenactuarial@ik.me).
 
 > **Status:** working prototype on synthetic data: guardrails, allocation engine, controls,
 > review agent, human sign-off and the monthly GitHub Actions close, with documentation and

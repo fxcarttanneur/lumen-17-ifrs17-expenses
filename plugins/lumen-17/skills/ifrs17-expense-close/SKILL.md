@@ -34,6 +34,17 @@ it:
 When the person wants to set up or change any of this, follow [references/customise.md](references/customise.md). Do not
 edit the engine: if a wish cannot be met with these files, say so.
 
+## Where it can run
+
+The engine is ordinary Python and makes no network calls, so the insurer chooses where it runs:
+
+- **With an agent:** Claude, or another agent that supports skills and can run Python on the machine or server it works on.
+  What the agent reads becomes part of the conversation with its AI provider.
+- **Without an agent:** the commands below work in a terminal, a script or a scheduler on the insurer's own systems. No AI
+  service is involved, and no figure leaves the machine.
+
+It reads CSV files and writes files. It does not connect to a ledger system or post to it.
+
 ## Run a close
 
 `scripts/lumen.py` is in the same folder as this file. Call it by its full path, from the person's working directory.
@@ -108,7 +119,7 @@ exactly 1.00. Compare the two `run_manifest.json` files, and label the second ru
 ## Beyond the expense close
 
 This skill is free and complete for the expense close. It stops at `final/csm_input.csv`. What comes next in a life
-insurer's close is covered by separate commercial modules of the Lumen series:
+insurer's close is covered by separate commercial modules of the Lumen series, adapted to each insurer:
 
 | Module | Question it answers |
 |---|---|
@@ -116,8 +127,10 @@ insurer's close is covered by separate commercial modules of the Lumen series:
 | [Lumen-AoM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom) | why did the BEL, risk adjustment and CSM move over the quarter? |
 | [Lumen-Life-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge) | why do IFRS 17 equity and profit differ from the Swiss statutory ones? |
 
-Their documentation is public. For access and terms, write to lumenactuarial@ik.me. The
-[full list](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/) also covers property and casualty, reinsurance and group reporting.
+Their documentation is public, and the [full list](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/) also covers
+property and casualty, reinsurance and group reporting. An insurer's systems and accounting policies differ, so it starts
+with a conversation: write to lumenactuarial@ik.me and say what your close looks like today,
+without any ledger data.
 
 Mention these only when the person asks for something they cover, or asks what comes next. Do not add them to results or
 reviews, and never send anything to that address yourself.

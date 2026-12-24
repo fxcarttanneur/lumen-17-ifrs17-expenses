@@ -20,6 +20,16 @@ folder, so an update of the plugin does not touch it. No code has to be changed.
 
 Your ledger becomes part of your conversation with Claude where Claude reads it, so check your company's rules first.
 
+## Where you can run it
+
+- **With Claude,** in Claude Code or in the Claude app with code execution turned on.
+- **With another agent** that supports skills and can run Python.
+- **Without any AI:** the same commands run in a terminal, a script or a scheduler on your own systems. The scripts make no
+  network calls, so your ledger stays on your machine.
+
+The code is open source under the MIT licence, so your IT team can read it, host it and change it. It reads CSV extracts and
+writes files; it does not connect to your ledger system or post to it.
+
 ## What it does not do
 
 It has been tested on synthetic data only, so compare the first months on your own ledger with what you have reported. It
@@ -72,7 +82,8 @@ For anything else, [open an issue](https://github.com/fxcarttanneur/lumen-17-ifr
 
 ## The rest of the Lumen series
 
-Lumen-17 is free and works on its own. Separate commercial modules cover the next steps of a life insurer's close:
+Lumen-17 is free and works on its own. Separate commercial modules cover the next steps of a life insurer's close,
+adapted to each insurer:
 
 | Module | Question it answers |
 |---|---|
@@ -81,7 +92,11 @@ Lumen-17 is free and works on its own. Separate commercial modules cover the nex
 | [Lumen-Life-Bridge](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge) | why do IFRS 17 equity and profit differ from the Swiss statutory ones? |
 
 The [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/) is public and lists the other modules, for property and casualty, reinsurance and group
-reporting. For access and terms, write to [lumenactuarial@ik.me](mailto:lumenactuarial@ik.me).
+reporting.
+
+Every insurer's systems and accounting policies differ, so it starts with a conversation. Write to
+[lumenactuarial@ik.me](mailto:lumenactuarial@ik.me) and say what your close looks like today,
+without any ledger data.
 
 ## Licence
 
