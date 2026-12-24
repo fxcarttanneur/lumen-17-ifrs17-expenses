@@ -182,7 +182,15 @@ def build_facts(pack: Path) -> dict:
     }
 
 
-def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode: str) -> str:
+def _without_vendor(p: Proposal) -> str:
+    """The rationale without the vendor's name, which comes from the ledger."""
+    head = f"{p.vendor} is used for"
+    text = f"This vendor is used for{p.rationale[len(head):]}" if p.rationale.startswith(head) else p.rationale
+    return text.replace(f" postings from {p.vendor} in ", " postings from this vendor in ", 1)
+
+
+def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode: str, texts: bool = True) -> str:
+    """``texts=False`` leaves out what others wrote in the ledger: descriptions and vendor names."""
     bt = facts["bucket_totals"]
     lines = [
         f"# IFRS 17 expense close: {facts['month']}",
@@ -219,13 +227,16 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
               "| " + " | ".join(f["forecast_unit_cost"] for f in facts["forecast"]) + " |",
               "", "## Exception proposals", ""]
     if proposals:
-        lines += ["| Posting | Centre | Amount | Description | Vendor | Proposal | Confidence | Recommendation |",
-                  "|---|---|---:|---|---|---|---:|---|"]
+        head, rule = ("Description | Vendor", "---|---") if texts else ("Description", "---")
+        lines += [f"| Posting | Centre | Amount | {head} | Proposal | Confidence | Recommendation |",
+                  f"|---|---|---:|{rule}|---|---:|---|"]
         for p in proposals:
-            lines.append(f"| {p.posting_id} | {p.cost_center} | {Decimal(p.amount):,.2f} | {p.description or '(blank)'} "
-                         f"| {p.vendor} | {p.proposed} | {p.confidence:.0%} | {p.recommend} |")
+            said = (f"{p.description or '(blank)'} | {p.vendor}" if texts
+                    else "unclear" if p.description.strip() else "blank")
+            lines.append(f"| {p.posting_id} | {p.cost_center} | {Decimal(p.amount):,.2f} | {said} "
+                         f"| {p.proposed} | {p.confidence:.0%} | {p.recommend} |")
         lines += ["", "### Rationale", ""]
-        lines += [f"- **{p.posting_id}**: {p.rationale}" for p in proposals]
+        lines += [f"- **{p.posting_id}**: {p.rationale if texts else _without_vendor(p)}" for p in proposals]
     else:
         lines.append("No exceptions this month.")
     lines += ["", "## How to approve", "",
@@ -236,7 +247,9 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
     return "\n".join(lines)
 
 
-def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Path | None = None, client=None) -> dict:
+def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Path | None = None, client=None,
+           split_texts: bool = False) -> dict:
+    """``split_texts`` keeps ledger texts out of REVIEW.md and writes them to REVIEW_WITH_TEXTS.md, for a person to open."""
     C.configure_from(data_dir)
     gl = pd.read_csv(data_dir / "gl_trial_balance.csv", dtype=str, keep_default_na=False)
     exceptions = json.loads((pack / "exceptions.json").read_text(encoding="utf-8"))
@@ -260,7 +273,11 @@ def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Pat
         p.posting_id: {"decision": "pending", "agent_proposal": p.proposed, "agent_confidence": p.confidence,
                        "agent_recommendation": p.recommend} for p in proposals}}
     (out / "decisions.json").write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8", newline="\n")
-    (out / "REVIEW.md").write_text(render_review(facts, proposals, commentary, used), encoding="utf-8", newline="\n")
+    full = render_review(facts, proposals, commentary, used)
+    if split_texts:
+        (out / "REVIEW_WITH_TEXTS.md").write_text(full, encoding="utf-8", newline="\n")
+        full = render_review(facts, proposals, commentary, used, texts=False)
+    (out / "REVIEW.md").write_text(full, encoding="utf-8", newline="\n")
     return {"mode": used, "n_proposals": len(proposals),
             "n_reclassify": sum(p.recommend == "reclassify" for p in proposals)}
 
@@ -272,6 +289,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--register", type=Path, default=Path("governance/approved_mappings.csv"))
     ap.add_argument("--mode", choices=["offline", "llm", "auto"], default="auto",
                     help="auto = llm when its API key is set (see llm_review.py), else offline")
+    ap.add_argument("--split-texts", action="store_true",
+                    help="leave descriptions and vendor names out of REVIEW.md; REVIEW_WITH_TEXTS.md has them")
     args = ap.parse_args(argv)
     mode = args.mode
     if mode == "auto":
@@ -280,7 +299,7 @@ def main(argv: list[str] | None = None) -> None:
             mode = "llm" if has_key() else "offline"
         except ImportError:  # the Claude skill ships without the LLM mode
             mode = "offline"
-    print(json.dumps(review(args.pack, args.data, mode, args.register)))
+    print(json.dumps(review(args.pack, args.data, mode, args.register, split_texts=args.split_texts)))
 
 
 if __name__ == "__main__":

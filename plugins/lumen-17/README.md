@@ -64,7 +64,8 @@ npx skills add fxcarttanneur/lumen-17-ifrs17-expenses
 
 The skill runs the bundled Python scripts where Claude runs code, and writes to a `lumen17-work` folder in the working
 directory. It needs Python 3.11 or later with numpy and pandas; if they are missing, Claude may install them from PyPI.
-The scripts make no network calls and need no API key. What Claude reads from the results is part of your conversation
+The scripts make no network calls and need no API key. Descriptions and vendor names stay out of what Claude reads, unless
+you ask for them; `REVIEW_WITH_TEXTS.md` shows them to you next to each proposal. What Claude reads from the results is part of your conversation
 with Claude.
 
 ## Privacy

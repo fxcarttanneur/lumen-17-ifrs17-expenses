@@ -1,7 +1,7 @@
 {
   "name": "lumen-17",
   "displayName": "Lumen-17",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Run and explain an IFRS 17 expense close on your own ledger or a built-in synthetic life insurer: allocation, controls, variance, review and sign-off.",
   "author": {
     "name": "Francois-Xavier Cart-Tanneur",

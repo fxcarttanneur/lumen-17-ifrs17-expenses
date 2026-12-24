@@ -13,10 +13,11 @@ Paths are relative to the work folder (`lumen17-work` by default). Amounts have 
 | How was a cost centre split? | `output/<month>/bucket_by_cost_center.csv` |
 | Cost by product, cohort and profitability group | `output/<month>/groups_of_contracts.csv` |
 | How the support centres (Facilities and HR in the demo) were spread | `output/<month>/stage1_cascade.csv` |
-| Which postings were unclear? | `output/<month>/exceptions.json` |
+| Which postings were unclear? | `output/<month>/review/REVIEW.md`; `exceptions.json` has their ledger texts, so do not open it |
 | Why did actual differ from expected? | `output/<month>/variance.csv` |
 | Unit-cost outlook | `output/<month>/forecast.csv` |
-| Proposals, confidence and evidence | `output/<month>/review/proposals.json` |
+| Proposals, confidence and reasons | `output/<month>/review/REVIEW.md` |
+| The same with descriptions and vendors, for the person to open | `output/<month>/review/REVIEW_WITH_TEXTS.md` |
 | Decisions and approver | `output/<month>/review/decisions.json` |
 | Figures after sign-off | `output/<month>/final/`, same files plus `csm_input.csv` and `lock_manifest.json` |
 | Decisions kept as precedents | `governance/approved_mappings.csv` |
