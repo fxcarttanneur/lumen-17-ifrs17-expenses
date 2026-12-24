@@ -62,6 +62,6 @@ The band combines three errors, taken as independent:
 | Market approximation | standard deviation, relative to the market effect, for all groups together | 10% |
 | First estimate of an event | standard deviation, relative to the amount | 20% |
 
-The band is the central 90% of a normal distribution. **These values are assumptions, not a track record.** After some quarters an insurer should replace them with its own errors.
+The band is the central 90% of a normal distribution. **These values are assumptions and do not come from a track record.** After some quarters an insurer should replace them with its own errors.
 
 The band leaves out decisions taken after WD2, such as a change of reserves or assumptions. In Q3 that is why the final figure is outside. In Q4 the claims of the last days were outside it. Two misses in four quarters are more than a 90% band should give, but four quarters are too few to judge it.

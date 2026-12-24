@@ -98,12 +98,11 @@ python -m lumen17.agent_reviewer --pack <dir>/<YYYY-MM> --data <dir>
 python -m lumen17.lock --pack <dir>/<YYYY-MM> --data <dir>
 ```
 
-- **Airflow:** one DAG with a `TimeDeltaSensor`-free daily schedule on days 1-7 and a
-  `ShortCircuitOperator` calling `calendar_utils.nth_working_day`; `BashOperator` tasks for
-  close and review; an `ExternalTaskSensor` or a deferrable sensor on `decisions.json`
-  before the lock task.
-- **Dagster:** assets `audit_pack` -> `review` -> `locked_close`, a schedule with the
-  same guard, and an asset check that wraps `lock --check`.
+- **Airflow:** one DAG on a daily schedule for days 1-7 (no `TimeDeltaSensor` needed) and a `ShortCircuitOperator`
+  calling `calendar_utils.nth_working_day`; `BashOperator` tasks for close and review; an `ExternalTaskSensor` or a
+  deferrable sensor on `decisions.json` before the lock task.
+- **Dagster:** assets `audit_pack` -> `review` -> `locked_close`, a schedule with the same guard, and an asset check
+  that wraps `lock --check`.
 
 ## 5.7 Measuring the manual baseline
 
