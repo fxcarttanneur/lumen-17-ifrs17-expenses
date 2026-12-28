@@ -62,7 +62,9 @@ PROPOSAL_SCHEMA = {
 }
 
 
-def _llm_request(client, payload: dict) -> dict:
+def _llm_request(client, payload: dict, run: dict) -> dict:
+    """``run`` receives the model asked for and the one that answered: a fallback can make them differ."""
+    run["model_requested"] = MODEL
     response = client.beta.messages.create(
         model=MODEL,
         max_tokens=16000,
@@ -72,13 +74,15 @@ def _llm_request(client, payload: dict) -> dict:
         system=_system(),
         messages=[{"role": "user", "content": json.dumps(payload, indent=1)}],
     )
+    run["model"] = getattr(response, "model", None) or "not reported"
     if response.stop_reason in ("refusal", "max_tokens"):
         raise RuntimeError(f"LLM stopped with {response.stop_reason}")
     text = next(b.text for b in response.content if b.type == "text")
     return json.loads(text)
 
 
-def triage_llm(exceptions: list[dict], offline: list[Proposal], facts: dict, client=None) -> tuple[list[Proposal], str]:
+def triage_llm(exceptions: list[dict], offline: list[Proposal], facts: dict, client=None,
+               run: dict | None = None) -> tuple[list[Proposal], str]:
     """Ask the LLM for proposals and commentary; validate; fall back per item to offline."""
     if client is None:
         import anthropic  # optional dependency (the ``agent`` extra)
@@ -92,7 +96,7 @@ def triage_llm(exceptions: list[dict], offline: list[Proposal], facts: dict, cli
                                            "rationale": o.rationale, "examples": o.evidence}}
                      for e, o in zip(exceptions, offline)],
     }
-    answer = _llm_request(client, payload)
+    answer = _llm_request(client, payload, {} if run is None else run)
     by_id = {p["posting_id"]: p for p in answer.get("proposals", []) if isinstance(p, dict)}
     out = []
     for o in offline:
