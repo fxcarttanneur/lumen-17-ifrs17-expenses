@@ -84,12 +84,15 @@ def lock(pack: Path, data_dir: Path, register: Path) -> dict:
     (final / "csm_input.csv").write_bytes((final / "groups_of_contracts.csv").read_bytes())
 
     proposals = {p["posting_id"]: p for p in json.loads((pack / "review" / "proposals.json").read_text(encoding="utf-8"))}
+    run_path = pack / "review" / "agent_run.json"
+    agent_run = json.loads(run_path.read_text(encoding="utf-8")) if run_path.exists() else {"mode": "not recorded"}
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     lock_manifest = {
         "month": month,
         "locked_at": now,
         "approved_by": approver,
         "decisions": decisions,
+        "review_agent": agent_run,
         "agent_agreement": sum(proposals[p]["proposed"] == d for p, d in decisions.items() if p in proposals),
         "reclassified": len(overrides),
         "bucket_totals": manifest["bucket_totals"],

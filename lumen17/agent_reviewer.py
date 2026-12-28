@@ -4,6 +4,7 @@ The agent reads a closed month's Audit Pack and writes a ``review/`` folder:
 
     proposals.json   one proposal per exception: bucket, confidence, rationale, evidence
     decisions.json   the controller's form: every decision starts as "pending"
+    agent_run.json   how the proposals were made: the mode and, in llm mode, the model that answered
     REVIEW.md        executive summary, alerts, variance tables and the proposals
 
 It never changes the books. The deterministic engine stays the only thing that
@@ -256,11 +257,11 @@ def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Pat
     register = load_register(register_path or Path("governance/approved_mappings.csv"))
     proposals = [triage_offline(e, gl, register) for e in exceptions]
     facts = build_facts(pack)
-    commentary, used = "", "offline"
+    commentary, used, run = "", "offline", {}
     if mode == "llm":
         try:
             from .llm_review import triage_llm
-            proposals, commentary = triage_llm(exceptions, proposals, facts, client)
+            proposals, commentary = triage_llm(exceptions, proposals, facts, client, run)
             n_llm = sum(p.source == "llm" for p in proposals)
             used = f"llm ({n_llm} of {len(proposals)} proposals)" if proposals else "llm"
         except Exception as err:  # network, auth, refusal, malformed JSON: stay offline
@@ -273,10 +274,12 @@ def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Pat
         p.posting_id: {"decision": "pending", "agent_proposal": p.proposed, "agent_confidence": p.confidence,
                        "agent_recommendation": p.recommend} for p in proposals}}
     (out / "decisions.json").write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8", newline="\n")
-    full = render_review(facts, proposals, commentary, used)
+    (out / "agent_run.json").write_text(json.dumps({"mode": used, **run}, indent=2) + "\n", encoding="utf-8", newline="\n")
+    shown = used + (f", model {run['model']}" if "model" in run else "")
+    full = render_review(facts, proposals, commentary, shown)
     if split_texts:
         (out / "REVIEW_WITH_TEXTS.md").write_text(full, encoding="utf-8", newline="\n")
-        full = render_review(facts, proposals, commentary, used, texts=False)
+        full = render_review(facts, proposals, commentary, shown, texts=False)
     (out / "REVIEW.md").write_text(full, encoding="utf-8", newline="\n")
     return {"mode": used, "n_proposals": len(proposals),
             "n_reclassify": sum(p.recommend == "reclassify" for p in proposals)}

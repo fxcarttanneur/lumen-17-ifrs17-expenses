@@ -87,7 +87,8 @@ def test_register_precedent_on_vague_text_is_evidence_only(data_dir):
 class StubClient:
     def __init__(self, payload):
         text = json.dumps(payload)
-        msg = SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text=text)])
+        msg = SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text=text)],
+                              model="model-that-answered")
         self.beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg))
 
 
@@ -110,6 +111,28 @@ def test_llm_failure_falls_back_to_offline(pack, data_dir, tmp_path):
         beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: (_ for _ in ()).throw(RuntimeError("x"))))
     res = ag.review(pack, data_dir, "llm", tmp_path / "r.csv", client=Broken())
     assert res["mode"].startswith("offline (LLM unavailable")
+
+
+def test_the_model_that_answered_is_recorded_up_to_the_lock(pack, data_dir, tmp_path):
+    from lumen17 import llm_review
+    reg = tmp_path / "r.csv"
+    ag.review(pack, data_dir, "llm", reg, client=StubClient({"proposals": [], "commentary": ""}))
+    run = json.loads((pack / "review" / "agent_run.json").read_text())
+    assert (run["model"], run["model_requested"]) == ("model-that-answered", llm_review.MODEL)
+    assert "model model-that-answered mode" in (pack / "review" / "REVIEW.md").read_text()
+
+    path = pack / "review" / "decisions.json"
+    d = json.loads(path.read_text())
+    d["approved_by"] = "Test Controller"
+    for e in d["decisions"].values():
+        e["decision"] = "non_attributable"
+    path.write_text(json.dumps(d))
+    assert lk.lock(pack, data_dir, reg)["review_agent"] == run
+
+
+def test_offline_review_records_that_no_model_was_used(pack, data_dir, tmp_path):
+    ag.review(pack, data_dir, "offline", tmp_path / "r.csv")
+    assert json.loads((pack / "review" / "agent_run.json").read_text()) == {"mode": "offline"}
 
 
 def test_grounding_check():
