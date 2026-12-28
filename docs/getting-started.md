@@ -61,7 +61,7 @@ The agent writes `output/2026-07/review/`: `REVIEW.md` (summary, alerts, varianc
 proposals), `proposals.json` and `decisions.json`. It never changes the books: every
 decision starts as `pending`. Without an API key it uses transparent offline rules; with
 `LUMEN17_LLM_API_KEY` set it asks the language model, and falls back to the offline rules for any invalid
-answer.
+answer. `"no_ai": true` in `policy.json` rules that out ([6.7](06-ai-governance-controls.md)).
 
 ### 4. Approve and lock
 

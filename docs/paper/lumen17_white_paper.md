@@ -154,7 +154,7 @@ In its default offline mode, the agent costs nothing to run, gives the same prop
 
 Only proposals at or above 0.70 confidence are marked for reclassification.
 
-With an API key, a large language model receives the same evidence and returns proposals in a fixed JSON schema, with a short commentary for the CFO and Chief Actuary. Three guards apply. Each proposal is validated, and an invalid or missing one falls back to the offline proposal for that posting. Any commentary that quotes a figure of four or more digits not found in the Audit Pack is discarded. Any API failure leaves the whole review in offline mode.
+With an API key, a large language model receives the same evidence and returns proposals in a fixed JSON schema, with a short commentary for the CFO and Chief Actuary. Three guards apply. Each proposal is validated, and an invalid or missing one falls back to the offline proposal for that posting. The model cannot type a figure: it names one by its key and code inserts it, and a text with a digit or a spelled-out number of its own is refused. Any API failure leaves the whole review in offline mode.
 
 ### 5.3 Human review as a structural control
 

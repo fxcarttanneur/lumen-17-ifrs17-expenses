@@ -31,6 +31,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import strict
 from . import __version__
 from .allocator import keys_as_shares, keys_for_month, plan_keys
 from .config import Bucket
@@ -109,6 +110,7 @@ def close_month(data_dir: Path, month: str, out_dir: Path, inputs=None,
         "month": month,
         "status": "needs_review" if (alerts or result.exceptions) else "clean",
         "engine_version": __version__,
+        **strict.record(data_dir),
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "gl_total": str(result.gl_total),
         "bucket_totals": totals,
@@ -133,6 +135,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--month", help="YYYY-MM")
     g.add_argument("--year", type=int)
     args = ap.parse_args(argv)
+    strict.refuse_assistant(args.data)
 
     months = [args.month] if args.month else [f"{args.year}-{m:02d}" for m in range(1, 13)]
     try:

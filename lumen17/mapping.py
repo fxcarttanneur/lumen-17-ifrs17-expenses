@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import strict
 from .config import CENT
 from .setup_file import TEXT as A_TEXT
 from .setup_file import SetupError, check
@@ -158,6 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--extracts", type=Path, required=True, help="folder with the insurer's own files")
     ap.add_argument("--period", default="", help="replaces {period} in the file names of mapping.json")
     a = ap.parse_args(argv)
+    strict.refuse_assistant(a.data)
     try:
         done = run(a.data, a.extracts, a.period)
     except (OSError, ValueError, LookupError) as e:  # ValueError covers SetupError, bad JSON and bad encodings

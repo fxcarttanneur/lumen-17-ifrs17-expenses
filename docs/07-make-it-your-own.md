@@ -45,6 +45,7 @@ You can have as many of each as you need, or no support centre at all.
 | `unclear_postings` | the words that tell you nothing: whole descriptions such as "Misc", and the words that start a credit note or a bare invoice number. Add the ones in your own language |
 | `review` (optional) | rules for the review agent, see 7.5 |
 | `holidays` (optional) | dates such as `"2027-01-01"`, for `python -m lumen17.calendar_utils --nth-working-day 3 --data my-data` |
+| `no_ai` (optional) | `true` for strict mode: no AI takes part in the close, see [6.7](06-ai-governance-controls.md) |
 
 Cohorts are free text, so quarterly cohorts such as `2027Q1` work too. Misspell a setting and the run stops with the list of settings it knows. A key that starts with an underscore is a note to yourself and is skipped.
 

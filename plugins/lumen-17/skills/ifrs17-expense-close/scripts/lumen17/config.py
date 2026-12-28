@@ -147,7 +147,7 @@ def policy_problems(policy: dict) -> list[str]:
     bad = F.check(policy, {"entity": F.TEXT, "currency": F.CURRENCY, "support_order": codes, "products": named,
                            "profitability_groups": codes, "key_max_age_days": age, "key_drift_limit": F.SHARE,
                            "expense_inflation": rate, "unclear_postings": group},
-                  {"review": group, "holidays": days})
+                  {"review": group, "holidays": days, "no_ai": F.FLAG})
     if bad:
         return bad
     if not policy["profitability_groups"]:

@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "lumen17"
 TARGET = ROOT / "plugins/lumen-17/skills/ifrs17-expense-close/scripts/lumen17"
-LEFT_OUT = ("llm_review.py",)  # needs an API key; the skill's review is always offline
+LEFT_OUT = ("llm_review.py", "placeholders.py", "number_words.py")  # the LLM mode; the skill's review is always offline
 
 if __name__ == "__main__":
     shutil.rmtree(TARGET, ignore_errors=True)
