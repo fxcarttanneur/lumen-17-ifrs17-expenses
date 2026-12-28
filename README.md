@@ -88,6 +88,9 @@ or on your own ledger, explain where each cost went, and take you through the si
 /plugin install lumen-17@lumen
 ```
 
+The marketplace holds a second plugin, [lumen-suite](plugins/lumen-suite/README.md). It runs the same close through a
+local server that returns control results and totals to Claude, and no ledger lines.
+
 Or get it from [skills.sh](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close), for Claude Code, Cursor, Codex and other agents:
 
 ```bash
