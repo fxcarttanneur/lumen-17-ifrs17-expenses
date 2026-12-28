@@ -1,42 +1,33 @@
 # 1. Executive summary
 
-## 1.1 Before the final result
+## The problem
 
-The final IFRS 17 result arrives days after the quarter ends, because the actuarial models have to run on closing data. Until then the CFO works with a provisional run from before the quarter end, a changed market and a few phone calls.
+A group CFO often learns the IFRS 17 result a week or more after the quarter ends. Until then there is no figure to discuss, or there is one without a stated uncertainty.
 
-## 1.2 What Lumen-Pulse does
+## What Lumen-Pulse does
 
-It starts from the provisional position five working days before the quarter end (T-5) and adds what has happened since, group by group:
+Lumen-Pulse gives a composite insurance group an early view of its IFRS 17 insurance result. On working day 2 it estimates the result with a band, shows where the CSM is heading and what a shock would do. After the close, it reports how far the estimate was from the final figure.
 
-1. the last working days at the run rate of the quarter;
-2. the change in interest rates, fund values and exchange rates;
-3. events that a person enters, such as a hailstorm.
+Plain code calculates every figure, and the same inputs always give the same result. An AI assistant can help to run the module, explain results and work on the wording, but it never calculates or changes a figure. A named person approves each close.
 
-The result is a flash insurance service result, finance result, CSM and liability on WD2, with a band. The engine then projects the CSM over five years, runs twelve stresses, and drafts commentary for the Executive Committee, the Audit Committee and investor relations.
+## At a glance
 
-## 1.3 How accurate was it?
+| Topic | Lumen-Pulse |
+| :-- | :-- |
+| Business covered | Life, non-life and reinsurance held in one group |
+| When | Working day 2 |
+| Controls | 11 |
+| Accuracy in the example | Target and band met in 2 of 4 quarters |
+| Run time, measured | 0.41 to 0.47 seconds, stresses and Excel included |
+| Timing, target | a first figure 5 working days before the final one |
 
-The target is an error of at most 5% on the group service result, or CHF 1.0 million if that is more.
+"Measured" means timed on the made-up example book. "Estimated" and "target" describe what the approach is designed to change. No insurer's real close has been run yet.
 
-<!-- BEGIN GENERATED: accuracy -->
-| Group insurance service result, CHF million | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 |
-| :-- | --: | --: | --: | --: |
-| Flash on WD2 | 7.98 | 35.61 | 11.40 | 12.60 |
-| Band, 90% | +/- 1.17 | +/- 1.61 | +/- 2.49 | +/- 1.58 |
-| Final close | 8.67 | 35.29 | 3.65 | 10.04 |
-| Final less flash | +0.69 | -0.33 | -7.76 | -2.56 |
-| Target met | yes | yes | **no** | **no** |
-| Final inside the band | yes | yes | **no** | **no** |
+## Who it is for
 
-The target was met in 2 of 4 quarters and the band held in 2 of 4.
-<!-- END GENERATED: accuracy -->
+* **The CFO** gets an explanation that holds when someone asks a second question.
+* **The controller** gets a short list of what to look at, and a clear point of approval.
+* **The actuary** spends less time on reconciliation and more on assumptions.
+* **The auditor** gets the same checks, run in the same way, every quarter.
 
-The two misses have different causes. In Q3 the reserving committee strengthened reserves after WD2, which no calculation on WD2 can contain. In Q4 the claims of the last five days were unusually high.
-
-This is a synthetic year, built to show the method. It cannot prove an accuracy for a real insurer. An insurer should collect its own error history before it relies on the figure. [Chapter 3](03-accuracy-and-band.md) explains the target and the band.
-
-## 1.4 Limits of use
-
-* The final close replaces the flash, and nothing is posted.
-* It covers insurance lines only: no investment income, other expenses or tax.
-* It must not be used as guidance for investors. A flash estimate can be inside information.
+See the [case study](04-case-study.md) for a full year of results, or [get in touch](mailto:lumeninsuranceconsulting@outlook.com).

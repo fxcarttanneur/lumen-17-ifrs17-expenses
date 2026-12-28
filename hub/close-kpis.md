@@ -1,27 +1,27 @@
 # What the nine modules change in a composite insurer's close
 
-This page gathers the close figures that each Lumen module documents for itself, for an insurer that writes both life and P&C business. Every number below is quoted from the module it names, with a link to the page that derives it.
+This page gathers the close figures that each Lumen module documents for itself, for an insurer that writes both life and P&C business. Every number below is quoted from the module it names, with a link to the page that states it.
 
 The figures are of two kinds, and each module keeps them apart:
 
 * **Measured** figures are run times of the code on the synthetic books, taken by each module's own benchmark.
-* **Estimates** and **targets** describe a typical manual close and what the approach is designed to change. No real close was observed to produce them. Each module keeps its assumptions in one place, so you can replace them with your own figures and re-run.
+* **Estimates** and **targets** describe a typical manual close and what the approach is designed to change. No real close was observed to produce them. Each commercial module comes with its assumptions, so you can replace them with your own figures and re-run.
 
 ## Headline KPIs
 
 | KPI | Today (manual) | With the Lumen modules | Change | Kind | Source |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| Life CFO sign-off | WD13 | WD7 | **6 working days earlier (-46%)** | estimate | [Lumen-AoM, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/reference/05-close-acceleration) |
-| Analyst hours per quarterly CSM close | 54 h (range 32 to 88) | 7 h | **-47 h per close (-87%)**, 188 h a year, about CHF 22,600 a year per entity | estimate | [Lumen-CSM white paper, section 4.2](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm/results-and-paper/white_paper) |
-| Life AoM waterfall assembly | 4.5 working days | under 2 hours | **about 4 working days** | estimate | [Lumen-AoM, section 5.2](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/reference/05-close-acceleration) |
-| Variance drill-down and audit queries | 2 working days | real time | **2 working days** | estimate | [Lumen-AoM, section 5.2](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/reference/05-close-acceleration) |
-| Team time, data preparation : analysis | 80% : 20% | 15% : 85% | **analysis share x4** | estimate | [Lumen-AoM, section 5.2](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/reference/05-close-acceleration) |
-| Life sign-off on the statutory and IFRS 17 results together | WD12 | WD8 | **4 working days** | estimate | [Lumen-Life-Bridge, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge/reference/05-close-acceleration) |
-| P&C gross Combined Ratio walk (Local GAAP to IFRS 17) | 3 to 5 days after the figures are final | produced by the close run; about 3 days for the whole dual-ledger close | **walk no longer rebuilt afterwards** | target | [Lumen-PC-Bridge, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge/reference/05-close-acceleration-dag) |
-| P&C ceded (reinsurance) close | 2 to 3 more days after the gross lock | runs in the same pass as the gross close | **2 to 3 days off the critical path** | target | [Lumen-RI, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri/reference/05-close-acceleration-dag) |
+| Life CFO sign-off | WD13 | WD7 | **6 working days earlier (-46%)** | estimate | [Lumen-AoM, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/05-time-and-governance) |
+| Analyst hours per quarterly CSM close | 54 h (range 32 to 88) | 7 h | **-47 h per close (-87%)**, 188 h a year, about CHF 22,600 a year per entity | estimate | [Lumen-CSM, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm/05-time-and-governance) |
+| Life AoM waterfall assembly | 4.5 working days | under 2 hours | **about 4 working days** | estimate | [Lumen-AoM, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/05-time-and-governance) |
+| Variance drill-down and audit queries | 2 working days | real time | **2 working days** | estimate | [Lumen-AoM, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/05-time-and-governance) |
+| Team time, data preparation : analysis | 80% : 20% | 15% : 85% | **analysis share x4** | estimate | [Lumen-AoM, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/05-time-and-governance) |
+| Life sign-off on the statutory and IFRS 17 results together | WD12 | WD8 | **4 working days** | estimate | [Lumen-Life-Bridge, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge/05-time-and-governance) |
+| P&C gross Combined Ratio walk (Local GAAP to IFRS 17) | 3 to 5 days after the figures are final | produced by the close run; about 3 days for the whole dual-ledger close | **walk no longer rebuilt afterwards** | target | [Lumen-PC-Bridge, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge/05-time-and-governance) |
+| P&C ceded (reinsurance) close | 2 to 3 more days after the gross lock | runs in the same pass as the gross close | **2 to 3 days off the critical path** | target | [Lumen-RI, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri/05-time-and-governance) |
 | Expense attribution (IFRS 17.B65-B66) | monthly, in linked spreadsheets | closed by CI on WD3, reviewed WD3 to WD4 | **review, not rebuild** | target | [Lumen-17, operations](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/docs/operations.md) |
-| PAA eligibility, onerous groups and Combined Ratio walk (IFRS 17.53-59) | 5 working days | 1 working day of review | **about 4 working days** | estimate | [Lumen-PAA, section 6.6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/06-governance-and-skill) |
-| First view of the group IFRS 17 insurance result | WD7, with the final life sign-off above | WD2, as a flash estimate with a band | **an estimate 5 working days before the final figures** | target | [Lumen-Pulse, section 6.7](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse/06-governance-and-skill) |
+| PAA eligibility, onerous groups and Combined Ratio walk (IFRS 17.53-59) | 5 working days | 1 working day of review | **about 4 working days** | estimate | [Lumen-PAA, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/05-time-and-governance) |
+| First view of the group IFRS 17 insurance result | WD7, with the final life sign-off above | WD2, as a flash estimate with a band | **an estimate 5 working days before the final figures** | target | [Lumen-Pulse, chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse/05-time-and-governance) |
 
 For a composite insurer, the life sign-off moves from about WD13 to WD7. On the P&C side, the gross walk and the ceded close take 3 to 5 and 2 to 3 days of serial work today, after the figures are final. They become part of one close run, towards a 3-day P&C close. The days that remain go to judgement: assumptions, review of the flagged movements, approval of the commentary and sign-off.
 
@@ -30,14 +30,14 @@ For a composite insurer, the life sign-off moves from about WD13 to WD7. On the 
 | Module | What runs | Measured time | Source |
 | :-- | :-- | :-- | :-- |
 | Lumen-17 | a full year of monthly expense closes | about 4 s | [README](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses#readme) |
-| Lumen-CSM | one quarterly close, 27 groups, extracts to locked pack | 0.51 to 0.53 s (year: 2.08 s) | [white paper, section 4.1](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm/results-and-paper/white_paper) |
-| Lumen-AoM | one quarterly AoM close, 30 groups, Excel included | 253 to 317 ms (year: 1.45 s) | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/reference/05-close-acceleration) |
-| Lumen-Life-Bridge | one quarterly dual-basis close, 17 groups, Excel included | 24 to 27 ms (year: 0.13 s) | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge/reference/05-close-acceleration) |
+| Lumen-CSM | one quarterly close, 27 groups, extracts to locked pack | 0.51 to 0.53 s (year: 2.08 s) | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm/05-time-and-governance) |
+| Lumen-AoM | one quarterly AoM close, 30 groups, Excel included | 253 to 317 ms (year: 1.45 s) | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom/05-time-and-governance) |
+| Lumen-Life-Bridge | one quarterly dual-basis close, 17 groups, Excel included | 24 to 27 ms (year: 0.13 s) | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge/05-time-and-governance) |
 | Lumen-PC-Bridge | the dual-ledger close and Combined Ratio walk | about 1 s | [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge) |
-| Lumen-RI | Q1 to Q4 close, valuation, bridge and 3,020 control checks | a few seconds | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri/reference/05-close-acceleration-dag) |
-| Lumen-PAA | one quarterly PAA close, 13 groups, Excel included | 0.12 to 0.13 s (year: 0.51 s) | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/06-governance-and-skill) |
-| Lumen-Pulse | one quarterly flash, all what-ifs and Excel included | 0.41 to 0.47 s | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse/06-governance-and-skill) |
-| Lumen-ALM | one quarterly attribution, all stresses and Excel included | 41 to 45 ms, without reading the other modules' outputs | [chapter 6](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm/06-governance-and-skill) |
+| Lumen-RI | Q1 to Q4 close, valuation, bridge and 3,020 control checks | a few seconds | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri/05-time-and-governance) |
+| Lumen-PAA | one quarterly PAA close, 13 groups, Excel included | 0.12 to 0.13 s (year: 0.51 s) | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa/05-time-and-governance) |
+| Lumen-Pulse | one quarterly flash, all what-ifs and Excel included | 0.41 to 0.47 s | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse/05-time-and-governance) |
+| Lumen-ALM | one quarterly attribution, all stresses and Excel included | 41 to 45 ms, without reading the other modules' outputs | [chapter 5](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm/05-time-and-governance) |
 
 `lumen run all --verify` runs the nine in sequence. The arithmetic, the reconciliations and the first drafts of commentary take seconds. On a real book, reading the source systems' extracts will take most of the time. Run times at the scale of a real book have not been measured.
 

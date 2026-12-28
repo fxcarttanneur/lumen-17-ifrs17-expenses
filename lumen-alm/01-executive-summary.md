@@ -1,31 +1,32 @@
 # 1. Executive summary
 
-An insurer can report a better P&L in a quarter in which its economic position got worse. Assets and liabilities react to the same interest rates, but the accounting rules book the effects in different places. Part goes to P&L, part to OCI and part to the CSM, and changes in the fair value of assets at amortised cost are not booked at all.
+## The problem
 
-Lumen-ALM measures how much of the net financial result is economic and how much is accounting mismatch.
+Assets follow IFRS 9 and insurance liabilities follow IFRS 17. Even a well-matched group can report a volatile financial result, and few reports say which part is real.
 
-<!-- BEGIN GENERATED: year -->
-| CHF million | 2026Q1 | 2026Q2 | 2026Q3 | 2026Q4 |
-| :-- | --: | --: | --: | --: |
-| Net financial result in P&L | 4.62 | 12.35 | 3.65 | -1.66 |
-| Net financial result in OCI | 1.90 | -8.85 | -1.97 | -2.29 |
-| Economic result | 11.31 | 7.51 | 2.18 | -9.71 |
-| Accounting mismatch in P&L | -6.70 | +4.85 | +1.47 | +8.05 |
-| SST ratio, from supplied capital and target capital | 170% | 171% | 189% | 183% |
-<!-- END GENERATED: year -->
+## What Lumen-ALM does
 
-In Q2, rates fell by 40 basis points and some bonds were sold at a gain. P&L showed CHF 12.35 million, against an economic result of CHF 7.51 million.
+Lumen-ALM explains the net financial result of an insurance group. It shows how much is a real economic gain or loss and how much is accounting mismatch between IFRS 9 assets and IFRS 17 liabilities. It then tests what rates, spreads and markets could do, and links IFRS equity to solvency capital.
 
-## What it delivers each quarter
+Plain code calculates every figure, and the same inputs always give the same result. An AI assistant can help to run the module, explain results and work on the wording, but it never calculates or changes a figure. A named person approves each close.
 
-1. The net financial result by driver, in P&L and OCI, for assets, hedges and liabilities.
-2. The economic result and the mismatch, by cause.
-3. The interest rate gap at six key rates, fifteen standard stresses and the insurer's own scenarios.
-4. A bridge from IFRS equity to the risk-bearing capital the insurer supplies. Target capital is an input as well.
-5. A group result that adds the [Lumen-Pulse](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse) flash, before other expenses and tax.
+## At a glance
 
-Each insurer sets its own entities, currencies, segments, thresholds, scenarios, names and data sources, as described in [chapter 7](07-make-it-your-own.md).
+| Topic | Lumen-ALM |
+| :-- | :-- |
+| Business covered | Assets, hedges and insurance liabilities of a composite group |
+| Controls | 12 |
+| Solvency | Swiss SST or Solvency II, from capital figures you supply |
+| Run time, measured | 41 to 45 milliseconds a quarter, stresses and Excel included |
+| Time saving | none claimed |
 
-## What it does not do
+"Measured" means timed on the made-up example book. "Estimated" and "target" describe what the approach is designed to change. No insurer's real close has been run yet.
 
-Lumen-ALM gives no advice on investments, hedges or dividends. Hedge accounting, options and tax are not modelled, and the insurer has to supply both its risk-bearing capital and its target capital. All data in this documentation is synthetic, and the solvency figures, including target capital, are made up.
+## Who it is for
+
+* **The CFO** gets an explanation that holds when someone asks a second question.
+* **The controller** gets a short list of what to look at, and a clear point of approval.
+* **The actuary** spends less time on reconciliation and more on assumptions.
+* **The auditor** gets the same checks, run in the same way, every quarter.
+
+See the [case study](04-case-study.md) for a full year of results, or [get in touch](mailto:lumeninsuranceconsulting@outlook.com).
