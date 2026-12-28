@@ -6,7 +6,7 @@ Documentation for the projects of Francois-Xavier Cart-Tanneur, Independent Cons
 
 The Lumen series is nine case studies of IFRS 17 in practice: four for life insurers, three for property and casualty insurers, gross and net of reinsurance, and two for the group. Each one is a separate project on its own synthetic data and runs without the others. The welcome page of each module has a "Part of the Lumen series" section that leads to the other eight.
 
-Lumen-17 and Lumen Suite are free and open source. Lumen-17 is also a [free skill for Claude and other AI agents](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close). The other eight modules and Lumen Suite Pro are commercial: the documentation of the modules is public here.
+Lumen-17 and Lumen Suite are free and open source. Lumen-17 is also a [free skill for Claude and other AI agents](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close). The other eight modules and Lumen Suite Pro are commercial. Their public pages show what each one does, what it checks and its results on synthetic data. Formulas, data layouts and detailed control tests come with the module.
 
 | Project                                                                                        | Business                                | What it answers                                                                                                                                                                                                                     |
 | ---------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -55,15 +55,17 @@ Lumen-17 has a notebook that runs its close inside the web page (JupyterLite and
 | Lumen-17          | Free (MIT) | [Monthly close notebook](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb), [GitHub](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses), [free skill on skills.sh](https://www.skills.sh/fxcarttanneur/lumen-17-ifrs17-expenses/ifrs17-expense-close) |
 | Lumen Suite       | Free (MIT) | [GitHub](https://github.com/fxcarttanneur/lumen-suite), [latest release](https://github.com/fxcarttanneur/lumen-suite/releases/latest)                                                             |
 | Lumen Suite Pro   | Commercial | Not part of the free edition                                                                                                                                                                       |
-| Lumen-CSM         | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm)                                                                           |
-| Lumen-AoM         | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom)                                                                           |
-| Lumen-Life-Bridge | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge)                                                                   |
-| Lumen-PC-Bridge   | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge)                                                                     |
-| Lumen-RI          | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri)                                                                            |
-| Lumen-PAA         | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa)                                                                           |
-| Lumen-Pulse | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse) |
-| Lumen-ALM | Commercial | Not part of the free edition, see the [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm) |
+| Lumen-CSM         | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-csm)                                                                           |
+| Lumen-AoM         | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-aom)                                                                           |
+| Lumen-Life-Bridge | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-life-bridge)                                                                   |
+| Lumen-PC-Bridge   | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pc-bridge)                                                                     |
+| Lumen-RI          | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-ri)                                                                            |
+| Lumen-PAA         | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-paa)                                                                           |
+| Lumen-Pulse | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse) |
+| Lumen-ALM | Commercial | Not part of the free edition, see the [overview](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm) |
 
 To run Lumen-17 locally instead, follow its [Getting started](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-17/getting-started) page.
+
+To discuss a commercial module, say what your close looks like today: [lumeninsuranceconsulting@outlook.com](mailto:lumeninsuranceconsulting@outlook.com).
 
 More of my work, including the books _Practical Introduction to Actuarial Mathematics with Python_, is listed on my [GitHub profile](https://github.com/fxcarttanneur).
