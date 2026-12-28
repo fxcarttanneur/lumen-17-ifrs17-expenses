@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lumen": {
+      "command": "uv",
+      "args": ["run", "--frozen", "--directory", "${CLAUDE_PLUGIN_ROOT}/server", "main.py"],
+      "env": { "LUMEN_ALLOWED_DIRS": "${user_config.folder}" }
+    }
+  }
+}

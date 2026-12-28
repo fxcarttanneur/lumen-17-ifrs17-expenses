@@ -98,6 +98,9 @@ In the Claude app, add the same repository under Customize, Plugins, Add, Add ma
 [plugin page](plugins/lumen-17/README.md) for what it does. It carries its own copy of the engine: after a change
 to `lumen17/`, run `python scripts/sync_skill_engine.py`.
 
+The marketplace holds a second plugin, [lumen-suite](plugins/lumen-suite/README.md). It runs the same close through a
+local server that returns control results and totals to Claude, and no ledger lines.
+
 ## Make it your own
 
 Your cost centres, currency, products, thresholds and review rules go into a data folder, and a mapping turns your

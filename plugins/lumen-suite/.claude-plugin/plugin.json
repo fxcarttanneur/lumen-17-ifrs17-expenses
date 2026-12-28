@@ -1,0 +1,23 @@
+{
+  "name": "lumen-suite",
+  "displayName": "Lumen Suite",
+  "version": "0.6.0",
+  "description": "Run an IFRS 17 expense close on your own computer and let Claude read its control results and totals, not your ledger lines.",
+  "author": {
+    "name": "Lumen Actuarial",
+    "email": "lumeninsuranceconsulting@outlook.com",
+    "url": "https://github.com/fxcarttanneur"
+  },
+  "homepage": "https://github.com/fxcarttanneur/lumen-suite",
+  "repository": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses",
+  "license": "MIT",
+  "keywords": ["ifrs-17", "insurance", "expense-allocation", "financial-close", "actuarial", "mcp"],
+  "userConfig": {
+    "folder": {
+      "type": "directory",
+      "title": "Lumen folder",
+      "description": "The only folder that Lumen may open. Put your data folder in it. Results are written here too.",
+      "default": "~/Lumen"
+    }
+  }
+}

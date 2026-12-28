@@ -23,8 +23,9 @@ def run(cwd, *args):
 def test_bundled_engine_matches_the_package():
     source = {p.name: p.read_bytes() for p in (ROOT / "lumen17").glob("*.py")
               if p.name not in ("llm_review.py", "placeholders.py", "number_words.py")}
-    bundled = {p.name: p.read_bytes() for p in (SCRIPTS / "lumen17").glob("*.py")}
-    assert bundled == source, "run python scripts/sync_skill_engine.py"
+    for copy in (SCRIPTS / "lumen17", ROOT / "plugins/lumen-suite/server/packages/lumen17"):
+        bundled = {p.name: p.read_bytes() for p in copy.glob("*.py")}
+        assert bundled == source, "run python scripts/sync_skill_engine.py"
 
 
 def test_skill_reads_no_api_key():
