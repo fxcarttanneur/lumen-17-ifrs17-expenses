@@ -56,10 +56,10 @@ site:
     title: Lumen-Pulse
     path: lumen-pulse
     content:
-      directory: ./lumen-pulse
+      directory: null
   - type: space
     key: space-8
     title: Lumen-ALM
     path: lumen-alm
     content:
-      directory: ./lumen-alm
+      directory: null
