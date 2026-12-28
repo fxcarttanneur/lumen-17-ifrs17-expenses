@@ -98,7 +98,7 @@ The [documentation](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/) is
 reporting.
 
 Every insurer's systems and accounting policies differ, so it starts with a conversation. Write to
-[lumenactuarial@ik.me](mailto:lumenactuarial@ik.me) and say what your close looks like today,
+[lumeninsuranceconsulting@outlook.com](mailto:lumeninsuranceconsulting@outlook.com) and say what your close looks like today,
 without any ledger data.
 
 ## Licence
