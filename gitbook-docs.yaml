@@ -2,64 +2,64 @@ $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
   title: FX Cart-Tanneur Docs
   structure:
-  - type: space
-    key: space-home
-    title: Home
-    path: home
-    default: true
-    content:
-      directory: ./hub
-  - type: space
-    key: lumen-17
-    title: Lumen-17
-    path: lumen-17
-    content:
-      directory: ./
-  - type: space
-    key: space-1
-    title: Lumen-PC-Bridge
-    path: lumen-pc-bridge
-    content:
-      directory: null
-  - type: space
-    key: space-2
-    title: Lumen-RI
-    path: lumen-ri
-    content:
-      directory: null
-  - type: space
-    key: space-3
-    title: Lumen-CSM
-    path: lumen-csm
-    content:
-      directory: null
-  - type: space
-    key: space-4
-    title: Lumen-AoM
-    path: lumen-aom
-    content:
-      directory: null
-  - type: space
-    key: space-5
-    title: Lumen-Life-Bridge
-    path: lumen-life-bridge
-    content:
-      directory: null
-  - type: space
-    key: space-6
-    title: Lumen-PAA
-    path: lumen-paa
-    content:
-      directory: null
-  - type: space
-    key: space-7
-    title: Lumen-Pulse
-    path: lumen-pulse
-    content:
-      directory: null
-  - type: space
-    key: space-8
-    title: Lumen-ALM
-    path: lumen-alm
-    content:
-      directory: null
+    - type: space
+      key: space-home
+      title: Home
+      path: home
+      default: true
+      content:
+        directory: ./hub
+    - type: space
+      key: lumen-17
+      title: Lumen-17
+      path: lumen-17
+      content:
+        directory: ./
+    - type: space
+      key: space-1
+      title: Lumen-PC-Bridge
+      path: lumen-pc-bridge
+      content:
+        directory: null
+    - type: space
+      key: space-2
+      title: Lumen-RI
+      path: lumen-ri
+      content:
+        directory: null
+    - type: space
+      key: space-3
+      title: Lumen-CSM
+      path: lumen-csm
+      content:
+        directory: null
+    - type: space
+      key: space-4
+      title: Lumen-AoM
+      path: lumen-aom
+      content:
+        directory: null
+    - type: space
+      key: space-5
+      title: Lumen-Life-Bridge
+      path: lumen-life-bridge
+      content:
+        directory: null
+    - type: space
+      key: space-6
+      title: Lumen-PAA
+      path: lumen-paa
+      content:
+        directory: null
+    - type: space
+      key: space-7
+      title: Lumen-Pulse
+      path: lumen-pulse
+      content:
+        directory: null
+    - type: space
+      key: space-8
+      title: Lumen-ALM
+      path: lumen-alm
+      content:
+        directory: null
