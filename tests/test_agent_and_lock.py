@@ -92,18 +92,67 @@ class StubClient:
         self.beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: msg))
 
 
-def test_llm_mode_uses_valid_answers_and_rejects_invented_figures(pack, data_dir, tmp_path):
+def _answer(exc, rationale="A platform cost, {{amount}} in all.", confidence="medium", commentary="The ledger holds {{gl_total}}."):
+    return {"proposals": [{"posting_id": exc[0]["posting_id"], "proposed": "apply_key", "confidence": confidence,
+                           "rationale": rationale}], "commentary": commentary}
+
+
+def _llm(pack, data_dir, tmp_path, **kw):
     exc = json.loads((pack / "exceptions.json").read_text())
-    answer = {"proposals": [{"posting_id": exc[0]["posting_id"], "proposed": "apply_key", "confidence": 0.8,
-                             "rationale": "stub"},
-                            {"posting_id": "NOT-A-POSTING", "proposed": "bogus", "confidence": 3, "rationale": "x"}],
-              "commentary": "Costs rose by CHF 987,654.32 this month."}
-    res = ag.review(pack, data_dir, "llm", tmp_path / "r.csv", client=StubClient(answer))
-    props = json.loads((pack / "review" / "proposals.json").read_text())
-    assert res["mode"].startswith("llm (1 of")
-    assert props[0]["proposed"] == "apply_key" and props[0]["source"] == "llm"
-    assert all(p["source"] != "llm" for p in props[1:])  # no valid answer -> offline kept
-    assert "987,654.32" not in (pack / "review" / "REVIEW.md").read_text()
+    ag.review(pack, data_dir, "llm", tmp_path / "r.csv", client=StubClient(_answer(exc, **kw)))
+    first = json.loads((pack / "review" / "proposals.json").read_text())[0]
+    run = json.loads((pack / "review" / "agent_run.json").read_text())
+    return exc[0], first, run, (pack / "review" / "REVIEW.md").read_text()
+
+
+def test_code_writes_the_figures_that_the_model_names(pack, data_dir, tmp_path):
+    exc, first, run, md = _llm(pack, data_dir, tmp_path)
+    assert (first["proposed"], first["source"], first["confidence"]) == ("apply_key", "llm", ag.AI_LEVELS["medium"])
+    assert first["rationale"] == f"A platform cost, {ag._amount(exc['amount'])} in all."
+    total = json.loads((pack / "run_manifest.json").read_text())["gl_total"]
+    assert f"The ledger holds {ag._amount(total)}." in md and "{{" not in md
+    others = {r["item"] for r in run["ai_text_refused"]}
+    assert exc["posting_id"] not in others and "commentary" not in others  # postings without an answer are listed
+
+
+@pytest.mark.parametrize("text", [
+    "About 7% of the cost.", "It costs CHF 12.", "Seen 3 times before.", "Roughly twelve such invoices.",
+    "Half of it is IT.", "Hosting. " * 100 + "{{amount}}", "Total {{invented.key}}.", "Amount {{amount}} and 5 more.",
+])
+def test_a_reason_with_a_figure_of_its_own_is_refused(pack, data_dir, tmp_path, text):
+    exc, first, run, md = _llm(pack, data_dir, tmp_path, rationale=text)
+    assert first["source"] != "llm" and text not in md
+    assert any(r["item"] == exc["posting_id"] and r["reasons"] for r in run["ai_text_refused"])
+
+
+@pytest.mark.parametrize("text", ["Costs rose by CHF 987,654.32.", "Costs rose by 4%.", "Costs doubled to {{nothing}}."])
+def test_a_commentary_with_a_figure_of_its_own_is_refused(pack, data_dir, tmp_path, text):
+    _, _, run, md = _llm(pack, data_dir, tmp_path, commentary=text)
+    assert text not in md and "commentary" in {r["item"] for r in run["ai_text_refused"]}
+
+
+@pytest.mark.parametrize("confidence", [0.8, "certain", None])
+def test_the_model_gives_no_confidence_figure(pack, data_dir, tmp_path, confidence):
+    assert _llm(pack, data_dir, tmp_path, confidence=confidence)[1]["source"] != "llm"
+
+
+def test_references_to_the_standard_are_not_figures():
+    from lumen17 import placeholders as P
+    facts = {"x": P.Fact("a cost", "CHF -1,200.00")}
+    assert P.problems("Under IFRS 17.B65(e) the cost of {{x|abs}} is attributable.", facts, set()) == []
+    assert "-" not in P.render("{{x|abs}}", facts) and "1,200.00" in P.render("{{x}}", facts)
+
+
+def test_strict_mode_calls_no_model(pack, data_dir, tmp_path, monkeypatch):
+    called = []
+    client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: called.append(kw))))
+    monkeypatch.setenv("LUMEN_NO_AI", "1")
+    monkeypatch.setenv("LUMEN17_LLM_API_KEY", "not-a-key")
+    with pytest.raises(SystemExit, match="Nothing was sent"):
+        ag.review(pack, data_dir, "llm", tmp_path / "r.csv", client=client)
+    assert not called and not (pack / "review" / "agent_run.json").exists()
+    ag.main(["--pack", str(pack), "--data", str(data_dir), "--register", str(tmp_path / "r.csv")])  # offline
+    assert json.loads((pack / "review" / "agent_run.json").read_text()) == {"mode": "offline", "no_ai": True}
 
 
 def test_llm_failure_falls_back_to_offline(pack, data_dir, tmp_path):
@@ -130,18 +179,23 @@ def test_the_model_that_answered_is_recorded_up_to_the_lock(pack, data_dir, tmp_
     assert lk.lock(pack, data_dir, reg)["review_agent"] == run
 
 
+def test_the_evidence_pack_shows_which_model_was_used_or_only_asked(pack, data_dir, tmp_path):
+    from lumen17 import evidence
+    _llm(pack, data_dir, tmp_path, commentary="Up 4%.")
+    text = evidence.render(evidence.collect(pack))
+    assert "| AI used | yes |" in text and "| Model that answered | model-that-answered |" in text
+    assert "| AI texts refused by the check |" in text and "Up 4%" not in text
+
+    class Broken:
+        beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **kw: (_ for _ in ()).throw(RuntimeError("x"))))
+    ag.review(pack, data_dir, "llm", tmp_path / "r.csv", client=Broken())
+    text = evidence.render(evidence.collect(pack))
+    assert "| AI used | no |" in text and "data may have been sent" in text
+
+
 def test_offline_review_records_that_no_model_was_used(pack, data_dir, tmp_path):
     ag.review(pack, data_dir, "offline", tmp_path / "r.csv")
     assert json.loads((pack / "review" / "agent_run.json").read_text()) == {"mode": "offline"}
-
-
-def test_grounding_check():
-    from lumen17.llm_review import figures_are_grounded
-    facts = {"gl_total": "5780717.49"}
-    assert figures_are_grounded("Ledger CHF 5,780,717.49 balanced.", facts)
-    assert not figures_are_grounded("Ledger CHF 5,780,999.00.", facts)
-    assert not figures_are_grounded("Exceptions of CHF 7,807.", facts)  # substring of the total
-    assert figures_are_grounded("Ledger CHF 5,780,717 balanced.", facts)  # rounded to francs
 
 
 # ---- lock --------------------------------------------------------------------- #

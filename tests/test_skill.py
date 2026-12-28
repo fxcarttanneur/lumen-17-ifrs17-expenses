@@ -22,14 +22,16 @@ def run(cwd, *args):
 
 def test_bundled_engine_matches_the_package():
     source = {p.name: p.read_bytes() for p in (ROOT / "lumen17").glob("*.py")
-              if p.name != "llm_review.py"}
+              if p.name not in ("llm_review.py", "placeholders.py", "number_words.py")}
     bundled = {p.name: p.read_bytes() for p in (SCRIPTS / "lumen17").glob("*.py")}
     assert bundled == source, "run python scripts/sync_skill_engine.py"
 
 
 def test_skill_reads_no_api_key():
     for p in SCRIPTS.rglob("*.py"):
-        assert "environ" not in p.read_text() and "API_KEY" not in p.read_text(), p.name
+        text = p.read_text()
+        assert "API_KEY" not in text and "os.environ" not in text, p.name
+        assert "getenv" not in text or p.name == "strict.py", p.name  # LUMEN_NO_AI and who started the run
 
 
 def test_plugin_version_matches_the_engine():

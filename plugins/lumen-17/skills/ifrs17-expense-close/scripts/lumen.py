@@ -47,6 +47,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Missing package: {e.name}. Install with: python -m pip install numpy pandas", file=sys.stderr)
         return 3
 
+    from lumen17 import strict
+    strict.from_assistant()
+    folder = args.data or args.work / "data"
+    if args.command not in ("data", "templates"):  # these two hold nothing of the insurer yet
+        strict.refuse_assistant(folder, args.work / "output" / (args.period or ""), args.extracts)
+
     period = args.period or ("2026" if args.command == "data" else "")
     if args.command == "templates":
         if args.data is None:

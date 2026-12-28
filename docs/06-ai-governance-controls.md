@@ -47,9 +47,13 @@ otherwise. The agent therefore cannot reopen a Tier 1 or Tier 2 classification.
 | Mode | When | Checks on the output |
 |---|---|---|
 | Offline (default) | no API key needed, and the same proposals every time for the same inputs | every proposal names its source and evidence |
-| LLM (optional) | `--mode llm`, or when `LUMEN17_LLM_API_KEY` is set; the model is set by `LUMEN17_MODEL` | each proposal is checked against a schema, posting by posting; commentary is discarded if it quotes a figure of four or more digits that is not in the Audit Pack |
+| LLM (optional) | `--mode llm`, or when `LUMEN17_LLM_API_KEY` is set; the model is set by `LUMEN17_MODEL` | each proposal is checked against a schema, posting by posting; the model cannot type a figure: it names one by its key and code inserts it. A reason or commentary with a digit, a spelled-out number or an unknown key is refused and listed in `review/agent_run.json` |
 
 Anything the checks reject is replaced by the offline result, so the close never depends on a model being available.
+The model gives its confidence as high, medium or low, which count as 0.85, 0.60 and 0.30.
+
+The checks cannot tell whether the model named the right figure or the right paragraph of the standard, so a person still
+has to read every text.
 
 ## 6.5 Keeping decisions consistent
 
@@ -63,3 +67,24 @@ A month is ready to lock when its Audit Pack exists, which means that every reco
 has read the alerts, and when every exception in `decisions.json` has a decision and a named approver. The lock then
 checks that the data are the ones reviewed, runs every control again and writes the final CSM input. A locked month
 cannot be locked again.
+
+## 6.7 Strict mode: no AI at all
+
+Set `"no_ai": true` in `policy.json`, or `LUMEN_NO_AI=1` in the environment. Either is enough, and no option overrules it.
+
+* A request for a language model stops with an error before anything is sent. Without the setting, an API key alone still switches the model on; in strict mode it does not.
+* The commands also stop when an AI assistant starts them. Claude Code and the Claude skill are recognised; set `LUMEN_ASSISTANT=1` for any other tool that starts them.
+* `run_manifest.json` and `review/agent_run.json` records the setting.
+
+Strict mode cannot recognise every assistant, and it cannot stop a person from opening a result in one. That needs the insurer's own rules on its machines.
+
+## 6.8 Evidence pack for the insurer's AI governance
+
+```bash
+python -m pytest --junitxml junit.xml
+python -m lumen17.evidence --pack output/2026-07 --tests junit.xml
+```
+
+This writes two files to `evidence/`. `evidence_pack.md` gives the purpose and limits, what AI does and what is sent, the controls of that close, the test results, the AI model on record, the approval and the hash of each file. A table then goes through the seven areas of FINMA Guidance 08/2024: what the pack shows, and what the insurer still has to provide. `ai_inventory_entry.json` is a draft entry for the insurer's AI inventory. Its owner, risk class, outsourcing assessment and other judgements are left empty for the insurer.
+
+Whatever is not on record is reported as missing. The pack is not a certificate, and no independent party has reviewed the module. The standing text is in `evidence_facts.py`.

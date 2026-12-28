@@ -21,6 +21,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import strict
 from .agent_reviewer import CHOICES
 from .config import Bucket
 from .pipeline import ReconciliationError, close_month
@@ -122,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--register", type=Path, default=Path("governance/approved_mappings.csv"))
     ap.add_argument("--check", action="store_true", help="only validate decisions.json (used as a PR check)")
     args = ap.parse_args(argv)
+    strict.refuse_assistant(args.data, args.pack)
     if args.check:
         try:
             decisions, approver = read_decisions(args.pack)

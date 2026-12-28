@@ -192,7 +192,7 @@ changes the books**: every decision starts as `pending`.
 | Mode | When | How it proposes |
 |---|---|---|
 | offline (default, free) | no API key | 1) a mapping a controller already approved for the same centre, vendor and text; 2) the vendor's clearly described postings in the same centre, classified by transparent IFRS 17.B65/B66 keyword rules; 3) otherwise keep the P&L default |
-| llm (optional) | `LUMEN17_LLM_API_KEY` set | the same evidence goes to a large language model (model set with `LUMEN17_MODEL`) with a JSON schema; invalid answers fall back to offline per posting, and commentary quoting a figure not in the Audit Pack is dropped |
+| llm (optional) | `LUMEN17_LLM_API_KEY` set | the same evidence goes to a large language model (model set with `LUMEN17_MODEL`) with a JSON schema; invalid answers fall back to offline per posting, and the model cannot type a figure: it names one and code inserts it. `"no_ai": true` in `policy.json` blocks this mode |
 
 The model API is pay-per-use, not free; a monthly review is a handful of short requests.
 

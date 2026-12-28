@@ -17,9 +17,9 @@ Two modes
   then the vendor's own posting history in the same cost centre, classified with
   transparent keyword rules. With too little evidence it keeps the P&L default.
 * **llm** (``llm_review.py``, when its API key is set, or ``--mode llm``): the same evidence is
-  sent to a large language model, which returns structured proposals and a short commentary. Every answer is validated;
-  anything malformed, and any commentary quoting a figure that is not in the
-  Audit Pack, is replaced by the offline result.
+  sent to a large language model, which returns structured proposals and a short commentary. The model types no figure:
+  it names one and code writes it. Anything malformed, and any text with a figure of the model's own, is thrown away and
+  the offline result stays; ``agent_run.json`` says why. Strict mode (``strict.py``) refuses this mode.
 
     python -m lumen17.agent_reviewer --pack output/2026-07 --data data/synthetic [--mode llm]
 """
@@ -37,10 +37,13 @@ import pandas as pd
 
 from .allocator import is_vague
 from . import config as C
+from . import strict
 from .config import Bucket
 
 APPLY_KEY = "apply_key"
 CHOICES = [b.value for b in Bucket] + [APPLY_KEY]
+# An AI says high, medium or low. The value is ours: ``_finish`` compares it with the insurer's ``min_confidence``.
+AI_LEVELS = {"high": 0.85, "medium": 0.60, "low": 0.30}
 
 # --------------------------------------------------------------------------- #
 # Transparent keyword rules (IFRS 17.B65 / B66). Order matters: first match wins,
@@ -234,8 +237,9 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
         for p in proposals:
             said = (f"{p.description or '(blank)'} | {p.vendor}" if texts
                     else "unclear" if p.description.strip() else "blank")
+            sure = next((k for k, v in AI_LEVELS.items() if v == p.confidence), "") if p.source == "llm" else f"{p.confidence:.0%}"
             lines.append(f"| {p.posting_id} | {p.cost_center} | {Decimal(p.amount):,.2f} | {said} "
-                         f"| {p.proposed} | {p.confidence:.0%} | {p.recommend} |")
+                         f"| {p.proposed} | {sure} | {p.recommend} |")
         lines += ["", "### Rationale", ""]
         lines += [f"- **{p.posting_id}**: {p.rationale if texts else _without_vendor(p)}" for p in proposals]
     else:
@@ -251,6 +255,8 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
 def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Path | None = None, client=None,
            split_texts: bool = False) -> dict:
     """``split_texts`` keeps ledger texts out of REVIEW.md and writes them to REVIEW_WITH_TEXTS.md, for a person to open."""
+    if mode == "llm":
+        strict.refuse_ai(data_dir, pack)
     C.configure_from(data_dir)
     gl = pd.read_csv(data_dir / "gl_trial_balance.csv", dtype=str, keep_default_na=False)
     exceptions = json.loads((pack / "exceptions.json").read_text(encoding="utf-8"))
@@ -274,7 +280,7 @@ def review(pack: Path, data_dir: Path, mode: str = "offline", register_path: Pat
         p.posting_id: {"decision": "pending", "agent_proposal": p.proposed, "agent_confidence": p.confidence,
                        "agent_recommendation": p.recommend} for p in proposals}}
     (out / "decisions.json").write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8", newline="\n")
-    (out / "agent_run.json").write_text(json.dumps({"mode": used, **run}, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (out / "agent_run.json").write_text(json.dumps({"mode": used, **run, **strict.record(data_dir, pack)}, indent=2) + "\n", encoding="utf-8", newline="\n")
     shown = used + (f", model {run['model']}" if "model" in run else "")
     full = render_review(facts, proposals, commentary, shown)
     if split_texts:
@@ -291,11 +297,12 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--data", type=Path, default=Path("data/synthetic"))
     ap.add_argument("--register", type=Path, default=Path("governance/approved_mappings.csv"))
     ap.add_argument("--mode", choices=["offline", "llm", "auto"], default="auto",
-                    help="auto = llm when its API key is set (see llm_review.py), else offline")
+                    help="auto = llm when its API key is set (see llm_review.py), else offline; always offline in strict mode")
     ap.add_argument("--split-texts", action="store_true",
                     help="leave descriptions and vendor names out of REVIEW.md; REVIEW_WITH_TEXTS.md has them")
     args = ap.parse_args(argv)
-    mode = args.mode
+    strict.refuse_assistant(args.data, args.pack)
+    mode = "offline" if args.mode == "auto" and strict.on(args.data, args.pack) else args.mode
     if mode == "auto":
         try:
             from .llm_review import has_key
