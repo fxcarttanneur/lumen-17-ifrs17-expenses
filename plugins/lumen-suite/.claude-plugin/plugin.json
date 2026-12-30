@@ -1,10 +1,10 @@
 {
   "name": "lumen-suite",
   "displayName": "Lumen Suite",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Run an IFRS 17 expense close on your own computer and let Claude read its control results and totals, not your ledger lines.",
   "author": {
-    "name": "Lumen Actuarial",
+    "name": "Lumen Insurance Consulting",
     "email": "lumeninsuranceconsulting@outlook.com",
     "url": "https://github.com/fxcarttanneur"
   },
