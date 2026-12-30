@@ -49,9 +49,11 @@ python case_study/run_case_study.py --check    # what CI runs (through pytest)
 
 Run times vary from one machine to the next; the accounting figures do not.
 
-## Part of the Lumen series
+## Expenses are only one part of the close
 
-Each project is a separate, self-contained case study on synthetic data, and none needs another to run.
+The same approach can work elsewhere in the close: automate the routine, build the controls in, and keep a person in
+charge. The other Lumen projects explore those areas. Each is a separate case study on synthetic data, and none needs
+another to run.
 
 | Project | Business | IFRS 17 model | Question it answers |
 | :-- | :-- | :-- | :-- |
@@ -65,7 +67,10 @@ Each project is a separate, self-contained case study on synthetic data, and non
 | [Lumen-Pulse](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-pulse) | Composite group | flash estimate across the GMM, the VFA, the PAA and reinsurance held | what the insurance result will be, estimated on working day 2 with a band, and how far it was from the final close |
 | [Lumen-ALM](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs/lumen-alm) | Composite group | IFRS 9 assets against IFRS 17 liabilities: GMM, VFA, PAA and reinsurance held | how much of the net financial result is economic, and how much is accounting mismatch |
 
-[Lumen Suite](https://github.com/fxcarttanneur/lumen-suite) is a free command line that runs Lumen-17. Lumen Suite Pro, which is commercial, adds the other modules and runs them all in one close. Lumen-17 and Lumen Suite are open source; the other modules are commercial.
+Lumen-17 and [Lumen Suite](https://github.com/fxcarttanneur/lumen-suite), the command line that runs it, are free and
+open source. For the other projects, only the documentation is public.
+
+Which part of your close would you start with? Let's talk.
 
 ## Links
 
@@ -75,7 +80,7 @@ Each project is a separate, self-contained case study on synthetic data, and non
 * **Run the notebooks in your browser:** [JupyterLite on GitHub Pages](https://fxcarttanneur.github.io/lumen-17-ifrs17-expenses/lab/index.html?path=01_monthly_close.ipynb)
 * **Lumen series:** [all projects and Lumen Suite](https://fx-cart-tanneur.gitbook.io/fx-cart-tanneur-docs)
 * **Questions and corrections:** [GitHub issues](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/issues)
-* **Author:** Francois-Xavier Cart-Tanneur, Independent Consultant ([@fxcarttanneur](https://github.com/fxcarttanneur))
+* **Author:** Francois-Xavier Cart-Tanneur, Senior Finance Leader ([@fxcarttanneur](https://github.com/fxcarttanneur))
 
 Lumen-17 is released under the [MIT licence](https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/blob/main/LICENSE). All data in this
 documentation is synthetic.
