@@ -12,7 +12,7 @@ Each month gets a folder ``output/<month>/`` holding:
     exceptions.json              postings sent to P&L by the conservative default rule
     controls.json                reconciliation, staleness and drift results
     variance.csv                 three-way A/E decomposition
-    forecast.csv                 rolling four-quarter maintenance unit-cost forecast
+    forecast.csv                 rolling four-quarter attributable maintenance unit-cost forecast
     run_manifest.json            status, totals, input hashes
 
 A failed reconciliation stops the run (exit code 2): no Audit Pack is written for

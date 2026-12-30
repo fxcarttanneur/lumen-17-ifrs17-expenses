@@ -40,7 +40,7 @@ The case study closes twelve months of a synthetic life insurer with term life a
 | Unclear postings sent to profit or loss for review | 30 (CHF 1,103,069) |
 | Of which reclassified after review | 7 (CHF 193,053) |
 | Cost with no stated purpose that would have been attributable without the default | CHF 726,091 |
-| Maintenance cost explained by a change of key in Q3 and Q4 | CHF 189,356 |
+| Attributable maintenance costs explained by a change of key in Q3 and Q4 | CHF 189,356 |
 
 The last line comes from the three-way variance. Without it, a four-point change in the Actuarial key would look like
 an overrun. The [case study results](case_study/RESULTS.md) give every month, and the

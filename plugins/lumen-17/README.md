@@ -7,7 +7,7 @@ the open-source [Lumen-17](https://github.com/fxcarttanneur/lumen-17-ifrs17-expe
 ## What it does
 
 - Generates the synthetic insurer: about 1,500 postings a year, 12 cost centres, Term Life and Endowment, in CHF.
-- Splits expenses into attributable acquisition, attributable maintenance and non-attributable (IFRS 17.B65-B66),
+- Splits expenses into attributable acquisition costs, attributable maintenance costs and non-attributable costs (IFRS 17.B65-B66),
   then allocates the attributable part to groups of contracts, reconciled to the cent.
 - Reports stale or drifting allocation keys, a three-way actual versus expected variance and a unit-cost forecast.
 - Proposes a treatment for unclear postings. You decide each one, and the month locks only after you do.
@@ -58,7 +58,7 @@ npx skills add fxcarttanneur/lumen-17-ifrs17-expenses
 - "Run the January 2026 IFRS 17 expense close and explain the exceptions."
 - "Why did posting 202601-ITC-005 go to P&L, and what does the review propose?"
 - "Set the expense close up for my company. My ledger extract is in this folder."
-- "What happens to September 2026 P&L if the IT Cloud key had 5 points more non-attributable, taken from maintenance?"
+- "What happens to September 2026 P&L if the IT Cloud key had 5 points more non-attributable costs, taken from attributable maintenance costs?"
 
 ## What it runs and where data goes
 

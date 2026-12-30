@@ -8,7 +8,7 @@ Life insurers reporting under IFRS 17 must separate expenses that are directly a
 
 This paper presents Lumen-17, an open-source Python pipeline designed to replace this workbook process. The arithmetic is deterministic and can be audited: a matrix step-down cascade, signed-off attribution keys, exact cent rounding and a three-way actual-versus-expected decomposition. An AI review agent works apart from it and may only propose classifications for unclear postings. A named controller approves every proposal before the month is locked.
 
-On a synthetic mid-sized life insurer (Term Life and Endowment, 2019 to 2026 cohorts, 1,521 postings totalling CHF 71.7 million in 2026), twelve monthly cycles ran in 7.5 seconds of machine time in total, and all 120 reconciliation checks balanced to the cent. A conservative default kept CHF 0.73 million of unexplained grey-area cost out of the attributable buckets. The variance decomposition isolated a 4-point Actuarial key change as CHF 189,356 of maintenance cost over Q3 and Q4. The paper reports no comparison with a manual close, because claims about close-cycle time require measured data. It gives a protocol for collecting that data.
+On a synthetic mid-sized life insurer (Term Life and Endowment, 2019 to 2026 cohorts, 1,521 postings totalling CHF 71.7 million in 2026), twelve monthly cycles ran in 7.5 seconds of machine time in total, and all 120 reconciliation checks balanced to the cent. A conservative default kept CHF 0.73 million of unexplained grey-area cost out of the attributable buckets. The variance decomposition isolated a 4-point Actuarial key change as CHF 189,356 of attributable maintenance costs over Q3 and Q4. The paper reports no comparison with a manual close, because claims about close-cycle time require measured data. It gives a protocol for collecting that data.
 
 **Keywords:** IFRS 17, expense attribution, life insurance, Contractual Service Margin, cost allocation, financial close automation, AI governance, human-in-the-loop
 
@@ -46,9 +46,9 @@ The consequences differ by bucket:
 
 | Bucket | Accounting path | Effect of over-attribution |
 | --- | --- | --- |
-| Attributable acquisition | allocated to groups of contracts, recognised over the coverage period through insurance revenue and insurance service expense | expense is deferred; current profit is overstated |
-| Attributable maintenance | incurred cost is insurance service expense; the unit-cost assumption drives future fulfilment cash flows | future cash-flow estimates and the CSM move; a recurring bias compounds over long durations |
-| Non-attributable | other operating expense in profit or loss as incurred | none: this is the conservative bucket |
+| Attributable acquisition costs | allocated to groups of contracts, recognised over the coverage period through insurance revenue and insurance service expense | expense is deferred; current profit is overstated |
+| Attributable maintenance costs | incurred cost is insurance service expense; the unit-cost assumption drives future fulfilment cash flows | future cash-flow estimates and the CSM move; a recurring bias compounds over long durations |
+| Non-attributable costs | other operating expense in profit or loss as incurred | none: this is the conservative bucket |
 
 The difficulty is that B65(l) asks for a judgement the ledger cannot make by itself. An IT cloud invoice can host the policy administration system, the M&A data room or a group strategy warehouse. An actuary's month can go to reserving, which is fulfilment, or to SST capital optimisation, which is not. Insurers answer with allocation keys from time studies or system tags. The standard does not prescribe the method, but auditors test that it is systematic, rational, consistently applied, current and evidenced.
 
@@ -74,7 +74,7 @@ The inverse always exists because the matrix is unit triangular, and the code ev
 
 ### 3.3 Stage 2: IFRS 17 attribution split
 
-Each hybrid operational centre h has a signed-off key κ(h) on the simplex (acquisition, maintenance, non-attributable), summing to exactly 1. Its keyed postings plus its cascaded cost are split as:
+Each hybrid operational centre h has a signed-off key κ(h) on the simplex (attributable acquisition costs, attributable maintenance costs, non-attributable costs), summing to exactly 1. Its keyed postings plus its cascaded cost are split as:
 
 $$
 y_h^{b} = \kappa_h^{b} \Big( \sum_{p \in \mathrm{keyed}(h)} x_p + c'_h \Big), \qquad b \in \{\mathrm{acq}, \mathrm{mnt}, \mathrm{non}\}
@@ -82,7 +82,7 @@ $$
 
 ### 3.4 Stage 3: unit of account
 
-Attributable acquisition cost goes to the groups being written in proportion to new business n(g), and maintenance cost goes to every group in proportion to policies in force m(g):
+Attributable acquisition costs go to the groups being written in proportion to new business n(g), and attributable maintenance costs go to every group in proportion to policies in force m(g):
 
 $$
 Y_g^{\mathrm{acq}} = Y^{\mathrm{acq}} \frac{n_g}{\sum_{g'} n_{g'}}, \qquad Y_g^{\mathrm{mnt}} = Y^{\mathrm{mnt}} \frac{m_g}{\sum_{g'} m_{g'}}
@@ -96,7 +96,7 @@ Every split of an amount T over weights w uses the largest-remainder method. The
 
 ### 3.6 Three-way actual versus expected
 
-The plan is run through the same engine with the keys in force on 1 January, giving expected cost E and expected unit cost u(E) = E / V(plan), where V is new business for acquisition and policies in force for maintenance. The actual ledger is run twice: with the plan keys, giving A(pk), and with the actual keys, giving A. Then:
+The plan is run through the same engine with the keys in force on 1 January, giving expected cost E and expected unit cost u(E) = E / V(plan), where V is new business for attributable acquisition costs and policies in force for attributable maintenance costs. The actual ledger is run twice: with the plan keys, giving A(pk), and with the actual keys, giving A. Then:
 
 $$
 \underbrace{A - E}_{\text{total}} = \underbrace{(V_{\mathrm{act}} - V_{\mathrm{plan}})\,u_E}_{\text{volume}} + \underbrace{A_{pk} - E - (V_{\mathrm{act}} - V_{\mathrm{plan}})\,u_E}_{\text{unit cost}} + \underbrace{A - A_{pk}}_{\text{allocation drift}}
@@ -106,7 +106,7 @@ The identity holds to the cent by construction. The third term measures how much
 
 ### 3.7 Unit-cost forecast
 
-The maintenance unit cost of the last three closed months is projected four quarters ahead with a quarterly inflation factor. It is the expense assumption the actuarial cash-flow model reads.
+The attributable maintenance unit cost of the last three closed months is projected four quarters ahead with a quarterly inflation factor. It is the expense assumption the actuarial cash-flow model reads.
 
 ## 4. Deterministic controls and auditability
 
@@ -183,7 +183,7 @@ In addition, about 7% of postings in hybrid centres carry a vague description su
 | Exceptions caught by the conservative default | 30 postings, CHF 1,103,069 |
 | Reclassified after agent proposal and sign-off | 7 postings, CHF 193,053 |
 | Unevidenced attributable cost without the default (counterfactual) | CHF 726,091 over the year |
-| Allocation drift from the Actuarial key change, Q3 and Q4 | CHF 189,356 of maintenance cost |
+| Allocation drift from the Actuarial key change, Q3 and Q4 | CHF 189,356 of attributable maintenance costs |
 
 Machine time per cycle grows through the year, from 0.15 s in January to 1.09 s in December, because each close recomputes the year-to-date variance history the forecast uses.
 
@@ -191,11 +191,11 @@ Machine time per cycle grows through the year, from 0.15 s in January to 1.09 s 
 
 **The fallback rule.** Without it, the vague postings would have been split by the hybrid keys like any other posting, and CHF 726,091 of cost with no description of its purpose would have entered the attributable buckets. With the rule, the agent found enough evidence to propose reclassifying 7 of the 30 exceptions: for example, an undescribed Azure invoice in IT Cloud whose clearly described Azure postings were mostly policy administration hosting. The other 23 stayed in profit or loss because the vendor was unknown or used for mixed purposes.
 
-**The variance decomposition.** For attributable maintenance, allocation drift is zero in Q1, as expected, because the keys equal the plan. It is slightly negative in Q2, where the IT Cloud key moved a point towards acquisition, and between CHF 28,000 and CHF 35,000 a month from July. The volume component turns negative from March as in-force falls behind plan. The decomposition separates these effects, so a reviewer can see that the July variance of CHF 24,314 is almost entirely key drift rather than operational cost. For acquisition, the Q2 Term Life shortfall shows as a negative volume variance of CHF 181,000 to CHF 403,000 a month.
+**The variance decomposition.** For attributable maintenance costs, allocation drift is zero in Q1, as expected, because the keys equal the plan. It is slightly negative in Q2, where the IT Cloud key moved a point towards acquisition, and between CHF 28,000 and CHF 35,000 a month from July. The volume component turns negative from March as in-force falls behind plan. The decomposition separates these effects, so a reviewer can see that the July variance of CHF 24,314 is almost entirely key drift rather than operational cost. For attributable acquisition costs, the Q2 Term Life shortfall shows as a negative volume variance of CHF 181,000 to CHF 403,000 a month.
 
-![Allocation drift and other variance components, attributable maintenance, 2026 (synthetic data)](../case_study/fig_variance_maintenance.png)
+![Allocation drift and other variance components, attributable maintenance costs, 2026 (synthetic data)](../case_study/fig_variance_maintenance.png)
 
-**Why the drift matters.** Spread over Q3 and Q4 policies in force, the Actuarial key change raises the maintenance unit cost by CHF 0.39 per policy per month. Carried into the expense assumption of the fulfilment cash flows, on illustrative assumptions (82,085 policies, 12 years, 2% discount, no lapses), that is a present value of about CHF 4.1 million of future maintenance cost. The figure is an order of magnitude only, but it is enough to show why a 4-point key change should trigger an alert and require a signature.
+**Why the drift matters.** Spread over Q3 and Q4 policies in force, the Actuarial key change raises the attributable maintenance unit cost by CHF 0.39 per policy per month. Carried into the expense assumption of the fulfilment cash flows, on illustrative assumptions (82,085 policies, 12 years, 2% discount, no lapses), that is a present value of about CHF 4.1 million of future attributable maintenance costs. The figure is an order of magnitude only, but it is enough to show why a 4-point key change should trigger an alert and require a signature.
 
 Full monthly tables, figures and the code that produced them are in the repository under docs/case\_study.
 
@@ -209,7 +209,7 @@ Full monthly tables, figures and the code that produced them are in the reposito
 
 **Policy parameters.** The 180-day staleness limit, the 3-point drift threshold, the 0.70 confidence floor and the keyword rules are policy choices. An insurer should set them in its expense policy and have them approved. They live in one configuration file.
 
-**Scope of IFRS 17 treatment.** The prototype allocates acquisition cost to the groups being written and does not model the asset for insurance acquisition cash flows (paragraphs 28A to 28F and B35A to B35D), including amounts allocated to expected renewals, the recoverability test, or the premium allocation approach. The forecast is a simple inflated unit cost rather than a driver-based expense model.
+**Scope of IFRS 17 treatment.** The prototype allocates attributable acquisition costs to the groups being written and does not model the asset for insurance acquisition cash flows (paragraphs 28A to 28F and B35A to B35D), including amounts allocated to expected renewals, the recoverability test, or the premium allocation approach. The forecast is a simple inflated unit cost rather than a driver-based expense model.
 
 **Further work.** A field study with a mid-sized insurer, measuring both the manual baseline and the agent's agreement rate; a driver-based expense forecast per product; reciprocal (rather than step-down) support allocation as an option; and an evaluation set for the language-model mode, so its proposals can be compared with the offline rules on real descriptions.
 

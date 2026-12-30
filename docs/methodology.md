@@ -31,7 +31,7 @@ Every posting $$p$$ in centre $$c(p)$$ is routed by the first rule that applies:
 5. Otherwise $$c(p)\in\mathcal{H}$$ and $$p$$ joins the keyed pool of $$c(p)$$.
 
 Rule 4 exists because the two possible errors are not equally bad. An unjustified attributable classification inflates
-the fulfilment cash flows and, for acquisition costs, defers expense through the CSM. An unjustified P&L
+the fulfilment cash flows and, for attributable acquisition costs, defers expense through the CSM. An unjustified P&L
 classification is conservative and visible.
 
 ## 2.3 Stage 1: support cascade (`allocator.run_stage1`, `allocator.stage1_matrix`)

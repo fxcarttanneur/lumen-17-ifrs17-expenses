@@ -23,7 +23,7 @@ connect it to real data or to another scheduler.
  staleness_alerts, drift_alerts
           |
           v
- rolling_forecast             maintenance unit cost, four quarters ahead
+ rolling_forecast             attributable maintenance unit cost, four quarters ahead
           |
           v
  Audit Pack                   output/<month>/, with a SHA-256 of every file

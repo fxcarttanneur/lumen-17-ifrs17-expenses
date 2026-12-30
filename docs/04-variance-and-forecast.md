@@ -1,12 +1,12 @@
 # 4. Variance analysis and forecast
 
-Once the month is allocated, the engine explains the difference from plan and projects the maintenance unit cost. Both
+Once the month is allocated, the engine explains the difference from plan and projects the attributable maintenance unit cost. Both
 use the allocation of chapters 2 and 3, so no figure is worked out a second time elsewhere.
 
 ## 4.1 Three-way actual vs expected (`controls_and_forecast.ae_variance`)
 
 For each attributable bucket, with volume $$V$$ (new business for acquisition, policies in
-force for maintenance):
+force for attributable maintenance costs):
 
 - $$E$$: plan amounts run through the same engine with the plan keys (those in force on
   1 January);
@@ -28,7 +28,7 @@ only the rounding of per-posting splits (a few cents).
 
 ## 4.2 Rolling forecast (`controls_and_forecast.rolling_forecast`)
 
-Base maintenance unit cost $$\bar u$$ = actual attributable maintenance of the last three
+Base attributable maintenance unit cost $$\bar u$$ = actual attributable maintenance costs of the last three
 closed months divided by their policies in force (CHF per policy per month). The
 forecast for the $$k$$-th next quarter is $$\bar u\,(1+i)^{k/4}$$ with $$i=2\%$$ a year by
 default. This is the expense assumption an actuarial cash-flow model would read.

@@ -81,7 +81,7 @@ Produced by `python case_study/run_case_study.py`. Do not edit by hand.
 | 2026-11 | 5,021,110.08 | 5,138,190.50 | 117,080.42 |
 | 2026-12 | 5,202,588.74 | 5,220,506.19 | 17,917.45 |
 
-## Three-way variance, attributable maintenance
+## Three-way variance, attributable maintenance costs
 
 | month | expected | actual | volume_variance | unit_cost_variance | allocation_drift | total_variance |
 |---|---|---|---|---|---|---|

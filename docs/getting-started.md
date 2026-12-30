@@ -15,7 +15,7 @@ leaves your browser. Work through the four notebooks in order:
 |---|---|
 | `01_monthly_close` | guardrails (and a deliberately broken input), the four allocation stages, penny-exact reconciliation, the Audit Pack |
 | `02_controls_and_variance` | a full year of closes, staleness and drift alerts, three-way A/E variance, a what-if on the keys |
-| `03_forecast` | the rolling maintenance unit-cost forecast and its inflation assumption |
+| `03_forecast` | the rolling attributable maintenance unit-cost forecast and its inflation assumption |
 | `04_review_agent_and_lock` | the review agent in offline mode, the controller's decisions and the lock |
 
 The agent runs in offline mode in the browser, because the LLM mode needs an API key,

@@ -43,8 +43,8 @@ One row per month and group of contracts. A group is a product, an annual cohort
 | `product` | `TERM` or `ENDOW` in the example | in `policy.json` |
 | `cohort` | issue year, or a shorter period such as `2027Q1` | a year is not in the future |
 | `profitability_group` | `ONEROUS` or `REMAINING` in the example | in `policy.json` |
-| `plan_policies_in_force`, `policies_in_force` | policies in force, plan and actual; the driver for maintenance cost | whole number, not negative |
-| `plan_new_business`, `new_business` | new policies, plan and actual; the driver for acquisition cost | whole number, not negative |
+| `plan_policies_in_force`, `policies_in_force` | policies in force, plan and actual; the driver for attributable maintenance costs | whole number, not negative |
+| `plan_new_business`, `new_business` | new policies, plan and actual; the driver for attributable acquisition costs | whole number, not negative |
 
 ## A.3 `plan.csv`: planned expense
 
@@ -100,7 +100,7 @@ Each month gets a folder with the Audit Pack:
 | `exceptions.json` | postings sent to profit or loss by the conservative default |
 | `controls.json` | results of the reconciliations and alerts |
 | `variance.csv` | three-way actual versus expected |
-| `forecast.csv` | maintenance unit cost, four quarters ahead |
+| `forecast.csv` | attributable maintenance unit cost, four quarters ahead |
 | `run_manifest.json` | status, totals and hashes |
 
 The review agent adds `review/`, and the lock adds `final/` with `csm_input.csv`, the file the CSM calculation reads.

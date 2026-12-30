@@ -1,6 +1,6 @@
 # 3. Groups of contracts and exact rounding
 
-Chapter 2 ends with the month's attributable acquisition and maintenance totals. This chapter spreads them over the
+Chapter 2 ends with the month's totals of attributable acquisition costs and attributable maintenance costs. This chapter spreads them over the
 groups of contracts, which is the level at which IFRS 17 measures the Contractual Service Margin, and shows why no
 split ever gains or loses a cent.
 
@@ -14,7 +14,7 @@ Y_g^{\text{acq}} = Y^{\text{acq}}\frac{n_g}{\sum_{g'}n_{g'}},\qquad
 Y_g^{\text{mnt}} = Y^{\text{mnt}}\frac{m_g}{\sum_{g'}m_{g'}} .
 $$
 
-Only the current-year cohort has new business, so acquisition cost reaches only the groups
+Only the current-year cohort has new business, so attributable acquisition costs reach only the groups
 being written, consistent with allocating insurance acquisition cash flows to the groups
 they relate to. Production use would add the B35A–B35D treatment of cash flows that relate
 to expected renewals; the synthetic insurer has none.

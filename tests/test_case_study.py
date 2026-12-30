@@ -53,7 +53,7 @@ def test_white_paper_quotes_the_current_results(summary):
         f"twelve monthly cycles ran in {total:.1f} seconds of machine time in total",
         f"all {s['reconciliation_checks']} reconciliation checks balanced to the cent",
         f"kept CHF {million(unevidenced):.2f} million of unexplained grey-area cost",
-        f"as {drift} of maintenance cost over Q3 and Q4",
+        f"as {drift} of attributable maintenance costs over Q3 and Q4",
         # section 6
         f"balanced to the cent, ran in {total:.1f} seconds of machine time in total",
         f"free-text descriptions, CHF {million(s['gl_total']):.1f} million in total",
@@ -62,7 +62,7 @@ def test_white_paper_quotes_the_current_results(summary):
         f"| {exceptions} postings, {chf(s['exceptions_amount'])} |",
         f"| {reclassified} postings, {chf(s['reclassified_amount'])} |",
         f"| {chf(unevidenced)} over the year |",
-        f"| {drift} of maintenance cost |",
+        f"| {drift} of attributable maintenance costs |",
         f"from {seconds.iloc[0]:.2f} s in January to {seconds.iloc[-1]:.2f} s in December",
         f"and {chf(unevidenced)} of cost with no description of its purpose",
         f"reclassifying {reclassified} of the {exceptions} exceptions",

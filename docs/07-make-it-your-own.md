@@ -87,4 +87,4 @@ If you want the results in another language or for another audience, write that 
 
 ## 7.6 What you can't change
 
-The three IFRS 17 buckets, the four allocation stages and the reconciliation to the cent are the same for everyone. Unclear postings in a hybrid centre always go to P&L first, and only a named person can move them. Closes are monthly, the year runs from January to December, and acquisition cost follows new business while maintenance cost follows policies in force. The reports are in English.
+The three IFRS 17 buckets, the four allocation stages and the reconciliation to the cent are the same for everyone. Unclear postings in a hybrid centre always go to P&L first, and only a named person can move them. Closes are monthly, the year runs from January to December, and attributable acquisition costs follow new business while attributable maintenance costs follow policies in force. The reports are in English.

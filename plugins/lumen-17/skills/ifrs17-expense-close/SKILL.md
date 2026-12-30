@@ -93,7 +93,7 @@ so report what was found and do not edit the inputs to make the message go away.
 
 Read `output/<month>/run_manifest.json`, `controls.json` and `review/REVIEW.md` in the work folder. Give, in this order:
 
-1. The ledger total, and how much went to attributable acquisition, attributable maintenance and P&L.
+1. The ledger total, and how much went to attributable acquisition costs, attributable maintenance costs and non-attributable costs (P&L).
 2. Whether every reconciliation passed, and any alert with what it means.
 3. Each unclear posting: id, cost centre, amount, the proposal, its confidence and the reason.
 4. What the person needs to decide, and that they can open `review/REVIEW_WITH_TEXTS.md` to see each posting's texts.

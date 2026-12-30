@@ -15,13 +15,13 @@ Stage 1  Support cascade (step-down)
 
 Stage 2  IFRS 17 attribution split
          Each hybrid operational centre (keyed postings plus cascaded cost) is split
-         into acquisition / maintenance / non-attributable using the signed-off key
+         into attributable acquisition / attributable maintenance / non-attributable costs using the signed-off key
          live for the month. Cascaded cost received by T1 / T2 centres follows
          their fixed bucket.
 
 Stage 3  Unit of account
-         Attributable acquisition cost goes to the current-year cohort's groups of
-         contracts by new business; attributable maintenance goes to every group by
+         Attributable acquisition costs go to the current-year cohort's groups of
+         contracts by new business; attributable maintenance costs go to every group by
          policies in force.
 
 Every split rounds to the cent with the largest-remainder method, so each split
@@ -261,7 +261,7 @@ def allocate_to_groups(acq: Decimal, maint: Decimal, pf_m: pd.DataFrame) -> pd.D
     acq_split = split_exact(acq, nb) if nb else {}
     maint_split = split_exact(maint, inf) if inf else {}
     if acq != 0 and not nb:
-        raise ValueError("attributable acquisition cost but no new business to carry it")
+        raise ValueError("attributable acquisition costs but no new business to carry it")
     rows = []
     for k in pf["key"]:
         product, cohort, group = k.split("|")
