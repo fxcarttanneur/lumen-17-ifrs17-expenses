@@ -1,5 +1,5 @@
 Metadata-Version: 2.1
 Name: lumen-suite
-Version: 0.6.0
+Version: 0.6.1
 Summary: Umbrella orchestrator, unified `lumen` CLI and release bundler for the Lumen actuarial close modules (IFRS 17 / Swiss Local GAAP)
 License: MIT
