@@ -69,7 +69,7 @@ through a monthly close on the synthetic insurer:
 |---|---|
 | `01_monthly_close` | guardrails (and a deliberately broken input), the four allocation stages, penny-exact reconciliation, the Audit Pack |
 | `02_controls_and_variance` | a full year of closes, staleness and drift alerts, three-way A/E variance, a what-if on the keys |
-| `03_forecast` | the rolling maintenance unit-cost forecast and its inflation assumption |
+| `03_forecast` | the rolling attributable maintenance unit-cost forecast and its inflation assumption |
 | `04_review_agent_and_lock` | the review agent in offline mode, the controller's decisions and the lock |
 
 The agent runs offline in the browser: the LLM mode needs an API key, which does not belong
@@ -161,8 +161,8 @@ All amounts and shares are parsed as `Decimal` from text, never through floats.
 |---|---|
 | 0. Classify | T1 and T2 postings take their fixed bucket. A posting in a hybrid centre with a blank or vague description ("Misc", "Adjustment", a bare invoice number) goes to **P&L by default** and is listed in `exceptions.json`. |
 | 1. Support cascade | Step-down: Facilities is spread over every other centre by m², then HR (including what it received) by FTE. |
-| 2. Attribution split | IT Cloud, Actuarial & Risk and Legal are split into acquisition, maintenance and non-attributable using the key live that month. |
-| 3. Unit of account | Acquisition cost goes to the current cohort's groups by new business; maintenance cost to every group by policies in force. |
+| 2. Attribution split | IT Cloud, Actuarial & Risk and Legal are split into attributable acquisition costs, attributable maintenance costs and non-attributable costs using the key live that month. |
+| 3. Unit of account | Attributable acquisition costs go to the current cohort's groups by new business; attributable maintenance costs to every group by policies in force. |
 
 Every split rounds to the cent with the largest-remainder method, so it returns exactly what
 it was given. All arithmetic is `Decimal`; the Stage 1 matrix uses numpy with `dtype=object`.
@@ -183,7 +183,7 @@ it was given. All arithmetic is `Decimal`; the Stage 1 matrix uses numpy with `d
 
   The three add up to actual minus expected exactly. Volume is new business for acquisition and
   policies in force for maintenance. Plan keys are the keys in force on 1 January.
-- **Rolling forecast:** maintenance cost per policy per month, based on the last three closed
+- **Rolling forecast:** attributable maintenance costs per policy per month, based on the last three closed
   months and inflated quarterly (2% a year by default), four quarters ahead.
 
 ## Review agent and human sign-off (`lumen17/agent_reviewer.py`, `lumen17/lock.py`)

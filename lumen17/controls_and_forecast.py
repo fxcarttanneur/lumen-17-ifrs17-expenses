@@ -10,7 +10,8 @@ Controls (each returns a :class:`ControlResult`):
   rises by more than the limit of the policy (3 points in the example) quarter on quarter raises an "expense stuffing" alert.
 
 Three-way A/E decomposition, for each attributable bucket (the volume measure is
-new business for acquisition and policies in force for maintenance):
+new business for attributable acquisition costs and policies in force for
+attributable maintenance costs):
 
     E      expected cost: plan amounts through the engine with plan keys
     u_E    expected unit cost = E / V_plan
@@ -66,7 +67,7 @@ def reconcile(result: AllocationResult) -> list[ControlResult]:
         ("allocated_vs_gl", allocated - result.gl_total, f"allocated {allocated} vs GL {result.gl_total}"),
         ("buckets_vs_allocated", sum(buckets.values(), ZERO) - allocated, "bucket totals vs allocated"),
         ("groups_vs_acquisition", groups_acq - buckets[Bucket.ATTR_ACQ], "groups of contracts vs acquisition bucket"),
-        ("groups_vs_maintenance", groups_maint - buckets[Bucket.ATTR_MAINT], "groups of contracts vs maintenance bucket"),
+        ("groups_vs_maintenance", groups_maint - buckets[Bucket.ATTR_MAINT], "groups of contracts vs attributable maintenance costs"),
     ]
     out = [ControlResult(f"reconciliation.{name}", "pass" if diff == 0 else "fail", "ALL", detail, str(diff))
            for name, diff, detail in checks]
@@ -168,7 +169,7 @@ def run_ae(inputs, keys_actual, keys_plan, month: str,
 # --------------------------------------------------------------------------- #
 def rolling_forecast(history: pd.DataFrame, month: str, annual_inflation: Decimal | None = None,
                      quarters: int = 4) -> pd.DataFrame:
-    """Project the maintenance unit cost (per policy per month) four quarters ahead.
+    """Project the attributable maintenance unit cost (per policy per month) four quarters ahead.
 
     ``history`` is the variance table for every month closed so far. The base is
     the average actual unit cost of the last three closed months, so a one-off

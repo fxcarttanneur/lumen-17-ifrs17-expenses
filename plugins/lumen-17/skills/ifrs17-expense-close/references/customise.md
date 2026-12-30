@@ -61,6 +61,6 @@ joined: if that is needed, ask for another extract. Amounts are never rounded; m
 ## What cannot be changed
 
 The three buckets, the four stages, the reconciliation to the cent, and the rule that an unclear posting in a hybrid centre
-goes to P&L until a named person decides otherwise. Closes are by calendar month, in one currency. Acquisition cost follows
-new business, maintenance cost follows policies in force. The files are written in English. You may present them in another
+goes to P&L until a named person decides otherwise. Closes are by calendar month, in one currency. Attributable acquisition costs follow
+new business, attributable maintenance costs follow policies in force. The files are written in English. You may present them in another
 language, with the same figures.

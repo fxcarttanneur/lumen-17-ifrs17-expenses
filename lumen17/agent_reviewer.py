@@ -41,6 +41,8 @@ from . import strict
 from .config import Bucket
 
 APPLY_KEY = "apply_key"
+BUCKET_LABELS = {Bucket.ATTR_ACQ.value: "attributable acquisition costs", Bucket.ATTR_MAINT.value: "attributable maintenance costs",
+                 Bucket.NON_ATTR.value: "non-attributable costs"}
 CHOICES = [b.value for b in Bucket] + [APPLY_KEY]
 # An AI says high, medium or low. The value is ours: ``_finish`` compares it with the insurer's ``min_confidence``.
 AI_LEVELS = {"high": 0.85, "medium": 0.60, "low": 0.30}
@@ -205,8 +207,8 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
         "## Summary",
         "",
         f"- Ledger total {_amount(facts['gl_total'])}, reconciliation **{facts['reconciliation']}** (to the cent).",
-        f"- Attributable acquisition {_amount(bt['attributable_acquisition'])}, attributable maintenance "
-        f"{_amount(bt['attributable_maintenance'])}, non-attributable (P&L) {_amount(bt['non_attributable'])}.",
+        f"- Attributable acquisition costs {_amount(bt['attributable_acquisition'])}, attributable maintenance costs "
+        f"{_amount(bt['attributable_maintenance'])}, non-attributable costs (P&L) {_amount(bt['non_attributable'])}.",
         f"- {facts['exceptions']} posting(s), {_amount(facts['exceptions_amount'])}, sent to P&L by the conservative "
         "default because their description was vague.",
     ]
@@ -221,11 +223,11 @@ def render_review(facts: dict, proposals: list[Proposal], commentary: str, mode:
               "| Bucket | Expected | Actual | Volume | Unit cost | Allocation drift | Total |",
               "|---|---:|---:|---:|---:|---:|---:|"]
     for v in facts["variance"]:
-        lines.append(f"| {v['bucket'].replace('_', ' ')} | {Decimal(v['expected']):,.2f} | {Decimal(v['actual']):,.2f} "
+        lines.append(f"| {BUCKET_LABELS[v['bucket']]} | {Decimal(v['expected']):,.2f} | {Decimal(v['actual']):,.2f} "
                      f"| {Decimal(v['volume_variance']):,.2f} | {Decimal(v['unit_cost_variance']):,.2f} "
                      f"| {Decimal(v['allocation_drift']):,.2f} | {Decimal(v['total_variance']):,.2f} |")
     lines += ["", "Positive = actual above expected. Allocation drift is the effect of changed attribution keys alone.",
-              "", f"## Maintenance unit-cost forecast ({C.CURRENCY} per policy per month)", "",
+              "", f"## Attributable maintenance unit-cost forecast ({C.CURRENCY} per policy per month)", "",
               "| " + " | ".join(f["quarter"] for f in facts["forecast"]) + " |",
               "|" + "---:|" * len(facts["forecast"]),
               "| " + " | ".join(f["forecast_unit_cost"] for f in facts["forecast"]) + " |",

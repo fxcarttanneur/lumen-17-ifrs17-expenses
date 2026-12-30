@@ -9,8 +9,8 @@ The stages are the same for every insurer. The centres named here are those of t
 |---|---|
 | 0. Classify (demo centres) | Underwriting, Acquisition Commissions, Claims and Policy Administration are fully attributable. M&A and Group Strategy, Investor Relations and Group Branding go to P&L. In a hybrid centre, a posting with a blank or vague description goes to P&L by default and is listed as an exception. |
 | 1. Support cascade | Facilities is spread over all other centres by square metres, then HR, including what it received, by full-time equivalents. |
-| 2. Attribution split | IT Cloud, Actuarial & Risk and Legal & Compliance are split into acquisition, maintenance and non-attributable with the key in force that month. |
-| 3. Groups of contracts | Acquisition cost goes to the current cohort's groups by new business, maintenance cost to all groups by policies in force. |
+| 2. Attribution split | IT Cloud, Actuarial & Risk and Legal & Compliance are split into attributable acquisition costs, attributable maintenance costs and non-attributable costs with the key in force that month. |
+| 3. Groups of contracts | Attributable acquisition costs go to the current cohort's groups by new business, attributable maintenance costs to all groups by policies in force. |
 
 Each split rounds to the cent with the largest-remainder method, so the parts always add up to the original amount.
 

@@ -101,7 +101,7 @@ def month_figures(facts: dict) -> P.Facts:
         for col, name in names.items():
             out[f"{v['bucket']}.{col}"] = P.Fact(f"{v['bucket'].replace('_', ' ')}: {name} (positive = above expected)", _amount(v[col]))
     for f in facts["forecast"]:
-        out[f"forecast.{f['quarter']}"] = P.Fact(f"forecast maintenance cost per policy per month, {f['quarter']}",
+        out[f"forecast.{f['quarter']}"] = P.Fact(f"forecast attributable maintenance costs per policy per month, {f['quarter']}",
                                                  f"{C.CURRENCY} {f['forecast_unit_cost']}")
     for i, a in enumerate(facts["alerts"], 1):
         out[f"alert.{i}"] = P.Fact(f"alert {a['control']} on {a['subject']}", a["detail"])

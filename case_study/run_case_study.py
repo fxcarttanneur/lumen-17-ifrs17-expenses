@@ -6,7 +6,7 @@ Runs the full monthly cycle twelve times (close -> review agent -> simulated con
 * **No fallback rule**: vague grey-area postings are split by the hybrid keys instead of
   going to P&L, i.e. what a mapping workbook that ignores descriptions would do.
 * **Undetected key drift**: the Actuarial key shift of Q3 measured as allocation drift, and
-  its illustrative effect on the maintenance unit cost used in the fulfilment cash flows.
+  its illustrative effect on the attributable maintenance unit cost used in the fulfilment cash flows.
 
 The controller is *simulated*: it accepts the agent's recommendation when the agent
 recommends a reclassification and keeps the P&L default otherwise. This isolates the
@@ -135,7 +135,7 @@ def variance_table() -> pd.DataFrame:
 
 
 def drift_sensitivity(var: pd.DataFrame) -> dict:
-    """How much the Q3 key shift moves the maintenance unit cost, and an illustrative PV."""
+    """How much the Q3 key shift moves the attributable maintenance unit cost, and an illustrative PV."""
     mt = var[var["bucket"] == Bucket.ATTR_MAINT.value]
     q3q4 = mt[mt["month"] >= "2026-07"]
     drift = sum(q3q4["allocation_drift"], ZERO)
@@ -173,9 +173,9 @@ def fig_buckets(df: pd.DataFrame, path: Path) -> None:
     acq = [float(v) / 1e6 for v in df["acq_final"]]
     mnt = [float(v) / 1e6 for v in df["maint_final"]]
     pnl = [float(v) / 1e6 for v in df["pnl_final"]]
-    ax.bar(x, acq, label="Attributable: acquisition", color="#2f5d8a")
-    ax.bar(x, mnt, bottom=acq, label="Attributable: maintenance", color="#6f9fcf")
-    ax.bar(x, pnl, bottom=[a + b for a, b in zip(acq, mnt)], label="Non-attributable (P&L)", color="#c9a227")
+    ax.bar(x, acq, label="Attributable acquisition costs", color="#2f5d8a")
+    ax.bar(x, mnt, bottom=acq, label="Attributable maintenance costs", color="#6f9fcf")
+    ax.bar(x, pnl, bottom=[a + b for a, b in zip(acq, mnt)], label="Non-attributable costs (P&L)", color="#c9a227")
     ax.set_xticks(list(x), [m[5:] for m in df["month"]])
     ax.set_xlabel("2026 month")
     ax.set_ylabel("CHF million")
@@ -212,7 +212,7 @@ def fig_variance(var: pd.DataFrame, path: Path) -> None:
     ax.set_xticks(x, [m[5:] for m in mt["month"]])
     ax.set_xlabel("2026 month")
     ax.set_ylabel("CHF thousand (positive = adverse)")
-    ax.set_title("Attributable maintenance: three-way actual vs expected")
+    ax.set_title("Attributable maintenance costs: three-way actual vs expected")
     ax.legend(frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.15))
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -290,7 +290,7 @@ def render(cycle: pd.DataFrame, nofb: pd.DataFrame, var: pd.DataFrame, total_sec
           "## Counterfactual: no conservative fallback", "",
           md_table(nofb, list(nofb.columns), {"attributable_with_rule", "attributable_without_rule",
                                               "unevidenced_attributable"}),
-          "## Three-way variance, attributable maintenance", "",
+          "## Three-way variance, attributable maintenance costs", "",
           md_table(var[var["bucket"] == Bucket.ATTR_MAINT.value],
                    ["month", "expected", "actual", "volume_variance", "unit_cost_variance", "allocation_drift",
                     "total_variance"],
