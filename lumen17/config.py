@@ -18,6 +18,7 @@ import re
 from typing import Any
 
 from . import setup_file as F
+from .insurer_text import mark
 
 CURRENCY = "CHF"
 CENT = Decimal("0.01")
@@ -217,7 +218,7 @@ def configure(policy: dict, cost_centers: list[dict] | tuple[CostCenter, ...], h
     UNINFORMATIVE_VENDORS = frozenset({"", *(v.strip().lower() for v in review.get("uninformative_vendors",
                                                                                  DEFAULT_UNINFORMATIVE_VENDORS))})
     MIN_CONFIDENCE, STANDARD_RULES = review.get("min_confidence", 0.70), review.get("standard_rules", True)
-    OWN_RULES = tuple((tuple(w.lower() for w in r["words"]), r["decision"], r["reason"]) for r in review.get("rules", []))
+    OWN_RULES = tuple((tuple(w.lower() for w in r["words"]), r["decision"], mark(r["reason"])) for r in review.get("rules", []))
     HOLIDAYS = frozenset(date.fromisoformat(d) for d in policy.get("holidays", []))
     HOUSE_RULES = house_rules
 
