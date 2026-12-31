@@ -1,5 +1,6 @@
 """The Claude skill carries its own copy of the engine and runs it from any folder."""
 
+import ast
 import json
 import os
 import subprocess
@@ -13,19 +14,34 @@ PLUGIN = ROOT / "plugins/lumen-17"
 SCRIPTS = PLUGIN / "skills/ifrs17-expense-close/scripts"
 
 
+# An editable install would supply a file that the plugin lacks, so its finder is taken out before the skill starts.
+ALONE = ("import runpy, sys; sys.meta_path[:] = [f for f in sys.meta_path if 'editable' not in repr(f).lower()]; "
+         "sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')")
+
+
 def run(cwd, *args):
     # a key in the environment must not switch the review to the paid mode
     env = {**os.environ, "LUMEN17_LLM_API_KEY": "not-a-key"}
-    return subprocess.run([sys.executable, str(SCRIPTS / "lumen.py"), *args], cwd=cwd, env=env,
+    return subprocess.run([sys.executable, "-c", ALONE, str(SCRIPTS / "lumen.py"), *args], cwd=cwd, env=env,
                           capture_output=True, text=True)
 
 
 def test_bundled_engine_matches_the_package():
     source = {p.name: p.read_bytes() for p in (ROOT / "lumen17").glob("*.py")
-              if p.name not in ("llm_review.py", "placeholders.py", "number_words.py")}
+              if p.name not in ("llm_review.py", "placeholders.py")}
     for copy in (SCRIPTS / "lumen17", ROOT / "plugins/lumen-suite/server/packages/lumen17"):
         bundled = {p.name: p.read_bytes() for p in copy.glob("*.py")}
         assert bundled == source, "run python scripts/sync_skill_engine.py"
+
+
+def test_bundled_engine_has_every_file_it_loads():
+    for copy in (SCRIPTS / "lumen17", ROOT / "plugins/lumen-suite/server/packages/lumen17"):
+        there = {p.stem for p in copy.glob("*.py")}
+        for p in copy.glob("*.py"):
+            for node in ast.parse(p.read_text(encoding="utf-8")).body:      # the LLM mode loads its files inside a function
+                if isinstance(node, ast.ImportFrom) and node.level == 1:
+                    needed = {node.module} if node.module else {a.name for a in node.names if (ROOT / f"lumen17/{a.name}.py").exists()}
+                    assert needed <= there, f"{p.name} loads {needed - there}"
 
 
 def test_skill_reads_no_api_key():
