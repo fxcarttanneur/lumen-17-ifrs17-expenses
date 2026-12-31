@@ -45,6 +45,7 @@ after you change the code or the assumptions, then correct any quoted figure the
 pip install -e . matplotlib
 python case_study/run_case_study.py            # rewrite docs/case_study/
 python case_study/run_case_study.py --check    # what CI runs (through pytest)
+python case_study/run_case_study.py --figures  # redraw the charts only, from the committed results
 ```
 
 Run times vary from one machine to the next; the accounting figures do not.

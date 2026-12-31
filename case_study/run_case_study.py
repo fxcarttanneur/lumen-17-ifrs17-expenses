@@ -14,6 +14,7 @@ mechanics; it says nothing about how often a real controller would agree.
 
     python case_study/run_case_study.py            # writes docs/case_study/ (needs matplotlib)
     python case_study/run_case_study.py --check    # fails if the committed results are stale
+    python case_study/run_case_study.py --figures  # redraws the charts from the committed results
 
 ``--check`` recomputes every accounting figure and compares the result files with the committed ones. Run times and
 the machine they were measured on differ from run to run, so it takes those from the committed files. The charts are
@@ -157,86 +158,141 @@ def drift_sensitivity(var: pd.DataFrame) -> dict:
 
 # --------------------------------------------------------------------------- #
 # Figures
+#
+# One message per chart: the title states it, the subtitle says what is measured and in which unit, every
+# series is labelled next to its bars, and the last line gives the source. Titles are computed from the data.
 # --------------------------------------------------------------------------- #
+INK, MUTED = "#0b2620", "#5b6b66"
+ACQ, MNT, NON = "#00734f", "#45a88f", "#dd6f4c"  # the same bucket has the same colour in every Lumen chart
+CONTEXT, HIGHLIGHT = "#b4bfbb", "#dd6f4c"
+MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+SOURCE = "Source: Lumen-17 case study, synthetic data from an invented life insurer"
+
+
 def pyplot():
     """Imported here so that --check runs without matplotlib."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+    installed = set(font_manager.get_font_names())
+    family = next((f for f in ("Inter", "Arial", "Liberation Sans") if f in installed), "DejaVu Sans")
+    plt.rcParams.update({"font.family": family, "font.size": 9,
+                         "text.color": INK, "axes.edgecolor": INK, "xtick.color": INK})
     return plt
 
 
-def fig_buckets(df: pd.DataFrame, path: Path) -> None:
+def frame(fig, title: str, subtitle: str, note: str = "") -> None:
+    """Title, subtitle and source at the same distance from the edges on every chart."""
+    h = fig.get_figheight()
+    fig.text(0.03, 1 - 0.20 / h, title, fontsize=14, fontweight="bold", va="top")
+    fig.text(0.03, 1 - 0.52 / h, subtitle, fontsize=9.5, color=MUTED, va="top")
+    fig.text(0.03, 0.14 / h, f"{note} {SOURCE}".strip(), fontsize=7.5, color=MUTED, va="bottom")
+
+
+def stacked_months(path: Path, height: float, title: str, subtitle: str, note: str, series: list[tuple],
+                   decimals: int, label_from: float) -> None:
+    """Monthly columns with a total on top. ``series`` holds (label, colour, text colour, values), bottom first."""
     plt = pyplot()
-    fig, ax = plt.subplots(figsize=(9, 4.2))
-    x = range(len(df))
-    acq = [float(v) / 1e6 for v in df["acq_final"]]
-    mnt = [float(v) / 1e6 for v in df["maint_final"]]
-    pnl = [float(v) / 1e6 for v in df["pnl_final"]]
-    ax.bar(x, acq, label="Attributable acquisition costs", color="#2f5d8a")
-    ax.bar(x, mnt, bottom=acq, label="Attributable maintenance costs", color="#6f9fcf")
-    ax.bar(x, pnl, bottom=[a + b for a, b in zip(acq, mnt)], label="Non-attributable costs (P&L)", color="#c9a227")
-    ax.set_xticks(list(x), [m[5:] for m in df["month"]])
-    ax.set_xlabel("2026 month")
-    ax.set_ylabel("CHF million")
-    ax.set_title("Monthly expenses by IFRS 17 bucket after sign-off")
-    ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.15))
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout()
+    fig = plt.figure(figsize=(9, height))
+    ax = fig.add_axes([0.03, 0.62 / height, 0.77, 1 - 1.62 / height])
+    x = range(12)
+    base = [0.0] * 12
+    ends = []
+    for label, color, text, values in series:
+        ax.bar(x, values, bottom=base, color=color, width=0.74, edgecolor="white", linewidth=0.8)
+        for i, v in enumerate(values):
+            if v >= label_from:
+                ax.text(i, base[i] + v / 2, f"{v:.{decimals}f}", ha="center", va="center", color=text, fontsize=8.5)
+        ends.append((base[-1] + values[-1] / 2, label, color))
+        base = [b + v for b, v in zip(base, values)]
+    top = max(base)
+    for i, total in enumerate(base):
+        ax.text(i, total + top * 0.02, f"{total:.{decimals}f}", ha="center", va="bottom", fontweight="bold")
+    ax.set_xlim(-0.5, 11.5)
+    ax.set_ylim(0, top * 1.08)
+    y_prev = -top
+    for y, label, color in ends:  # series names beside the December column, kept apart when a segment is thin
+        y = max(y, y_prev + top * 0.13)
+        ax.plot([11.66], [y], marker="s", markersize=7, color=color, clip_on=False)
+        ax.text(11.88, y, label, va="center", fontsize=9)
+        y_prev = y
+    ax.set_xticks(list(x), MONTH_NAMES)
+    ax.tick_params(length=0)
+    ax.set_yticks([])
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    frame(fig, title, subtitle, note)
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+
+def fig_buckets(df: pd.DataFrame, path: Path) -> None:
+    acq, mnt, pnl = ([float(v) / 1e6 for v in df[c]] for c in ("acq_final", "maint_final", "pnl_final"))
+    shares = [100 * (a + m) / (a + m + p) for a, m, p in zip(acq, mnt, pnl)]
+    stacked_months(
+        path, 4.6, f"Between {min(shares):.0f}% and {max(shares):.0f}% of each month's expenses are attributable",
+        "Expenses after sign-off by month, 2026, CHF million", "Parts may not add up to the total because of rounding.",
+        [("Attributable\nacquisition costs", ACQ, "white", acq),
+         ("Attributable\nmaintenance costs", MNT, INK, mnt),
+         ("Non-attributable\ncosts (P&L)", NON, INK, pnl)], decimals=1, label_from=0.1)
+
+
+def fig_runtime(df: pd.DataFrame, path: Path) -> None:
+    close, agent, locked = (df[c].astype(float).tolist() for c in TIMINGS)
+    longest = max(c + a + k for c, a, k in zip(close, agent, locked))
+    stacked_months(
+        path, 3.9, f"Even the longest monthly cycle takes only {longest:.1f} seconds of machine time",
+        "Machine time per monthly cycle, 2026, seconds",
+        "Each close recomputes the year to date, so later months take longer.",
+        [("Close", INK, "white", close), ("Review agent\n(offline)", "#7d8b86", INK, agent),
+         ("Lock after\nsign-off", CONTEXT, INK, locked)], decimals=2, label_from=0.1)
 
 
 def fig_variance(var: pd.DataFrame, path: Path) -> None:
     mt = var[var["bucket"] == Bucket.ATTR_MAINT.value].reset_index(drop=True)
+    drift = sum(float(v) for v in mt["allocation_drift"][6:])
+    rows = [("volume_variance", "Volume", CONTEXT), ("unit_cost_variance", "Unit cost", CONTEXT),
+            ("allocation_drift", "Allocation drift (keys)", HIGHLIGHT), ("total_variance", "Total", INK)]
+    data = [[float(v) / 1e3 for v in mt[col]] for col, _, _ in rows]
     plt = pyplot()
-    fig, ax = plt.subplots(figsize=(9, 4.2))
-    x = list(range(len(mt)))
-    comps = [("volume_variance", "Volume", "#7a7a7a"), ("unit_cost_variance", "Unit cost", "#2f5d8a"),
-             ("allocation_drift", "Allocation drift (keys)", "#c0392b")]
-    pos_base = [0.0] * len(mt)
-    neg_base = [0.0] * len(mt)
-    for col, label, color in comps:
-        vals = [float(v) / 1e3 for v in mt[col]]
-        bottoms = [pos_base[i] if v >= 0 else neg_base[i] for i, v in enumerate(vals)]
-        ax.bar(x, vals, bottom=bottoms, label=label, color=color)
-        for i, v in enumerate(vals):
-            if v >= 0:
-                pos_base[i] += v
-            else:
-                neg_base[i] += v
-    ax.plot(x, [float(v) / 1e3 for v in mt["total_variance"]], "k_", markersize=18, label="Total A - E")
-    ax.axhline(0, color="black", linewidth=0.6)
-    ax.axvspan(5.5, 8.5, color="#c0392b", alpha=0.06)
-    ax.text(7, ax.get_ylim()[0] * 0.92, "Q3: Actuarial key +4 points", ha="center", va="bottom", fontsize=8, color="#c0392b")
-    ax.set_xticks(x, [m[5:] for m in mt["month"]])
-    ax.set_xlabel("2026 month")
-    ax.set_ylabel("CHF thousand (positive = adverse)")
-    ax.set_title("Attributable maintenance costs: three-way actual vs expected")
-    ax.legend(frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.15))
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout()
+    height = 6.4
+    fig = plt.figure(figsize=(9, height))
+    # One scale for all four rows: each row is as tall as the range of its own values.
+    pad = 22
+    spans = [(min(0, min(v)) - pad, max(0, max(v)) + pad) for v in data]
+    unit = (height - 1.62) / sum(hi - lo for lo, hi in spans)
+    y = height - 1.0
+    for (_, label, color), values, (lo, hi) in zip(rows, data, spans):
+        y -= (hi - lo) * unit
+        ax = fig.add_axes([0.21, y / height, 0.76, (hi - lo) * unit / height])
+        ax.bar(range(12), values, color=color, width=0.74)
+        ax.axhline(0, color=INK, linewidth=0.7)
+        strong = color != CONTEXT
+        for i, v in enumerate(values):
+            ax.text(i, v + (3 if v >= 0 else -3), f"{v:+.0f}" if round(v) else "0", ha="center",
+                    va="bottom" if v >= 0 else "top", fontsize=8.5, color=INK if strong else MUTED,
+                    fontweight="bold" if strong else "normal")
+        fig.text(0.03, (y - lo * unit) / height, label, va="center", fontsize=9.5,
+                fontweight="bold" if strong else "normal")
+        ax.set_xlim(-0.5, 11.5)
+        ax.set_ylim(lo, hi)
+        ax.set_yticks([])
+        ax.set_xticks([])
+        ax.patch.set_visible(False)
+        ax.spines[["top", "right", "left", "bottom"]].set_visible(False)
+    ax.set_xticks(range(12), MONTH_NAMES)
+    ax.tick_params(length=0)
+    frame(fig, f"The Actuarial key change added CHF {drift / 1e3:.0f} thousand to maintenance costs",
+          "Attributable maintenance costs, actual minus expected, 2026, CHF thousand (plus = higher cost than expected)",
+          "Key moved 4 points in Q3; title shows the drift from July. Same scale in all rows.")
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
 
-def fig_runtime(df: pd.DataFrame, path: Path) -> None:
-    plt = pyplot()
-    fig, ax = plt.subplots(figsize=(9, 3.6))
-    x = list(range(len(df)))
-    c, a, lk = df["t_close_s"].tolist(), df["t_agent_s"].tolist(), df["t_lock_s"].tolist()
-    ax.bar(x, c, label="Close (validate, allocate, control, A/E)", color="#2f5d8a")
-    ax.bar(x, a, bottom=c, label="Review agent (offline)", color="#6f9fcf")
-    ax.bar(x, lk, bottom=[i + j for i, j in zip(c, a)], label="Lock after sign-off", color="#c9a227")
-    ax.set_xticks(x, [m[5:] for m in df["month"]])
-    ax.set_xlabel("2026 month")
-    ax.set_ylabel("seconds")
-    ax.set_title("Machine time per monthly cycle")
-    ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=8)
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.tight_layout()
-    fig.savefig(path, dpi=200)
-    plt.close(fig)
+def draw_figures(cycle: pd.DataFrame, var: pd.DataFrame) -> None:
+    fig_buckets(cycle, OUT / "fig_buckets.png")
+    fig_variance(var, OUT / "fig_variance_maintenance.png")
+    fig_runtime(cycle, OUT / "fig_runtime.png")
 
 
 def md_table(df: pd.DataFrame, cols: list[str], money: set[str] = frozenset()) -> str:
@@ -322,7 +378,12 @@ def stale_files() -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="compare with the committed results, write nothing")
-    if ap.parse_args(argv).check:
+    ap.add_argument("--figures", action="store_true", help="redraw the charts from the committed results, change no figure")
+    args = ap.parse_args(argv)
+    if args.figures:
+        draw_figures(pd.read_csv(OUT / "monthly_cycle.csv"), pd.read_csv(OUT / "variance.csv"))
+        return 0
+    if args.check:
         stale = stale_files()
         print("docs/case_study is " + (f"stale ({', '.join(stale)}): run case_study/run_case_study.py"
                                        if stale else "current"))
@@ -333,9 +394,7 @@ def main(argv: list[str] | None = None) -> int:
     files = render(cycle, nofb, var, total_seconds, environment)
     for name, text in files.items():
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")
-    fig_buckets(cycle, OUT / "fig_buckets.png")
-    fig_variance(var, OUT / "fig_variance_maintenance.png")
-    fig_runtime(cycle, OUT / "fig_runtime.png")
+    draw_figures(cycle, var)
     print(files["summary.json"])
     return 0
 
