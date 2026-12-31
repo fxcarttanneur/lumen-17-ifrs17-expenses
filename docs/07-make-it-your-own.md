@@ -81,7 +81,7 @@ The review agent looks at what a vendor's clearly described postings were for. O
 }
 ```
 
-A decision is one of the three buckets or `apply_key`. Set `standard_rules` to `false` if the English words don't suit your ledger. Below `min_confidence` the agent recommends keeping the cost in P&L.
+A decision is one of the three buckets or `apply_key`. Set `standard_rules` to `false` if the English words don't suit your ledger. Below `min_confidence` the agent recommends keeping the cost in P&L. If a reason holds a figure of its own, the review says behind it that the insurer entered it, for example `[Entered by the insurer, not from Lumen: 4%]`.
 
 If you want the results in another language or for another audience, write that in `house-rules.md`, next to `policy.json`. The Claude skill and the LLM mode read it. It can change the wording, never a figure or a decision.
 
