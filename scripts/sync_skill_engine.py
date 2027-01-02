@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "lumen17"
 TARGETS = (ROOT / "plugins/lumen-17/skills/ifrs17-expense-close/scripts/lumen17",
            ROOT / "plugins/lumen-suite/server/packages/lumen17")
-LEFT_OUT = ("llm_review.py", "placeholders.py", "number_words.py")  # the LLM mode; the skill's review is always offline
+LEFT_OUT = ("llm_review.py", "placeholders.py")  # the LLM mode; the skill's review is always offline
 
 if __name__ == "__main__":
     for target in TARGETS:
